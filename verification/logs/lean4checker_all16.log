@@ -1,0 +1,65 @@
+
+PASS (14.9s) Erdos.Proofs.IntervalCert
+Searching for modules matching: [Erdos.Proofs.IntervalCert]
+Found 1 modules to check
+
+PASS (17.0s) Erdos.Proofs.IntervalDefs
+Searching for modules matching: [Erdos.Proofs.IntervalDefs]
+Found 1 modules to check
+
+PASS (21.2s) Erdos.Proofs.IntervalCSF
+Searching for modules matching: [Erdos.Proofs.IntervalCSF]
+Found 1 modules to check
+
+PASS (19.7s) Erdos.Proofs.IntervalSCF
+Searching for modules matching: [Erdos.Proofs.IntervalSCF]
+Found 1 modules to check
+
+PASS (17.6s) Erdos.Proofs.IntervalCover
+Searching for modules matching: [Erdos.Proofs.IntervalCover]
+Found 1 modules to check
+
+PASS (35.7s) Erdos.Proofs.TrV4Data
+Searching for modules matching: [Erdos.Proofs.TrV4Data]
+Found 1 modules to check
+
+PASS (17.5s) Erdos.Proofs.TrV4Tight
+Searching for modules matching: [Erdos.Proofs.TrV4Tight]
+Found 1 modules to check
+
+PASS (16.9s) Erdos.Proofs.TrV4Tight839
+Searching for modules matching: [Erdos.Proofs.TrV4Tight839]
+Found 1 modules to check
+
+PASS (25.7s) Erdos.Proofs.TrV3V4Data
+Searching for modules matching: [Erdos.Proofs.TrV3V4Data]
+Found 1 modules to check
+
+PASS (17.8s) Erdos.Proofs.TrV3V4Tight
+Searching for modules matching: [Erdos.Proofs.TrV3V4Tight]
+Found 1 modules to check
+
+PASS (46.0s) Erdos.Proofs.TrV3V4Cover
+Searching for modules matching: [Erdos.Proofs.TrV3V4Cover]
+Found 1 modules to check
+
+PASS (35.0s) Erdos.Proofs.Sp29Data
+Searching for modules matching: [Erdos.Proofs.Sp29Data]
+Found 1 modules to check
+
+PASS (17.6s) Erdos.Proofs.Sp29Tight
+Searching for modules matching: [Erdos.Proofs.Sp29Tight]
+Found 1 modules to check
+
+PASS (19.4s) Erdos.Proofs.C15dV4Data
+Searching for modules matching: [Erdos.Proofs.C15dV4Data]
+Found 1 modules to check
+
+PASS (17.2s) Erdos.Proofs.C15dV4Tight
+Searching for modules matching: [Erdos.Proofs.C15dV4Tight]
+Found 1 modules to check
+
+PASS (17.0s) Erdos867839v4
+Searching for modules matching: [Erdos867839v4]
+Found 1 modules to check
+

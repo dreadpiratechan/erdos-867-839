@@ -2,11 +2,12 @@ import Erdos.Proofs.IntervalCert
 
 /-! # Generated Tight Interval-Row Certificate Data (tr_166729_302400.json)
     delta = 166729/302400 = 0.551352513228
-    rows = 18 (split = 11, Jmax = 7)
-    D_del = 108 (T1 = 90, T2 = 18), R_op = 7597/126 = 60.293651
-    C_ceil = 169 -/
+    rows = 18 (split = 11, Jmax = 7, max_p = 1728, max_jp = 6048)
+    D_del = 108 (T1 = 90, T2 = 18)
+    Upgrade A (tele): disc = 50.5921, tele_floor = 0.9479, total = 51.5400 <= 52
+    C_tele = 160 (vs naive 169), N_tail = 118299 -/
 
-namespace Erdos867TrV3
+namespace Erdos867TrV3V4
 open Erdos867Interval
 
 def rows : List Row := [
@@ -56,25 +57,17 @@ def jMax : Nat := 7
 def delBound : Nat := 108
 def rhoNum : Nat := 166729
 def rhoDen : Nat := 302400
-def roundCeil : Nat := 61
-def constC : Nat := 169
+def teleCeil : Nat := 52
+def constC : Nat := 160
+def tailThreshold : Nat := 118299
 
 theorem rows_len_ok : rows.length = 18 := by decide
-
 theorem discBounds_len_ok : discBounds.length = 18 := by decide
-
 theorem valid_ok : checkRowsValid rows splitIdx jMax = true := by decide
-
 theorem pure_ok : checkPureRows rows splitIdx jMax = true := by decide
-
-theorem disc_all_ok :
-    (List.zip rows discBounds).all (fun (r, b) => checkDisc r.bits r.p r.k b.1 b.2) = true := by
-  decide
-
+theorem disc_all_ok : (List.zip rows discBounds).all (fun (r, b) => checkDisc r.bits r.p r.k b.1 b.2) = true := by decide
 theorem type1_card_ok : (type1List rows splitIdx jMax).length = 90 := by decide
-
 theorem depth1_ok : checkDepth1Only rows splitIdx jMax = true := by decide
-
 theorem type2_card_ok : (type2List rows splitIdx jMax).length = 18 := by decide
 
-end Erdos867TrV3
+end Erdos867TrV3V4

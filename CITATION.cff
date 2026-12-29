@@ -1,45 +1,18 @@
 cff-version: 1.2.0
-message: >-
-  If you use these results, code, or Lean formalization, please cite this repository and
-  the accompanying preprint (replace placeholder notes once a Zenodo DOI is minted).
-title: "Erdős Problems #867 and #839: Lean-verified 166729/302400 triple-resonance lower bounds (C = 169)"
-version: "3.0.0"
-license: Apache-2.0
-repository-code: "https://github.com/dreadpiratechan/erdos-867-839"
-url: "https://quanalabs.com"
+message: "Please cite this repository/release as below."
+title: "Beyond Triple Resonance: Lean-Verified Lower Bounds, Error Telescoping, and Structural Ceilings for Erdős Problems #867 and #839"
 authors:
   - family-names: Snively
     given-names: Chandler
-    affiliation: Quana Labs
-    email: lab@quanalabs.com
+    affiliation: "Quana Labs"
+    email: "lab@quanalabs.com"
+version: "4.0.0"
+date-released: "2026-12-28"
+license: "Apache-2.0"
+repository-code: "https://github.com/dreadpiratechan/erdos-867-839"
 keywords:
-  - Erdős problems
-  - consecutive-sum-free sets
-  - additive combinatorics
-  - natural density
-  - finite error term
-  - Karp maximum-mean-cycle
-  - formal verification
-  - Lean 4
-  - Mathlib
-abstract: >-
-  Lean 4.27.0 kernel-verified formalization (7 proof modules, 3,684 lines, balanced NatTree
-  and foldOrTree kernel checkers with zero set_option maxRecDepth and zero native_decide,
-  146.2 s lean4checker 8/8 replay), first-principles HiGHS Karp LP builder, independent
-  Python and Rust verifiers, and standalone v3.0.0 manuscript for Erdős Problems #867 and #839.
-  Establishes the triple-resonance 11-band construction achieving 166729/302400 (~0.551352513228),
-  strictly surpassing both QL-0048 v2.0.2 (166379/302400) and Jordi Lores's reported private
-  finite bound (1380992183/2508226560), with explicit error constant C = 169 (20 f(N) > 11 N
-  for all N >= 124,953 in Lean and N >= 40,449 via 847 Rust-verified sets) and upper natural
-  density >= 166729/302400 for #839. Definitions are pinned by rfl to
-  google-deepmind/formal-conjectures commit eaef1164e46409d504791834b49da8428f8b0db0.
-  Produced with substantial AI assistance; not peer reviewed.
-preferred-citation:
-  type: article
-  title: "Triple-Resonance Lower Bounds of 166729/302400 for Erdős Problems #867 and #839"
-  authors:
-    - family-names: Snively
-      given-names: Chandler
-      affiliation: Quana Labs
-  year: 2026
-  notes: "Preprint v3.0.0 (2026-12-28, Quana Labs QL-0048). Not peer reviewed."
+  - "Erdos problem 867"
+  - "Erdos problem 839"
+  - "consecutive-sum-free"
+  - "Lean 4"
+  - "additive combinatorics"

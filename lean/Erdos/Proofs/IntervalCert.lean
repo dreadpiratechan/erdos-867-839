@@ -51,7 +51,7 @@ def checkDiscTree (bits p k loBd hiBd : Nat) : Nat → Nat → Nat → Nat → B
       let rR := checkDiscTree bits p k loBd hiBd fuel (lo + half) (len - half) (c0 + rL.2)
       (rR.1, rL.2 + rR.2)
 
-/-- Top-level `O(p)` discrepancy check using `fuel = 15` (covers `p ≤ 32768`).
+/-- Top-level `O(p)` discrepancy check using `fuel = 15` (covers `p ≤ 16384`).
 Note: `dLo ≤ p * prefMod(j) - k * j ≤ dHi` with `dLo = -loBd`, `dHi = hiBd`. -/
 def checkDisc (bits p k loBd hiBd : Nat) : Bool :=
   let res := checkDiscTree bits p k loBd hiBd 15 0 p 0

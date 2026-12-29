@@ -2220,4 +2220,247 @@ theorem erdos867_tight {rows : List Row} {disc : List (ℕ × ℕ)} {split jMax 
   have hcardR : ((T \ A).card : ℝ) + (A.card : ℝ) = (T.card : ℝ) := by exact_mod_cast hcard_eq
   linarith
 
+/-! ## 7. Upgrade A: Shared-Endpoint Floor Telescoping (`erdos867_tight_tele`) -/
+
+noncomputable def rowsDiscLoss (rows : List Row) (disc : List (ℕ × ℕ)) : ℝ :=
+  ∑ i ∈ Finset.range rows.length,
+    let r := rows.getD i defaultRow
+    let b := disc.getD i (0, 0)
+    ((b.1 : ℝ) + (b.2 : ℝ)) / (r.p : ℝ)
+
+noncomputable def rowsTeleFloorLoss (rows : List Row) : ℝ :=
+  ∑ i ∈ Finset.range (rows.length - 1),
+    let r := rows.getD i defaultRow
+    let rn := rows.getD (i + 1) defaultRow
+    max 0 ((r.k : ℝ) / (r.p : ℝ) - (rn.k : ℝ) / (rn.p : ℝ)) * (((r.vd : ℝ) - 1) / (r.vd : ℝ))
+
+private lemma sum_tele_identity (d f : ℕ → ℝ) (n : ℕ) :
+    ∑ i ∈ Finset.range n, d i * (f (i + 1) - f i) =
+      d n * f n - d 0 * f 0 + ∑ i ∈ Finset.range n, (d i - d (i + 1)) * f (i + 1) := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    ring
+
+theorem erdos867_tight_tele {rows : List Row} {disc : List (ℕ × ℕ)} {split jMax : ℕ}
+    (hlen_d : disc.length = rows.length)
+    (hv : checkRowsValid rows split jMax = true)
+    (hpure : checkPureRows rows split jMax = true)
+    (hplen : ∀ r ∈ rows, r.p ≤ 16384)
+    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 16384)
+    (hdisc : (List.zip rows disc).all (fun (r, b) => checkDisc r.bits r.p r.k b.1 b.2) = true)
+    (hd1 : checkDepth1Only rows split jMax = true) (N : ℕ) :
+    ∃ A ⊆ Finset.Icc 1 N, Erdos867V2.ConsecutiveSumFree A ∧
+      rowsDensity rows * (N : ℝ) -
+        (((type1List rows split jMax).length + (type2List rows split jMax).length : ℕ) : ℝ) -
+        rowsDiscLoss rows disc -
+        rowsTeleFloorLoss rows ≤ (A.card : ℝ) := by
+  obtain ⟨_, hslt, _, hall, _, hlast, hchain, _, _⟩ := checkRowsValid_unpack hv
+  set T := unionRows rows N
+  set A := greedySet T
+  have hTpos : ∀ x ∈ T, 0 < x := fun x hx => (Finset.mem_Icc.mp (unionRows_subset_Icc hv N hx)).1
+  obtain ⟨hA_sub, hA_csf, _⟩ := greedySet_props hTpos
+  refine ⟨A, hA_sub.trans (unionRows_subset_Icc hv N), hA_csf, ?_⟩
+  have hdel := del_card_le hv hpure hplen hjp hd1 (N := N)
+  have hcard_eq : (T \ A).card + A.card = T.card := Finset.card_sdiff_add_card_eq_card hA_sub
+  have hT_card : (T.card : ℝ) = ∑ i ∈ Finset.range rows.length, (((rows.getD i defaultRow).toFinset N).card : ℝ) := by
+    exact_mod_cast unionRows_card_eq_sum hv N
+  have hdisc_i : ∀ i, i < rows.length →
+      let r := rows.getD i defaultRow
+      let b := disc.getD i (0, 0)
+      checkDisc r.bits r.p r.k b.1 b.2 = true := by
+    intro i hi
+    simp only [List.all_eq_true] at hdisc
+    have hz : (rows.getD i defaultRow, disc.getD i (0, 0)) ∈ List.zip rows disc := by
+      rw [getD_eq_getElem' rows defaultRow hi, getD_eq_getElem' disc (0, 0) (by omega)]
+      have hlenz : (List.zip rows disc).length = rows.length := by simp [hlen_d]
+      have hmem := List.getElem_mem (l := List.zip rows disc) (n := i) (by omega)
+      simpa [List.getElem_zip] using hmem
+    exact hdisc _ hz
+  set n := rows.length
+  have hn_pos : 0 < n := by omega
+  -- Shared endpoint fractional remainders: f_end 0 = frac(u_0 * N), f_end (i+1) = frac(v_i * N)
+  let d : ℕ → ℝ := fun i => let r := rows.getD i defaultRow; (r.k : ℝ) / (r.p : ℝ)
+  let f_end : ℕ → ℝ := fun k =>
+    if k = 0 then
+      let r := rows.getD 0 defaultRow
+      ((r.un : ℝ) * N / r.ud) - ((r.un * N / r.ud : ℕ) : ℝ)
+    else
+      let r := rows.getD (k - 1) defaultRow
+      ((r.vn : ℝ) * N / r.vd) - ((r.vn * N / r.vd : ℕ) : ℝ)
+  -- Per-row lower bound keeping exact (hi_i - lo_i) endpoint difference!
+  have hrow_exact : ∀ i ∈ Finset.range n,
+      let r := rows.getD i defaultRow
+      let b := disc.getD i (0, 0)
+      ((r.vn : ℝ) / r.vd - (r.un : ℝ) / r.ud) * d i * N + d i * (f_end i - f_end (i + 1)) -
+        ((b.1 : ℝ) + (b.2 : ℝ)) / (r.p : ℝ) ≤ ((r.toFinset N).card : ℝ) := by
+    intro i hi
+    simp only [Finset.mem_range] at hi
+    set r := rows.getD i defaultRow
+    set b := disc.getD i (0, 0)
+    have hri := hall i hi
+    obtain ⟨hp, _, hbd⟩ := checkDisc_sound (hdisc_i i hi)
+    set lo := r.un * N / r.ud
+    set hi_n := r.vn * N / r.vd
+    have hle : lo ≤ hi_n := by
+      have hq1 : lo * r.ud ≤ r.un * N := Nat.div_mul_le_self _ _
+      have hq2 : r.vn * N < (hi_n + 1) * r.vd := by
+        have hq := Nat.div_add_mod (r.vn * N) r.vd
+        have hm := Nat.mod_lt (r.vn * N) hri.2.1
+        change r.vd * hi_n + r.vn * N % r.vd = r.vn * N at hq
+        have : (hi_n + 1) * r.vd = r.vd * hi_n + r.vd := by ring
+        have hm' : r.vn * N % r.vd < r.vd := hm
+        linarith
+      have hmul : lo * (r.ud * r.vd) < (hi_n + 1) * (r.ud * r.vd) := by
+        have h1 : lo * r.ud * r.vd ≤ r.un * N * r.vd := Nat.mul_le_mul_right r.vd hq1
+        have h2 : r.un * N * r.vd ≤ r.vn * N * r.ud := by
+          calc r.un * N * r.vd = N * (r.un * r.vd) := by ring
+            _ ≤ N * (r.vn * r.ud) := Nat.mul_le_mul_left N hri.2.2.2.1
+            _ = r.vn * N * r.ud := by ring
+        have h3 : r.vn * N * r.ud < (hi_n + 1) * r.vd * r.ud := Nat.mul_lt_mul_of_pos_right hq2 hri.1
+        linarith
+      have hlt' : lo < hi_n + 1 := Nat.lt_of_mul_lt_mul_right hmul
+      exact Nat.lt_succ_iff.mp hlt'
+    dsimp only
+    rw [r.card_eq_sub hle]
+    have hmono : prefMod r.bits r.p lo ≤ prefMod r.bits r.p hi_n := by
+      rw [prefMod_eq_card, prefMod_eq_card]
+      apply Finset.card_le_card
+      intro x hx; simp only [Finset.mem_filter, Finset.mem_Ioc] at hx ⊢
+      exact ⟨⟨hx.1.1, le_trans hx.1.2 hle⟩, hx.2⟩
+    rw [Nat.cast_sub hmono]
+    have hpR : (0 : ℝ) < r.p := by exact_mod_cast hp
+    have hhi_bd : ((r.k : ℝ) * hi_n - (b.1 : ℝ)) / r.p ≤ (prefMod r.bits r.p hi_n : ℝ) := by
+      rw [div_le_iff₀ hpR]
+      have : (r.k : ℝ) * hi_n ≤ (r.p : ℝ) * (prefMod r.bits r.p hi_n : ℝ) + (b.1 : ℝ) := by exact_mod_cast (hbd hi_n).1
+      linarith
+    have hlo_bd : (prefMod r.bits r.p lo : ℝ) ≤ ((r.k : ℝ) * lo + (b.2 : ℝ)) / r.p := by
+      rw [le_div_iff₀ hpR]
+      have : (r.p : ℝ) * (prefMod r.bits r.p lo : ℝ) ≤ (r.k : ℝ) * lo + (b.2 : ℝ) := by exact_mod_cast (hbd lo).2
+      linarith
+    have hf_next : f_end (i + 1) = ((r.vn : ℝ) * N / r.vd) - (hi_n : ℝ) := by
+      simp [f_end, r, hi_n]
+    have hf_cur : f_end i = ((r.un : ℝ) * N / r.ud) - (lo : ℝ) := by
+      cases i with
+      | zero => simp [f_end, r, lo]
+      | succ j =>
+        simp only [f_end, Nat.succ_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
+        have hc := hchain j (by omega)
+        set rp := rows.getD j defaultRow
+        have hrp := hall j (by omega)
+        have hratio : (rp.vn : ℝ) / rp.vd = (r.un : ℝ) / r.ud := by
+          have hp1 : (0 : ℝ) < rp.vd := by exact_mod_cast hrp.2.1
+          have hp2 : (0 : ℝ) < r.ud := by exact_mod_cast hri.1
+          have hcR : (rp.vn : ℝ) * r.ud = (r.un : ℝ) * rp.vd := by exact_mod_cast hc
+          field_simp; linarith
+        have hnat_eq : rp.vn * N / rp.vd = r.un * N / r.ud := by
+          have h1 : rp.vn * N * r.ud = r.un * N * rp.vd := by
+            calc rp.vn * N * r.ud = N * (rp.vn * r.ud) := by ring
+              _ = N * (r.un * rp.vd) := by rw [hc]
+              _ = r.un * N * rp.vd := by ring
+          have hpos1 := hrp.2.1
+          have hpos2 := hri.1
+          -- Both equal floor of same rational!
+          apply Nat.le_antisymm
+          · refine (Nat.le_div_iff_mul_le hpos2).mpr ?_
+            have hq := Nat.div_mul_le_self (rp.vn * N) rp.vd
+            have hm : (rp.vn * N / rp.vd) * rp.vd * r.ud ≤ rp.vn * N * r.ud := Nat.mul_le_mul_right r.ud hq
+            have hm' : (rp.vn * N / rp.vd) * r.ud * rp.vd ≤ r.un * N * rp.vd := by linarith
+            exact Nat.le_of_mul_le_mul_right hm' hpos1
+          · refine (Nat.le_div_iff_mul_le hpos1).mpr ?_
+            have hq := Nat.div_mul_le_self (r.un * N) r.ud
+            have hm : (r.un * N / r.ud) * r.ud * rp.vd ≤ r.un * N * rp.vd := Nat.mul_le_mul_right rp.vd hq
+            have hm' : (r.un * N / r.ud) * rp.vd * r.ud ≤ rp.vn * N * r.ud := by linarith
+            exact Nat.le_of_mul_le_mul_right hm' hpos2
+        rw [hnat_eq]
+        change (rp.vn : ℝ) * N / rp.vd - (lo : ℝ) = (r.un : ℝ) * N / r.ud - (lo : ℝ)
+        have h1 : (rp.vn : ℝ) * N / rp.vd = ((rp.vn : ℝ) / rp.vd) * N := by ring
+        have h2 : (r.un : ℝ) * N / r.ud = ((r.un : ℝ) / r.ud) * N := by ring
+        rw [h1, h2, hratio]
+    have hdiff_eq : (hi_n : ℝ) - (lo : ℝ) = ((r.vn : ℝ) / r.vd - (r.un : ℝ) / r.ud) * N + (f_end i - f_end (i + 1)) := by
+      rw [hf_cur, hf_next]; ring
+    have hsub_bd := sub_le_sub hhi_bd hlo_bd
+    have hsimp : ((r.k : ℝ) * hi_n - (b.1 : ℝ)) / r.p - ((r.k : ℝ) * lo + (b.2 : ℝ)) / r.p =
+        ((hi_n : ℝ) - (lo : ℝ)) * d i - ((b.1 : ℝ) + (b.2 : ℝ)) / r.p := by
+      simp only [d]; field_simp; ring
+    rw [hsimp, hdiff_eq] at hsub_bd
+    linarith
+  have hsum_ge : rowsDensity rows * (N : ℝ) - rowsDiscLoss rows disc +
+      ∑ i ∈ Finset.range n, d i * (f_end i - f_end (i + 1)) ≤ (T.card : ℝ) := by
+    rw [hT_card]
+    unfold rowsDensity rowsDiscLoss
+    rw [Finset.sum_mul, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i hi
+    have := hrow_exact i hi
+    simp only [d] at this ⊢
+    linarith
+  -- Bound the telescoping sum from below!
+  have hf0_nn : 0 ≤ f_end 0 := by
+    simp only [f_end, ↓reduceIte]
+    set r := rows.getD 0 defaultRow
+    have hud : (0 : ℝ) < r.ud := by exact_mod_cast (hall 0 hn_pos).1
+    have hmul : ((r.un * N / r.ud : ℕ) : ℝ) * r.ud ≤ (r.un : ℝ) * N := by exact_mod_cast Nat.div_mul_le_self (r.un * N) r.ud
+    have : ((r.un * N / r.ud : ℕ) : ℝ) ≤ (r.un : ℝ) * N / r.ud := (le_div_iff₀ hud).mpr hmul
+    linarith
+  have hfn_zero : f_end n = 0 := by
+    simp only [f_end, Nat.ne_of_gt hn_pos, ↓reduceIte]
+    set r := rows.getD (n - 1) defaultRow
+    have hvd : 0 < r.vd := (hall (n - 1) (by omega)).2.1
+    rw [hlast, Nat.mul_div_cancel_left N hvd]
+    have hvdR : (r.vd : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hvd
+    field_simp; ring
+  have hf_ub : ∀ i, i < n - 1 → 0 ≤ f_end (i + 1) ∧ f_end (i + 1) ≤ (((rows.getD i defaultRow).vd : ℝ) - 1) / ((rows.getD i defaultRow).vd : ℝ) := by
+    intro i hi
+    simp only [f_end, Nat.succ_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
+    set r := rows.getD i defaultRow
+    have hvd : 0 < r.vd := (hall i (by omega)).2.1
+    have hvdR : (0 : ℝ) < r.vd := by exact_mod_cast hvd
+    have hdiv := Nat.div_add_mod (r.vn * N) r.vd
+    have hmod := Nat.mod_lt (r.vn * N) hvd
+    have hq_le : r.vn * N % r.vd ≤ r.vd - 1 := by omega
+    have hdivR : (r.vn : ℝ) * N = (r.vd : ℝ) * ((r.vn * N / r.vd : ℕ) : ℝ) + ((r.vn * N % r.vd : ℕ) : ℝ) := by exact_mod_cast hdiv.symm
+    have hq_leR : ((r.vn * N % r.vd : ℕ) : ℝ) ≤ (r.vd : ℝ) - 1 := by
+      have : ((r.vd - 1 : ℕ) : ℝ) = (r.vd : ℝ) - 1 := by
+        rw [Nat.cast_sub (by omega), Nat.cast_one]
+      rw [← this]; exact_mod_cast hq_le
+    constructor
+    · rw [sub_nonneg, le_div_iff₀ hvdR]; linarith
+    · rw [sub_le_iff_le_add, div_le_iff₀ hvdR]
+      have hcancel : (((r.vd : ℝ) - 1) / (r.vd : ℝ)) * (r.vd : ℝ) = (r.vd : ℝ) - 1 := div_mul_cancel₀ _ (ne_of_gt hvdR)
+      linarith
+  have htele_eq : ∑ i ∈ Finset.range n, d i * (f_end i - f_end (i + 1)) =
+      d 0 * f_end 0 - d n * f_end n - ∑ i ∈ Finset.range n, (d i - d (i + 1)) * f_end (i + 1) := by
+    have h := sum_tele_identity d f_end n
+    have hneg : ∑ i ∈ Finset.range n, d i * (f_end i - f_end (i + 1)) =
+        - ∑ i ∈ Finset.range n, d i * (f_end (i + 1) - f_end i) := by
+      rw [← Finset.sum_neg_distrib]
+      apply Finset.sum_congr rfl; intro i _; ring
+    linarith
+  have htele_bd : ∑ i ∈ Finset.range n, (d i - d (i + 1)) * f_end (i + 1) ≤ rowsTeleFloorLoss rows := by
+    unfold rowsTeleFloorLoss
+    have hn_eq : n = (n - 1) + 1 := by omega
+    conv_lhs => rw [hn_eq, Finset.sum_range_succ, ← hn_eq]
+    rw [hfn_zero, mul_zero, add_zero]
+    apply Finset.sum_le_sum
+    intro i hi
+    have hi' : i < n - 1 := Finset.mem_range.mp hi
+    obtain ⟨h0, h1⟩ := hf_ub i hi'
+    have hmax : d i - d (i + 1) ≤ max 0 (d i - d (i + 1)) := le_max_right _ _
+    calc (d i - d (i + 1)) * f_end (i + 1)
+        ≤ max 0 (d i - d (i + 1)) * f_end (i + 1) := mul_le_mul_of_nonneg_right hmax h0
+      _ ≤ max 0 (d i - d (i + 1)) * (((rows.getD i defaultRow).vd : ℝ) - 1) / ((rows.getD i defaultRow).vd : ℝ) := by
+          rw [mul_div_assoc]; exact mul_le_mul_of_nonneg_left h1 (le_max_left _ _)
+      _ = max 0 (((rows.getD i defaultRow).k : ℝ) / ((rows.getD i defaultRow).p : ℝ) -
+                 ((rows.getD (i + 1) defaultRow).k : ℝ) / ((rows.getD (i + 1) defaultRow).p : ℝ)) *
+          ((((rows.getD i defaultRow).vd : ℝ) - 1) / ((rows.getD i defaultRow).vd : ℝ)) := by
+          simp only [d]; ring
+  have hd0_nn : 0 ≤ d 0 * f_end 0 := mul_nonneg (by positivity) hf0_nn
+  have hdelR : ((T \ A).card : ℝ) ≤ (((type1List rows split jMax).length + (type2List rows split jMax).length : ℕ) : ℝ) := by
+    exact_mod_cast hdel
+  have hcardR : ((T \ A).card : ℝ) + (A.card : ℝ) = (T.card : ℝ) := by exact_mod_cast hcard_eq
+  rw [htele_eq, hfn_zero, mul_zero, sub_zero] at hsum_ge
+  linarith
+
 end Erdos867Interval

@@ -1,4 +1,4 @@
-"""Static comment-stripped scan of all Lean proof modules in `lean-v3/` for forbidden constructs."""
+"""Static comment-stripped scan of all Lean proof modules in `lean/` for forbidden constructs."""
 import pathlib
 import re
 import sys
@@ -6,7 +6,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEAN_DIR = ROOT / "lean" if (ROOT / "lean").exists() else ROOT
 PROOF_DIR = LEAN_DIR / "Erdos" / "Proofs"
-ROOT_MOD = LEAN_DIR / "Erdos867839v3.lean"
+ROOT_MOD = LEAN_DIR / "Erdos867839v4.lean"
 
 PATTERNS = [
     ("sorry", r"\bsorry\b"),

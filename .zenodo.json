@@ -1,23 +1,21 @@
 {
-  "title": "Erdős Problems #867 and #839: Lean-verified 166729/302400 triple-resonance lower bounds (v3.0.0, QL-0048)",
+  "title": "Beyond Triple Resonance: Lean-Verified Lower Bounds, Error Telescoping, and Structural Ceilings for Erdős Problems #867 and #839 (v4.0.0)",
   "upload_type": "software",
-  "description": "<p>Version 3.0.0 release by Chandler Snively (Quana Labs, QL-0048). Lean 4.27.0 formalization (7 proof modules, 3,684 lines, balanced NatTree and foldOrTree checkers, 8/8 lean4checker EXIT=0 in 146.2 s, rfl-pinned to google-deepmind/formal-conjectures commit eaef1164e46409d504791834b49da8428f8b0db0), first-principles HiGHS Karp LP builder, independent Python/Rust verifiers, exact rational certificates, and standalone manuscript.</p><p>Headline result: <strong>166729/302400 &approx; 0.551352513228</strong> for both Erdős #867 (with explicit all-N error constant <strong>C = 169</strong>, 20 f(N) &gt; 11 N for all N &ge; 124,953 in Lean and N &ge; 40,449 via 847 Rust-verified CSF sets) and Erdős #839 (upper natural density &ge; 166729/302400), strictly beating both v2.0.2 (166379/302400) and Jordi Lores's reported finite bound (1380992183/2508226560 &approx; 0.550585104641, C = 209, N &ge; 53,492).</p><p>Produced with substantial AI assistance; not peer reviewed. Code: Apache-2.0. Manuscript, documentation, figures, and data: CC BY 4.0.</p>",
+  "description": "v4.0.0 release containing Lean 4.27.0 kernel-verified proofs for 100043/181440 (C=180), shared-endpoint floor telescoping across four constructions, pure-Lean O(rows) checkpoint cover (N >= 115,000), exact verification scripts, manuscript source/PDF, and SHA-256 manifest.",
   "creators": [
-    {"name": "Snively, Chandler", "affiliation": "Quana Labs"}
+    {
+      "name": "Snively, Chandler",
+      "affiliation": "Quana Labs"
+    }
   ],
-  "license": "Apache-2.0",
+  "version": "4.0.0",
+  "license": "apache-2.0",
   "keywords": [
-    "Erdős problems",
+    "Erdos problem 867",
+    "Erdos problem 839",
     "consecutive-sum-free",
-    "additive combinatorics",
-    "natural density",
-    "finite error term",
-    "formal verification",
     "Lean 4",
-    "Mathlib"
-  ],
-  "related_identifiers": [
-    {"identifier": "https://github.com/dreadpiratechan/erdos-867-839", "relation": "isSupplementTo", "scheme": "url"}
-  ],
-  "version": "3.0.0"
+    "formal verification",
+    "additive combinatorics"
+  ]
 }

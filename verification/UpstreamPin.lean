@@ -1,17 +1,6 @@
-import Erdos867839v3
+import Erdos867839v4
 
-/-!
-# Upstream Statement Pin (`google-deepmind/formal-conjectures` `eaef1164e46409d504791834b49da8428f8b0db0`)
-
-Copies verbatim the definitions from:
-- `FormalConjectures/ErdosProblems/867.lean` (`Erdos867.ConsecutiveSumFree`)
-- `FormalConjectures/ErdosProblems/839.lean` (`Erdos839.SumOfConsecutiveFree`)
-- `FormalConjecturesForMathlib/Data/Set/Density.lean` (`partialDensity`, `upperDensity`)
-
-Proves `rfl` definitional equality against `Erdos867V2.*` / `Erdos839V2.*` and re-states all
-headline v3 theorems directly in terms of the upstream definitions.
-Run from `lean-v3/`:  lake env lean verification/UpstreamPin.lean
--/
+/-! # Upstream Statement Pin (`google-deepmind/formal-conjectures` `eaef1164e46409d504791834b49da8428f8b0db0`) -/
 
 open Filter Set
 
@@ -35,53 +24,62 @@ noncomputable def upperDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot
 end Upstream
 
 /-! ## Exact `rfl` Definitional Equality Pins -/
-
 example : @Upstream.ConsecutiveSumFree = @Erdos867V2.ConsecutiveSumFree := rfl
 example : @Upstream.SumOfConsecutiveFree = @Erdos839V2.SumOfConsecutiveFree := rfl
 example : @Upstream.partialDensity ℕ = @Erdos839V2.partialDensity ℕ := rfl
 example : @Upstream.upperDensity ℕ = @Erdos839V2.upperDensity ℕ := rfl
 
-/-! ## Direct Upstream-Typed Headline Theorems -/
+/-! ## Direct Upstream-Typed Headline v4 Theorems -/
+theorem upstream_erdos867_v4_tight_all :
+    ∀ N : ℕ, ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
+      (100043 / 181440 : ℝ) * (N : ℝ) - 180 ≤ (A.card : ℝ) :=
+  Erdos867TrV4.erdos867_v4_tight_all
 
-theorem upstream_erdos867_v3_tight_all :
-    ∀ N : ℕ,
-      ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
-        (166729 / 302400 : ℝ) * (N : ℝ) - 169 ≤ (A.card : ℝ) :=
-  Erdos867TrV3.erdos867_v3_tight_all
-
-theorem upstream_erdos867_v3_tight :
-    ∀ N : ℕ, 1 ≤ N →
-      ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
-        (166729 / 302400 : ℝ) * (N : ℝ) - 169 ≤ (A.card : ℝ) :=
-  Erdos867TrV3.erdos867_v3_tight
-
-theorem upstream_erdos867_v3_exceeds_11_20 :
-    ∀ N : ℕ, 124953 ≤ N →
-      ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
-        (11 / 20 : ℝ) * (N : ℝ) < (A.card : ℝ) :=
-  Erdos867TrV3.erdos867_v3_exceeds_11_20
-
-theorem upstream_erdos867_v3_beats_lores :
-    (1380992183 / 2508226560 : ℝ) < (166729 / 302400 : ℝ) ∧
+theorem upstream_erdos867_v4_beats_v3 :
+    (166729 / 302400 : ℝ) < (100043 / 181440 : ℝ) ∧
     ∃ C : ℝ, ∀ N : ℕ, 1 ≤ N →
       ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
-        (166729 / 302400 : ℝ) * (N : ℝ) - C ≤ (A.card : ℝ) :=
-  Erdos867TrV3.erdos867_v3_beats_lores
+        (100043 / 181440 : ℝ) * (N : ℝ) - C ≤ (A.card : ℝ) :=
+  Erdos867TrV4.erdos867_v4_beats_v3
 
-theorem upstream_erdos839_v3_upper_density :
+theorem upstream_erdos867_v4_beats_lores :
+    (1380992183 / 2508226560 : ℝ) < (100043 / 181440 : ℝ) ∧
+    ∃ C : ℝ, ∀ N : ℕ, 1 ≤ N →
+      ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
+        (100043 / 181440 : ℝ) * (N : ℝ) - C ≤ (A.card : ℝ) :=
+  Erdos867TrV4.erdos867_v4_beats_lores
+
+theorem upstream_erdos839_v4_upper_density :
     ∃ a : ℕ → ℕ, (∀ n, 1 ≤ a n) ∧ StrictMono a ∧ Upstream.SumOfConsecutiveFree a ∧
-      (166729 / 302400 : ℝ) ≤ Upstream.upperDensity (Set.range a) :=
-  Erdos839TrV3.erdos839_v3_upper_density
+      (100043 / 181440 : ℝ) ≤ Upstream.upperDensity (Set.range a) :=
+  Erdos839TrV4.erdos839_v4_upper_density
 
-theorem upstream_erdos839_v3_beats_lores :
-    (1380992183 / 2508226560 : ℝ) < (166729 / 302400 : ℝ) ∧
-    ∃ a : ℕ → ℕ, (∀ n, 1 ≤ a n) ∧ StrictMono a ∧ Upstream.SumOfConsecutiveFree a ∧
-      (166729 / 302400 : ℝ) ≤ Upstream.upperDensity (Set.range a) :=
-  Erdos839TrV3.erdos839_v3_beats_lores
+theorem upstream_erdos867_trv3_c160_all :
+    ∀ N : ℕ, ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
+      (166729 / 302400 : ℝ) * (N : ℝ) - 160 ≤ (A.card : ℝ) :=
+  Erdos867TrV3V4.erdos867_trv3_c160_all
 
-#print axioms upstream_erdos867_v3_tight_all
-#print axioms upstream_erdos867_v3_tight
-#print axioms upstream_erdos867_v3_exceeds_11_20
-#print axioms upstream_erdos867_v3_beats_lores
-#print axioms upstream_erdos839_v3_upper_density
-#print axioms upstream_erdos839_v3_beats_lores
+theorem upstream_erdos867_trv3_exceeds_11_20_from_115000 :
+    ∀ N : ℕ, 115000 ≤ N →
+      ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
+        (11 / 20 : ℝ) * (N : ℝ) < (A.card : ℝ) :=
+  Erdos867TrV3V4Cover.erdos867_trv3_exceeds_11_20_from_115000
+
+theorem upstream_erdos867_sp29_tight_all :
+    ∀ N : ℕ, ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
+      (3596333 / 6531840 : ℝ) * (N : ℝ) - 162 ≤ (A.card : ℝ) :=
+  Erdos867Sp29.erdos867_sp29_tight_all
+
+theorem upstream_erdos867_c15d_c110_all :
+    ∀ N : ℕ, ∃ A ⊆ Finset.Icc 1 N, Upstream.ConsecutiveSumFree A ∧
+      (166379 / 302400 : ℝ) * (N : ℝ) - 110 ≤ (A.card : ℝ) :=
+  Erdos867C15dV4.erdos867_c15d_c110_all
+
+#print axioms upstream_erdos867_v4_tight_all
+#print axioms upstream_erdos867_v4_beats_v3
+#print axioms upstream_erdos867_v4_beats_lores
+#print axioms upstream_erdos839_v4_upper_density
+#print axioms upstream_erdos867_trv3_c160_all
+#print axioms upstream_erdos867_trv3_exceeds_11_20_from_115000
+#print axioms upstream_erdos867_sp29_tight_all
+#print axioms upstream_erdos867_c15d_c110_all

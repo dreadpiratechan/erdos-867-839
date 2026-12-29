@@ -1,4 +1,4 @@
-"""Generate or verify MANIFEST.sha256 for the standalone v3.0.0 release repository."""
+"""Generate or verify MANIFEST.sha256 for the standalone v4.0.0 release repository."""
 from __future__ import annotations
 
 import argparse
