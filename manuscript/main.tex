@@ -36,7 +36,7 @@
 \address{Quana Labs}
 \email{lab@quanalabs.com}
 
-\date{29 December 2026 (v2.0.1; Quana Labs QL-0055)}
+\date{28 December 2026 (v2.0.2; Quana Labs QL-0048)}
 
 \subjclass[2020]{11B75, 11B05, 05D05, 68V20}
 \keywords{consecutive-sum-free sets, Erd\H{o}s problems, finite error term, natural density, periodic residue patterns, formal verification, Lean 4}
@@ -58,7 +58,7 @@ We also report a $5.12 \times 10^9$-evaluation discovery campaign (81 jobs acros
 \maketitle
 
 \begin{center}
-\fbox{\parbox{0.94\textwidth}{\small\textbf{Status and Epistemic Summary (v2.0.1, 29 December 2026, Quana Labs QL-0055).}
+\fbox{\parbox{0.94\textwidth}{\small\textbf{Status and Epistemic Summary (v2.0.2, 28 December 2026, Quana Labs QL-0048).}
 This preprint has \textbf{not} undergone independent human peer review. The computational campaign, Lean~4 formalizations, verifiers, and manuscript were produced with substantial AI assistance under the direction of the author (Appendix~\ref{app:ai}). Results are strictly separated by verification tier:
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \textbf{Tier 1 (Lean~4.27.0 + \texttt{lean4checker}):} \lean{erdos867\_tight\_118\_all} ($\forall N \in \N$, $C = 118$), \lean{erdos867\_exceeds\_11\_20\_from\_604801} ($20f(N)>11N$ for all $N \ge 604{,}801$), and \lean{erdos839\_upper\_density\_166379\_302400} ($\ud \ge 166379/302400$). $7$ proof modules ($3{,}425$ lines), $636$ constants ($512$ theorems), $0$ project axioms, $0$ \lean{sorry}/\lean{native\_decide}, $4/4$ \lean{UpstreamPin} theorems \lean{rfl}-pinned to \texttt{google-deepmind/formal-conjectures} commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}, and $8/8$ modules independently replayed by \texttt{lean4checker} v4.27.0 with exit~$0$ ($185.5\,\mathrm{s}$ total).
@@ -132,7 +132,7 @@ Folklore & $(N/2, N]$ & $1/2$ & $0.500000$ & $0$ & Lean in FC~\cite{FormalConjec
 \end{tabular}}
 
 \smallskip
-\footnotesize *Local completion of \texttt{c15d}; v2.0.1 tight formalization packaged 29~December~2026 (QL-0055, relocated from provisional QL-0048).
+\footnotesize *Local completion of \texttt{c15d}; v2.0.2 tight formalization packaged 29~December~2026 UTC (Quana Labs QL-0048).
 \end{table}
 
 For infinite \#839 upper density, Yi~Yu~\cite{YiYu2026Zenodo} gives an unformalized transfer theorem yielding $\ge 13/24$; Theorem~\ref{thm:839v2} remains the strongest public, Lean-kernel-verified lower bound. On the upper-bound side (context only), Santamar\'ia~\cite{Santamaria2026} verified $1771/2700 \approx 0.655926$ in Lean, Lores~\cite{Lores2026Upper} obtained $13865/21168 \approx 0.654998$ via CaDiCaL + \texttt{cake\_lpr}, and Narosky~\cite{Narosky2026} bounded the distinct upper logarithmic density by $0.6165015635$. Exact finite maxima $f(1),\dots,f(40)$ match OEIS~\texttt{A403276}~\cite{OEIS_A403276}.
