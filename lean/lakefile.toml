@@ -17,3 +17,6 @@ globs = ["Erdos.+"]
 
 [[lean_lib]]
 name = "Erdos867839v4"
+
+[[lean_lib]]
+name = "Erdos867839v5"

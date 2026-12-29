@@ -1,14 +1,14 @@
 {
-  "title": "Beyond Triple Resonance: Lean-Verified Lower Bounds, Error Telescoping, and Structural Ceilings for Erdős Problems #867 and #839 (v4.0.0)",
+  "title": "Formalized Density Bounds, Cutoff Upper Bounds, Finite Thresholds, and Divergent Reciprocal Sums for Erdős Problems #867 and #839 (v5.0.0)",
   "upload_type": "software",
-  "description": "v4.0.0 release containing Lean 4.27.0 kernel-verified proofs for 100043/181440 (C=180), shared-endpoint floor telescoping across four constructions, pure-Lean O(rows) checkpoint cover (N >= 115,000), exact verification scripts, manuscript source/PDF, and SHA-256 manifest.",
+  "description": "v5.0.0 release containing 42 Lean 4.27.0 proof modules (44/44 lean4checker replay, 18/18 upstream pins, 0 project axioms): coupled-prefix error constants across 6 constructions (tr_B5_left_FREE 100043/181440 C=153, new non-1/5 r8_sp29_b3l_p48 599677/1088640 C=154 beating Lores, new u0=1/6 r6e_u16_best 941/1728 C=67), pure-Lean N >= 42,618 cover, 7 Level-5 cutoff upper bounds (incl. u0=1/5 <= 197/360 N + 119 < 11/20 N), Erdos839DivRecip (limsup >= 1/2, liminf = 0, divergent reciprocal sum), pure-stdlib exact dual certificates (incl. B7-free u0=1/6 <= 0.556589 < 14/25), exact f(1..126), compiled PDF manuscript, and SHA-256 manifest.",
   "creators": [
     {
       "name": "Snively, Chandler",
       "affiliation": "Quana Labs"
     }
   ],
-  "version": "4.0.0",
+  "version": "5.0.0",
   "license": "apache-2.0",
   "keywords": [
     "Erdos problem 867",

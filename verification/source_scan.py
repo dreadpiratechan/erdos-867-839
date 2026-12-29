@@ -6,7 +6,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEAN_DIR = ROOT / "lean" if (ROOT / "lean").exists() else ROOT
 PROOF_DIR = LEAN_DIR / "Erdos" / "Proofs"
-ROOT_MOD = LEAN_DIR / "Erdos867839v4.lean"
+ROOT_MODS = [LEAN_DIR / "Erdos867839v4.lean", LEAN_DIR / "Erdos867839v5.lean"]
 
 PATTERNS = [
     ("sorry", r"\bsorry\b"),
@@ -53,8 +53,9 @@ def strip_lean_comments(text: str) -> str:
 
 def main():
     files = sorted(PROOF_DIR.glob("*.lean"))
-    if ROOT_MOD.exists():
-        files.append(ROOT_MOD)
+    for rm in ROOT_MODS:
+        if rm.exists():
+            files.append(rm)
     if len(files) < 7:
         print(f"ERROR: expected at least 7 Lean files, found {len(files)}")
         return 1

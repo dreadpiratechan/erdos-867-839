@@ -1,0 +1,58 @@
+﻿=== tr_B5_left_FREE [31000..42618] v_every=1 deep ===
+FAIL M=31980 |A|=17589 diff=0
+FAIL M=31981 |A|=17589 diff=-11
+FAIL M=31982 |A|=17589 diff=-22
+FAIL M=31983 |A|=17589 diff=-33
+FAIL M=31993 |A|=17596 diff=-3
+FAIL M=32340 |A|=17786 diff=-20
+FAIL M=32341 |A|=17787 diff=-11
+FAIL M=32342 |A|=17788 diff=-2
+FAIL M=32402 |A|=17821 diff=-2
+FAIL M=32424 |A|=17832 diff=-24
+FAIL M=33971 |A|=18684 diff=-1
+FAIL M=33972 |A|=18684 diff=-12
+FAIL M=33973 |A|=18684 diff=-23
+FAIL M=33974 |A|=18683 diff=-54
+DONE cert=<REPO>/computation/data\tr_B5_left_FREE.json deep=true range=[31000..42618] sets=442 fails=14 first_fail=31980 t=20.65s
+=== tr_166729_302400 [31000..42618] v_every=1 deep ===
+FAIL M=31119 |A|=17115 diff=-9
+FAIL M=31982 |A|=17589 diff=-22
+FAIL M=31983 |A|=17589 diff=-33
+FAIL M=31993 |A|=17596 diff=-3
+FAIL M=32415 |A|=17827 diff=-25
+FAIL M=33960 |A|=18677 diff=-20
+FAIL M=33961 |A|=18677 diff=-31
+FAIL M=33962 |A|=18677 diff=-42
+FAIL M=33963 |A|=18674 diff=-113
+FAIL M=33964 |A|=18678 diff=-44
+FAIL M=33965 |A|=18680 diff=-15
+FAIL M=33966 |A|=18679 diff=-46
+FAIL M=33967 |A|=18679 diff=-57
+FAIL M=33968 |A|=18681 diff=-28
+FAIL M=33969 |A|=18681 diff=-39
+FAIL M=33970 |A|=18683 diff=-10
+FAIL M=33971 |A|=18683 diff=-21
+FAIL M=33972 |A|=18683 diff=-32
+FAIL M=33973 |A|=18683 diff=-43
+FAIL M=33974 |A|=18682 diff=-74
+DONE cert=<REPO>/computation/data\tr_166729_302400.json deep=true range=[31000..42618] sets=461 fails=20 first_fail=31119 t=16.24s
+=== sp29_r8 on ALL 14 trv4 fails + [31978..32425] v_every=1 deep ===
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[31980..31980] sets=1 fails=0 first_fail=0 t=0.05s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[31981..31981] sets=1 fails=0 first_fail=0 t=0.06s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[31982..31982] sets=1 fails=0 first_fail=0 t=0.06s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[31983..31983] sets=1 fails=0 first_fail=0 t=0.06s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[31993..31993] sets=1 fails=0 first_fail=0 t=0.05s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[32340..32340] sets=1 fails=0 first_fail=0 t=0.04s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[32341..32341] sets=1 fails=0 first_fail=0 t=0.05s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[32342..32342] sets=1 fails=0 first_fail=0 t=0.02s
+FAIL M=32402 |A|=17819 diff=-42
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[32402..32402] sets=1 fails=1 first_fail=32402 t=0.10s
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[32424..32424] sets=1 fails=0 first_fail=0 t=0.07s
+FAIL M=33971 |A|=18681 diff=-61
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[33971..33971] sets=1 fails=1 first_fail=33971 t=0.05s
+FAIL M=33972 |A|=18682 diff=-52
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[33972..33972] sets=1 fails=1 first_fail=33972 t=0.07s
+FAIL M=33973 |A|=18682 diff=-63
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[33973..33973] sets=1 fails=1 first_fail=33973 t=0.07s
+FAIL M=33974 |A|=18683 diff=-54
+DONE cert=<REPO>/computation/data\r8_sp29_b3l_p48.json deep=true range=[33974..33974] sets=1 fails=1 first_fail=33974 t=0.07s

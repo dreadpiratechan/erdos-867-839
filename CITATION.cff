@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this repository/release as below."
-title: "Beyond Triple Resonance: Lean-Verified Lower Bounds, Error Telescoping, and Structural Ceilings for Erdős Problems #867 and #839"
+title: "Formalized Density Bounds, Cutoff Upper Bounds, Finite Thresholds, and Divergent Reciprocal Sums for Erdős Problems #867 and #839"
 authors:
   - family-names: Snively
     given-names: Chandler
     affiliation: "Quana Labs"
     email: "lab@quanalabs.com"
-version: "4.0.0"
-date-released: "2026-12-28"
+version: "5.0.0"
+date-released: "2026-12-29"
 license: "Apache-2.0"
 repository-code: "https://github.com/dreadpiratechan/erdos-867-839"
 keywords:
