@@ -30,512 +30,250 @@
 \newcommand{\CSF}{\mathrm{CSF}}
 \newcommand{\SCF}{\mathrm{SCF}}
 
-\title[Lower bounds for Erd\H{o}s Problems \#867 and \#839]{A Lean-Verified Lower Bound of $166379/302400$ for Finite and Infinite Consecutive-Sum-Free Sets (Erd\H{o}s Problems \#867 and \#839)}
+\title[Sharp Finite Error Terms for Erd\H{o}s \#867 and \#839]{Sharp Finite Error Terms and a Compact Lean Formalization for Erd\H{o}s Problems \#867 and \#839 ($166379/302400$, $C = 118$)}
 
 \author{Chandler Snively}
 \address{Quana Labs}
 \email{lab@quanalabs.com}
 
-\date{28 December 2026}
+\date{29 December 2026 (v2.0.0; Quana Labs QL-0048)}
 
 \subjclass[2020]{11B75, 11B05, 05D05, 68V20}
-\keywords{consecutive-sum-free sets, Erd\H{o}s problems, natural density, periodic residue patterns, formal verification, Lean 4}
+\keywords{consecutive-sum-free sets, Erd\H{o}s problems, finite error term, natural density, periodic residue patterns, formal verification, Lean 4}
 
 \begin{document}
 
 \begin{abstract}
-A finite set of positive integers $A = \{a_1 < \dots < a_t\} \subseteq \{1,\dots,N\}$ is \emph{consecutive-sum-free} (Erd\H{o}s Problem~\#867) if no sum of two or more consecutive elements $a_i + a_{i+1} + \dots + a_j$ ($i < j$) belongs to $A$. Its infinite counterpart (Erd\H{o}s Problem~\#839) asks about strictly increasing sequences $1 \le a_1 < a_2 < \dots$ in which no term equals a sum of consecutive earlier terms. Freud~(1993) disproved Erd\H{o}s's conjecture that $|A| \le N/2 + O(1)$ by achieving density $19/36$ in both settings, and Coppersmith and Phillips~(1996) obtained $\frac{13}{24}N - O(1) \le |A| \le (\frac{2}{3} - \frac{1}{512})N + \log N$ for the finite problem.
+A finite set of positive integers $A \subseteq \{1,\dots,N\}$ is \emph{consecutive-sum-free} (Erd\H{o}s Problem~\#867) if no sum of two or more consecutive elements belongs to $A$. Its infinite counterpart (Erd\H{o}s Problem~\#839) asks about strictly increasing sequences $1 \le a_0 < a_1 < \dots$ in which no term equals a sum of consecutive earlier terms. Freud~(1993) achieved density $19/36$ in both settings, and Coppersmith and Phillips~(1996) obtained $\frac{13}{24}N - O(1) \le f(N) \le (\frac{2}{3} - \frac{1}{512})N + \log N$.
 
-We present an explicit $9$-band periodic residue construction ($G = 120$, $Q = 144$, $c_0 = 15$, $J = 7$, $P = 60480$) together with a table-parametric Lean~4.27.0 formalization proving that there exists an explicit constant $C$ ($C = 35{,}949{,}576$ in the formalized argument) such that for every $N \in \N$ there is a consecutive-sum-free set $A \subseteq \{1,\dots,N\}$ with
+Building on our v1.0.0 formalization of the $9$-band periodic residue construction \texttt{c15d} (density $\rho = 166379/302400 \approx 0.550195105820$, initial Lean error constant $C = 35{,}949{,}576$), we introduce a directed Type-1/Type-2 deletion charging argument together with a merged minimal-period rounding bound and a redesigned, zero-Mathlib-kernel Lean~4.27.0 formalization ($7$ proof modules, $3{,}425$ lines, $<400\,\mathrm{MB}$ peak RAM, $185.5\,\mathrm{s}$ \texttt{lean4checker} replay). We prove in Lean~4.27.0 that for \emph{every} $N \in \N$ there is a consecutive-sum-free set $A \subseteq \{1,\dots,N\}$ with
 \[
-|A| \;\ge\; \frac{166379}{302400}\,N - C \;\approx\; 0.550195105820\,N - C,
+|A| \;\ge\; \frac{166379}{302400}\,N - 118,
 \]
-and in particular $f(N) > \frac{11}{20}N$ for all sufficiently large $N$. Using a single-pass global greedy gluing across rapidly separating scales, the same Lean framework proves that there exists a strictly increasing positive sum-of-consecutive-free sequence whose range has upper natural density at least $166379/302400$ (and at most $2/3$, by a companion formalization of Adenwalla's pair-sum bound). All $12$ proof modules compile cleanly with zero \texttt{sorry}, pass \texttt{lean4checker}, depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and are pinned by \texttt{rfl} to the verbatim definitions in \texttt{google-deepmind/formal-conjectures}.
+a \textbf{$304{,}657\times$ tightening} of v1.0.0 and \textbf{$1.77\times$ tighter} than Jordi Lores's reported $C = 209$ (22~December~2026), yielding $20 f(N) > 11 N$ for every integer $N \ge 604{,}801$ inside Lean. Outside Lean, exact full-period evaluation over $L_{\mathrm{full}} = 1{,}814{,}400$ sharpens the all-$N$ error constant on the masked candidate set to $C = 83$ ($2.52\times$ tighter than $209$), and $7{,}005$ independently CSF-verified explicit Rust sets extend $20 f(N) > 11 N$ to every integer $N \ge 154{,}823$. The same Lean framework establishes an infinite sum-of-consecutive-free sequence with upper natural density at least $166379/302400$.
 
-We also document a transparent comparison with competing December~2026 results: our bound is the strongest known public, Lean-kernel-verified lower bound for both \#867 and \#839, though for finite \#867 alone Jordi Lores (22~December~2026) reports the higher constant $1380992183/2508226560 \approx 0.550585$ via private files and an AI-refereed written proof whose headline Lean file did not finish compiling during review. Neither of the two open questions of Erd\H{o}s Problem~\#839 ($\limsup a_n/n = \infty$ and logarithmic density~$0$) is addressed here. The construction search, formalization, and manuscript drafting were carried out with substantial AI assistance (Appendix~\ref{app:ai}).
+We also report a $5.12 \times 10^9$-evaluation discovery campaign (81 jobs across three custom Rust engines, RTX~5060~Ti exhaustive single-band scans, and HiGHS linear programming), proving a universal support-cutoff theorem ($u_0 \in [1/5, 1/4] \Rightarrow \delta \le 3/4 - u_0$), exact modular ceilings and Karp cycle limits on the bands of \texttt{c15d}, coupled $5$-parameter cone rigidity, and three distinct exact-checked non-\texttt{c15d} constructions (including \texttt{openmid\_443549\_806400} $= 443549/806400$ and \texttt{cak243\_529841\_967680} $= 529841/967680$). All theorems are audited to use only standard axioms and are pinned by \lean{rfl} to \texttt{google-deepmind/formal-conjectures}. Our construction does \emph{not} surpass Lores's private finite bound $1380992183/2508226560 \approx 0.550585$, and neither open question of \#839 is addressed. Substantial AI assistance was used (Appendix~\ref{app:ai}).
 \end{abstract}
 
 \maketitle
 
 \begin{center}
-\fbox{\parbox{0.93\textwidth}{\small\textbf{Status and Verification Summary (28 December 2026).}
-This preprint has \textbf{not} undergone independent human peer review. The computational search, Lean~4 proofs, independent verification scripts, and prose drafting were developed with substantial AI assistance under the direction of the author (Appendix~\ref{app:ai}).
+\fbox{\parbox{0.94\textwidth}{\small\textbf{Status and Epistemic Summary (v2.0.0, 29 December 2026, Quana Labs QL-0048).}
+This preprint has \textbf{not} undergone independent human peer review. The computational campaign, Lean~4 formalizations, verifiers, and manuscript were produced with substantial AI assistance under the direction of the author (Appendix~\ref{app:ai}). Results are strictly separated by verification tier:
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item \textbf{Formal verification:} Standalone Lean~4.27.0 / Mathlib project (\texttt{12} proof modules, \texttt{5{,}135} lines), zero \texttt{sorry}/\texttt{native\_decide}/\texttt{axiom}, strict \texttt{lakefile.toml} (no \texttt{warn.sorry = false}), audited by \texttt{AxiomAudit.lean} and replayed by \texttt{lean4checker} (standard axioms only). Definitions pinned by \texttt{rfl} to \texttt{google-deepmind/formal-conjectures} commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}. Verified audit totals: $1{,}341$ constants ($1{,}179$ theorems) across $12$ modules, $17{,}495$ constants visited in the full dependency walk, $0$ project axioms, $14/14$ \texttt{UpstreamPin} theorems on standard axioms only, and $13/13$ modules ($12$ proof modules plus \texttt{Erdos867839}) independently replayed by \texttt{lean4checker} v4.27.0 with exit~$0$ ($1{,}175\,\mathrm{s}$ total).
-\item \textbf{Independent checks:} Clean-room Python exact-rational checker (\texttt{verify\_independent.py}) passes on \texttt{c15d} ($45/45$ emitter-to-emitter \textup{(C1)} triples disjoint; literal interval check at $m=1,2$ and window check at $m=4,10$) plus $7$ regression/oracle tables. Independent Rust verifier (\texttt{verify\_csf}) confirms $0$ violations and exact offset $-22$ at $m=420$ ($N=7{,}257{,}600$, $|A|=3{,}993{,}074$) and $m=2520$ ($N=43{,}545{,}600$, $|A|=23{,}958{,}554$).
-\item \textbf{Priority status (as of 28 December 2026):} Baseline formalization completed locally on 23~October~2026. Strongest known \emph{public, Lean-kernel-verified} lower bound for both \#867 and \#839. \emph{Not} the global record across private/non-Lean finite \#867 work: Jordi Lores (22~December~2026) reports $1380992183/2508226560 \approx 0.550585$ (private files; incomplete headline Lean build). The body of Coppersmith--Phillips~(1996) remains paywalled and unread; all secondary records report $13/24$.
-\item \textbf{Open questions untouched:} Erd\H{o}s~\#839 parts~(i) and~(ii) remain open.
+\item \textbf{Tier 1 (Lean~4.27.0 + \texttt{lean4checker}):} \lean{erdos867\_tight\_118\_all} ($\forall N \in \N$, $C = 118$), \lean{erdos867\_exceeds\_11\_20\_from\_604801} ($20f(N)>11N$ for all $N \ge 604{,}801$), and \lean{erdos839\_upper\_density\_166379\_302400} ($\ud \ge 166379/302400$). $7$ proof modules ($3{,}425$ lines), $636$ constants ($512$ theorems), $0$ project axioms, $0$ \lean{sorry}/\lean{native\_decide}, $4/4$ \lean{UpstreamPin} theorems \lean{rfl}-pinned to \texttt{google-deepmind/formal-conjectures} commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}, and $8/8$ modules independently replayed by \texttt{lean4checker} v4.27.0 with exit~$0$ ($185.5\,\mathrm{s}$ total).
+\item \textbf{Tier 2 (Exact Python \texttt{Fraction} / Rust explicit sets):} Masked full-period rounding bound $C \le 82.991181 \le 83$ ($L_{\mathrm{full}} = 1{,}814{,}400$); explicit Rust covering of $[154{,}823, 604{,}899]$ using $7{,}005$ CSF-verified sets (combined with Tier~1 tail: $20f(N)>11N$ for all $N \ge 154{,}823$).
+\item \textbf{Tier 3 (Exact Python \textup{(C1)}-checked, not Lean):} \texttt{openmid\_443549\_806400} ($443549/806400$), \texttt{d736\_126353\_230400} ($126353/230400$), \texttt{cak243\_529841\_967680} ($529841/967680$).
+\item \textbf{Independent referee audit:} AI adversarial mathematical referee (29~December~2026) returned \textsc{PASS WITH MINOR FINDINGS} ($0$ critical findings; sole major gate item---DLL lookup on Windows---resolved by running all $8/8$ \texttt{lean4checker} checks under \texttt{lake env}; all minor code/threshold items fixed).
+\item \textbf{Priority and open problems:} Strongest known \emph{public, Lean-verified} lower bound for both \#867 and \#839, and smallest rigorous all-$N$ error constant reported for any $>0.55$ construction. Does \emph{not} beat Jordi Lores's private Dec~22 finite bound $1380992183/2508226560$. Both open questions of \#839 remain untouched.
 \end{itemize}}}
 \end{center}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
-Let $A \subseteq \{1,\dots,N\}$ be a finite set of positive integers, written in increasing order as $a_1 < a_2 < \dots < a_t$. Following Erd\H{o}s~\cite{Erdos1992} (Problem~\#867 in Bloom's archive~\cite{ErdosProblems867}), we say that $A$ is \emph{consecutive-sum-free} ($\CSF$) if there are no indices $1 \le i < j \le t$ such that
+A finite set of positive integers $A = \{a_1 < \dots < a_t\} \subseteq \{1,\dots,N\}$ is \emph{consecutive-sum-free} ($\CSF$, Erd\H{o}s Problem~\#867~\cite{Erdos1992,ErdosProblems867}) if no sum of two or more consecutive elements $a_i + \dots + a_j$ ($i < j$) belongs to $A$. Write $f(N)$ for the maximum size of such a set. Freud~\cite{Freud1993} disproved Erd\H{o}s's conjecture that $f(N) \le N/2 + O(1)$ by constructing density $19/36$, and Coppersmith and Phillips~\cite{CoppersmithPhillips1996} proved
 \[
-a_i + a_{i+1} + \dots + a_j \;\in\; A.
-\]
-Equivalently, matching the formal definition in \texttt{google-deepmind/formal-conjectures}~\cite{FormalConjectures}, for all $m, n \in \N$ with $|[m,n] \cap A| \ge 2$, the sum $\sum_{a \in [m,n] \cap A} a$ does not belong to $A$. Let
-\[
-f(N) \;=\; \max\bigl\{\,|A| : A \subseteq \{1,\dots,N\},\; A \text{ consecutive-sum-free}\,\bigr\}.
-\]
-The interval $(N/2, N] \cap \N$ is trivially $\CSF$, giving $f(N) \ge N/2 - O(1)$. Erd\H{o}s asked whether $f(N) \le N/2 + O(1)$. Freud~\cite{Freud1993} disproved this by constructing $\CSF$ sets of density $19/36 = 0.52777\ldots$, and Coppersmith and Phillips~\cite{CoppersmithPhillips1996} (preprint November~1992) established
-\begin{equation}\label{eq:coph}
 \frac{13}{24}\,N - O(1) \;\le\; f(N) \;\le\; \left(\frac{2}{3} - \frac{1}{512}\right)N + \log N.
-\end{equation}
-
-The infinite analogue is Erd\H{o}s Problem~\#839~\cite{Erdos1978,Erdos1992,ErdosProblems839}. Call a strictly increasing sequence $1 \le a_0 < a_1 < \dots$ of positive integers \emph{sum-of-consecutive-free} ($\SCF$) if for all $i \in \N$ and all $0 \le j \le k < i$,
-\[
-a_i \;\neq\; \sum_{\ell=j}^{k} a_\ell.
 \]
-(Note that the case $j=k$ holds automatically by strict monotonicity.) The two main open questions of Problem~\#839 ask whether every such sequence satisfies (i)~$\limsup_{n\to\infty} a_n / n = \infty$, and (ii)~logarithmic density zero, i.e., $\lim_{x\to\infty} (\log x)^{-1} \sum_{a_n < x} a_n^{-1} = 0$. As a side question, Erd\H{o}s asked how large the upper natural density $\ud(\mathrm{range}(a)) = \limsup_{b\to\infty} b^{-1} |\{x \in \mathrm{range}(a) : x < b\}|$ can be; he believed $1/2$ might be sharp, and Freud~\cite{Freud1993} achieved $19/36$ by repeating his finite construction at rapidly growing scales.
+The infinite analogue (Erd\H{o}s Problem~\#839~\cite{Erdos1978,Erdos1992,ErdosProblems839}) considers strictly increasing positive sequences $a : \N \to \N$ that are \emph{sum-of-consecutive-free} ($\SCF$): $a_i \neq \sum_{\ell=j}^k a_\ell$ for all $j \le k < i$. Its two main open questions ask whether $\limsup a_n/n = \infty$ and whether the logarithmic density vanishes; as a side question, Freud achieved upper natural density $\ud(\mathrm{range}(a)) \ge 19/36$.
 
-In this paper we present an explicit, fully formal, machine-checked lower bound of
+In v1.0.0 of this work (packaged 28~December~2026 from our 23~October~2026 formalization), we established the public Lean-verified lower bound $\rho = 166379/302400 \approx 0.550195105820$ for both \#867 and \#839 using a $12$-module, $5{,}135$-line Lean~4.27.0 project that peaked at $6.6$--$7.1\,\mathrm{GB}$ RAM per process, required $1{,}175\,\mathrm{s}$ for \texttt{lean4checker} replay, and yielded the intentionally loose finite error constant $C = 35{,}949{,}576$.
+
+This v2.0.0 paper makes three principal contributions beyond v1.0.0 while keeping the v1.0.0 release intact as an immutable baseline:
+\begin{enumerate}
+\item \textbf{A $304{,}657\times$ tighter Lean-verified error constant ($C = 118$, and $C = 83$ exact).} By switching to a directed Type-1/Type-2 deletion charging argument ($D_{\mathrm{del}} = 64 + 12 = 76$) and merging adjacent minimal-period rows ($16$ rows, rounding loss $313643/7560 \le 42$), we reduce the formalized constant from $35{,}949{,}576$ to $C = 118$ (Theorem~\ref{thm:tight118}). Exact full-period evaluation further cuts the constant on the masked candidate set to $C = 83$ outside Lean, and explicit Rust covering certifies $20f(N) > 11N$ for every integer $N \ge 154{,}823$.
+\item \textbf{A dramatically smaller, faster, zero-Mathlib-kernel Lean framework.} Separating pure-\lean{Init} structural binary-tree kernel checkers (\lean{IntervalCert.lean}, \lean{C15dData.lean}) from targeted Mathlib imports shrinks the project to $7$ proof modules ($3{,}425$ lines), $<400\,\mathrm{MB}$ peak RAM, and $185.5\,\mathrm{s}$ full \texttt{lean4checker} replay ($6.33\times$ faster than v1.0.0).
+\item \textbf{Structural theorems, theoretical limits, and a $5.12 \times 10^9$-evaluation search campaign.} We prove why \texttt{c15d}'s $9$-band architecture resists local perturbation (universal cutoff Theorem~\ref{thm:cutoff}, pair-sum cancellation, zero marginal cost of the even top band, Karp cycle ceilings, coupled $5$-parameter cone rigidity, HiGHS LP bounds, and RTX~5060~Ti exhaustive single-band scans), and document three distinct exact-checked non-\texttt{c15d} constructions discovered across $81$ Rust search jobs.
+\end{enumerate}
+
+\subsection*{Headline Formal Theorems (Tier 1)}
+
+All theorems below are proved in Lean~4.27.0 with zero \lean{sorry}, zero \lean{native\_decide}, standard axioms only (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}), and definitions pinned by \lean{rfl} to \cite{FormalConjectures}.
+
+\begin{theorem}[Tight finite bound for all $N \in \N$, \lean{erdos867\_tight\_118\_all}]\label{thm:tight118}
+For every $N \in \N$, there exists a consecutive-sum-free subset $A \subseteq \{1,\dots,N\}$ satisfying
 \[
-\rho_{\mathrm{QL}} \;=\; \frac{166379}{302400} \;=\; 0.550195105820\ldots
+|A| \;\ge\; \frac{166379}{302400}\,N - 118.
 \]
-for \emph{both} the finite problem~\#867 and the infinite upper-density problem~\#839, together with a reusable table-parametric Lean~4 framework that turns any admissible periodic residue-band table into both theorems automatically.
-
-\subsection*{Main Theorems}
-
-All four theorems below are formally proved in Lean~4.27.0 with zero \lean{sorry} and only the standard axioms \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}, and their definitions are pinned by \lean{rfl} to \cite{FormalConjectures}.
-
-\begin{theorem}[Finite lower bound, \#867]\label{thm:finite}
-There exists a constant $C \in \R$ (specifically, the Lean proof yields $C = 3{,}993{,}096 + 31{,}956{,}480 = 35{,}949{,}576$) such that for every $N \in \N$ there exists a consecutive-sum-free subset $A \subseteq \{1,\dots,N\}$ satisfying
-\[
-|A| \;\ge\; \frac{166379}{302400}\,N - C.
-\]
-In particular, $\liminf_{N\to\infty} f(N)/N \ge 166379/302400 \approx 0.550195105820$.
 \end{theorem}
 
-Because $166379/302400 = 11/20 + 59/302400$, Theorem~\ref{thm:finite} crosses the $0.55$ threshold.
-
-\begin{corollary}[Eventual $11/20$ bound]\label{cor:11_20}
-For all sufficiently large $N \in \N$ (namely $N > \frac{302400}{59} C$ in the formalized argument), there exists a consecutive-sum-free subset $A \subseteq \{1,\dots,N\}$ with $|A| > \frac{11}{20} N$.
+\begin{corollary}[Explicit $11/20$ threshold, \lean{erdos867\_exceeds\_11\_20\_from\_604801}]\label{cor:604801}
+Since $166379/302400 - 11/20 = 59/302400$ and $118 / (59/302400) = 604{,}800$ exactly, for every integer $N \ge 604{,}801$ there exists a consecutive-sum-free $A \subseteq \{1,\dots,N\}$ with $20|A| > 11N$.
 \end{corollary}
 
-\begin{theorem}[Infinite upper-density lower bound, \#839]\label{thm:infinite}
-There exists a strictly increasing sequence $a : \N \to \N$ with $a(n) \ge 1$ for all $n$ that is sum-of-consecutive-free and satisfies
-\[
-\ud(\mathrm{range}(a)) \;\ge\; \frac{166379}{302400}.
-\]
+\begin{theorem}[Infinite upper-density lower bound, \lean{erdos839\_upper\_density\_166379\_302400}]\label{thm:839v2}
+There exists a strictly increasing sequence $a : \N \to \N$ with $a(n) \ge 1$ for all $n$ that is sum-of-consecutive-free and satisfies $\ud(\mathrm{range}(a)) \ge 166379/302400 > 19/36$.
 \end{theorem}
-
-\begin{theorem}[Matching $2/3$ upper bound, formalized]\label{thm:upper}
-For every $\varepsilon > 0$ and all sufficiently large $N$, every consecutive-sum-free $A \subseteq \{1,\dots,N\}$ satisfies $|A| \le (2/3 + \varepsilon)N$ (Adenwalla's argument; formalized in \lean{P0867Upper.lean}). Consequently, every strictly increasing positive sum-of-consecutive-free sequence $a : \N \to \N$ satisfies $\ud(\mathrm{range}(a)) \le 2/3$ (\lean{P0839Upper.lean}).
-\end{theorem}
-
-Both lower bounds are instances of a single table-parametric theorem proved in \lean{P0867Gen.lean} and \lean{P0839Gen.lean}.
-
-\begin{theorem}[Unified table-parametric transfer]\label{thm:generic}
-Let $T = (H, c_0, Q, J, L, P, E)$ be an admissible periodic residue-band table satisfying: $Q > 0$, $P > 0$, $0 < c_0 < H$, $2H \le (J+1)c_0$, $H \le (2+L)c_0$, $Q \mid P$, $jQ \mid P$ for all $2 \le j \le J$, $E(c) \subseteq \{0,\dots,Q-1\}$ for $c \in [c_0, H)$, and the emitter-to-emitter consistency condition~\textup{(C1)} (Definition~\ref{def:c1}). Write $P = Qm$, $S_1 = \sum_{c=c_0}^{H-1} |E(c)|$, $S_2 = \sum_{k=H}^{2H-1} |F_k|$, and assume $S_2 \le m S_1 + HP$, setting $D = m S_1 + HP - S_2 \ge 0$, where $F_k \subseteq [0, P)$ is the union of all $j$-term cyclic sum residue lifts hitting top cell $k$. Then:
-\begin{enumerate}
-\item There exists $C = D + K(J, H, L)$ such that for all $N \in \N$ there is a $\CSF$ set $A \subseteq \{1,\dots,N\}$ with $|A| \ge \frac{D}{2HP} N - C$.
-\item If in addition $D \ge 2$, then there exists a strictly increasing positive $\SCF$ sequence $a : \N \to \N$ with $\ud(\mathrm{range}(a)) \ge \frac{D}{2HP}$.
-\end{enumerate}
-\end{theorem}
-
-\subsection*{Contributions and Structure of the Paper}
-
-Beyond establishing Theorems~\ref{thm:finite}--\ref{thm:generic} publicly in Lean, our construction admits a remarkably transparent structural explanation (Section~\ref{sec:construction}): seven of its nine bands have small minimal periods ($1, 2, 3, 12, 12, 24, 72$), and inclusion--exclusion overlap among distinct $j$-term sums in the top half $[N/2, N)$ recovers $262/1575 \approx 16.63\%$ of total density.
-
-The paper is organized as follows. Section~\ref{sec:lit} reviews the classical literature and the competing December~2026 wave honestly, including unresolved literature gaps and OEIS~\texttt{A403276}. Section~\ref{sec:construction} presents the $9$-band construction \texttt{c15d} and explains why it works. Sections~\ref{sec:proof867} and~\ref{sec:proof839} give complete proofs of the finite and infinite theorems aligned with the Lean modules. Section~\ref{sec:search} summarizes the computational search, observed plateau, and Phase~3 untried-grid probes. Section~\ref{sec:formal} documents our formal verification methodology, trust boundary, and independent checks. Section~\ref{sec:open} discusses limitations and remaining open problems. Appendices~\ref{app:table} and~\ref{app:ai} provide the complete residue table and the AI-assistance disclosure.
 
 \section{Historical Context and Competitive Landscape}\label{sec:lit}
 
-\subsection{Classical results}
-Freud's January~1993 note~\cite{Freud1993} (read in full from the scanned issue) constructed a four-block $\CSF$ family of density $19/36 \approx 0.527778$ and gave an explicit infinite-sequence gluing attaining upper density $19/36$. It also reported that Coppersmith and Phillips had improved the finite lower bound to $13n/24 - O(1)$ and lowered the upper bound below $2/3$. Guy's 1992 Western Number Theory problem list~\cite{Guy1992WNT} (Problem~91:02, dated June~1993) likewise records the November~1992 Coppersmith--Phillips preprint with lower bound $13/24$ and upper-bound improvement $\varepsilon = 1/896$ (later sharpened to $1/512$ in the published SIAM paper~\cite{CoppersmithPhillips1996}; Freud~\cite{Freud1993} quotes an earlier $1/3584$).
-
-The full body of Coppersmith--Phillips~\cite{CoppersmithPhillips1996} is behind a SIAM paywall (and Cloudflare protection) and was \textbf{not} read in this investigation. Its complete SIAM abstract (via Crossref DOI \texttt{10.1137/S0895480193244139} and IBM Research), its zbMATH review (\texttt{Zbl 0851.11006}), Freud~\cite{Freud1993}, Guy~\cite{Guy1992WNT}, and \cite{Cakirmert2026} (which quotes Table~1's first interval $(1/5, 2/9]$ mod~$16$) uniformly state the lower bound as $13/24$.
-
-\subsection{December 2026 competing results}
-Our baseline table \texttt{c15d} and its Lean~4.27.0 formalizations were completed locally on 23~October~2026. Between then and our publication audit on 28~December~2026, a rapid wave of independent, AI-assisted results appeared on \texttt{erdosproblemaday.com}, GitHub, Zenodo, and the Palomar Registry. Table~\ref{tab:lower_comp} and Figure~\ref{fig:progression} summarize all known finite lower bounds for \#867 as of 28~December~2026. We do not claim retroactive public priority over December~2026 submissions based on an unpublished local repository; both dates are recorded factually.
+Table~\ref{tab:lower_comp} summarizes all known lower bounds for Erd\H{o}s~\#867 as of 29~December~2026 (see also Figure~\ref{fig:progression}). Coppersmith--Phillips~\cite{CoppersmithPhillips1996} remains paywalled and unread in full; secondary sources uniformly report $13/24$. Our baseline \texttt{c15d} was completed locally on 23~October~2026 and packaged publicly (v1.0.0) on 28~December~2026. Jordi Lores's private December~22 submission~\cite{Lores2026Lower} reports the higher finite constant $1380992183/2508226560 \approx 0.550585104641$ (denominator $2^{15}\cdot 3^7\cdot 5\cdot 7$) with error constant $C = 209$ ($20f(n)>11n$ for $n \ge 53{,}492$), though its files are private and its headline Lean build did not finish compiling during review. Our v2.0.0 error constants ($C = 118$ Lean-verified; $C = 83$ exact Python) are respectively $1.77\times$ and $2.52\times$ tighter than $209$.
 
 \begin{table}[ht]
 \centering
-\caption{Known lower bounds on $\liminf_{N\to\infty} f(N)/N$ for Erd\H{o}s Problem~\#867 as of 28~December~2026.}\label{tab:lower_comp}
+\caption{Known finite lower bounds for Erd\H{o}s~\#867 as of 29~December~2026.}\label{tab:lower_comp}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llrrl@{}}
+\begin{tabular}{@{}llrrrl@{}}
 \toprule
-Date / Source & Authors & Exact $\rho$ & Decimal & Verification / Status \\
+Date / Source & Authors & Exact $\rho$ & Decimal & Finite $C$ & Verification / Status \\
 \midrule
-Folklore & $(N/2, N]$ & $1/2$ & $0.500000$ & Lean in FC~\cite{FormalConjectures} \\
-1993-01 & Freud~\cite{Freud1993} & $19/36$ & $0.527778$ & Lean (\texttt{plby}, Palomar~\cite{Palomar000018}) \\
-1996-05 & Coppersmith--Phillips~\cite{CoppersmithPhillips1996} & $13/24$ & $0.541667$ & Body unread; Lean (Palomar~\cite{Palomar000018}) \\
-2026-12 & \texttt{cakirmert}~\cite{Cakirmert2026} (elem.) & $1757/3240$ & $0.542284$ & Public, Lean~4.33.1 \\
-2026-12-20 & Alc\'antara~\cite{Alcantara2026} & $9407/17280$ & $0.544387$ & Script-checked, not Lean \\
-2026-12 & \texttt{cakirmert}~\cite{Cakirmert2026} (28-row) & $151247/276480$ & $0.547045$ & Public, Lean~4.33.1 ($C{=}90$ Py.) \\
-2026-12-21 & Ameztoy~\cite{Ameztoy2026} & $1061819/1935360$ & $0.548642$ & Public, Lean~4.32.0 ($C{=}3900$) \\
-\textbf{2026-10-23*} & \textbf{Snively, Quana Labs} & $\mathbf{166379/302400}$ & $\mathbf{0.550195}$ & \textbf{Public, Lean~4.27.0 (\#867, \#839)} \\
-2026-12-22 & Lores~\cite{Lores2026Lower} & $1380992183/2508226560$ & $0.550585$ & Private; Lean incomplete$^\dagger$ \\
+Folklore & $(N/2, N]$ & $1/2$ & $0.500000$ & $0$ & Lean in FC~\cite{FormalConjectures} \\
+1993-01 & Freud~\cite{Freud1993} & $19/36$ & $0.527778$ & $O(1)$ & Lean (\texttt{plby}, Palomar~\cite{Palomar000018}) \\
+1996-05 & Coppersmith--Phillips~\cite{CoppersmithPhillips1996} & $13/24$ & $0.541667$ & $O(1)$ & Body unread; Lean (Palomar~\cite{Palomar000018}) \\
+2026-12 & \texttt{cakirmert}~\cite{Cakirmert2026} (elem.) & $1757/3240$ & $0.542284$ & $O(1)$ & Public, Lean~4.33.1 \\
+2026-12-20 & Alc\'antara~\cite{Alcantara2026} & $9407/17280$ & $0.544387$ & $1{,}900$ & Script-checked, not Lean \\
+2026-12 & \texttt{cakirmert}~\cite{Cakirmert2026} (28-row) & $151247/276480$ & $0.547045$ & $90$ (Py.) & Public, Lean~4.33.1 \\
+2026-12-21 & Ameztoy~\cite{Ameztoy2026} & $1061819/1935360$ & $0.548642$ & $3{,}900$ & Public, Lean~4.32.0 \\
+\textbf{2026-10-23*} & \textbf{Snively, Quana Labs (v2.0.0)} & $\mathbf{166379/302400}$ & $\mathbf{0.550195}$ & $\mathbf{118}$ \textbf{(Lean) /} $\mathbf{83}$ \textbf{(Py.)} & \textbf{Public, Lean~4.27.0 (8/8)} \\
+2026-12-22 & Lores~\cite{Lores2026Lower} & $1380992183/2508226560$ & $0.550585$ & $209$ & Private; Lean incomplete \\
 \bottomrule
 \end{tabular}}
 
 \smallskip
-\footnotesize *Local completion date; publicly packaged 28~December~2026. $^\dagger$AI-refereed with independent script verification ($f(n) \ge \rho n - 209$); author's manuscript, code, and certificates are private, and the headline Lean theorem did not finish compiling during review.
+\footnotesize *Local completion of \texttt{c15d}; v2.0.0 tight formalization completed 29~December~2026 (QL-0048).
 \end{table}
 
-Relative to Coppersmith--Phillips ($13/24$), our bound gains $2579/302400 \approx +0.008528$; relative to Iban Ameztoy's Lean~4.32.0 bound~\cite{Ameztoy2026}, it gains $5011/3225600 \approx +0.001554$. It lies $4891027/12541132800 \approx 0.000390$ below Jordi Lores's private December~22 submission~\cite{Lores2026Lower}.
-
-For the infinite upper-density problem~\#839, Freud~\cite{Freud1993} achieved $19/36 \approx 0.527778$, and Yi~Yu~\cite{YiYu2026Zenodo} (11~December~2026) gave an unformalized written transfer theorem converting uniform finite lower bounds ($\liminf f(N)/N$) to infinite sequences (yielding $\ge 13/24$ from~\cite{CoppersmithPhillips1996}). Our Theorem~\ref{thm:infinite} is, to the best of our knowledge as of 28~December~2026, the strongest public, Lean-kernel-verified upper-density lower bound for infinite sum-of-consecutive-free sequences.
-
-On the upper-bound side (for context only; not improved here), Adenwalla's $2/3 + o(1)$ has prior Lean formalizations (cited in~\cite{FormalConjectures}). Coppersmith--Phillips proved $2/3 - 1/512 \approx 0.664714$; \texttt{jakehdchoi} (Formal Conjectures PR~\#9696) formalized $2/3 - 13/3840 \approx 0.663281$; DotCSV (18~December~2026) reached $22783/34560 \approx 0.659230$; Jes\'us S\'anchez Santamar\'ia~\cite{Santamaria2026} (21--22~December~2026) reached $1771/2700 \approx 0.655926$ with kernel-replayed SAT refutations in Lean; and Jordi Lores~\cite{Lores2026Upper} (22~December~2026) reached $13865/21168 \approx 0.654998$ using CaDiCaL and the formally verified LRAT checker \texttt{cake\_lpr}. For the distinct \emph{upper logarithmic density} functional of~\#839 (which also bounds lower natural density), Leandro Narosky~\cite{Narosky2026} (28~December~2026) recently obtained $\le 0.6165015635$.
+For infinite \#839 upper density, Yi~Yu~\cite{YiYu2026Zenodo} gives an unformalized transfer theorem yielding $\ge 13/24$; Theorem~\ref{thm:839v2} remains the strongest public, Lean-kernel-verified lower bound. On the upper-bound side (context only), Santamar\'ia~\cite{Santamaria2026} verified $1771/2700 \approx 0.655926$ in Lean, Lores~\cite{Lores2026Upper} obtained $13865/21168 \approx 0.654998$ via CaDiCaL + \texttt{cake\_lpr}, and Narosky~\cite{Narosky2026} bounded the distinct upper logarithmic density by $0.6165015635$. Exact finite maxima $f(1),\dots,f(40)$ match OEIS~\texttt{A403276}~\cite{OEIS_A403276}.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/density_progression.pdf}
-\caption{Progression of finite consecutive-sum-free lower bounds (Erd\H{o}s~\#867) as of 28~December~2026, distinguishing public Lean-verified bounds from script-only and private submissions.}\label{fig:progression}
+\includegraphics[width=0.95\textwidth]{figures/density_progression.pdf}
+\caption{Progression of finite consecutive-sum-free lower bounds (Erd\H{o}s~\#867).}\label{fig:progression}
 \end{figure}
 
-\subsection{Upstream Formal Conjectures, Palomar, and OEIS}
-At commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0} of~\cite{FormalConjectures}, \texttt{867.lean} links \texttt{plby/lean-proofs} for \lean{erdos\_867}, \texttt{lean-fc-proofs} for \lean{adenwalla}, and Palomar Registry entry \texttt{PALOMAR-2026-12-15-000018}~\cite{Palomar000018} (Skyler Niedzielski, Lean~4.35.0, linked 17~December~2026 via PR~\#10583) for \lean{freud} and \lean{coppersmith\_phillips\_lower\_bound} (both remain \lean{sorry} inside \texttt{main}). In \texttt{839.lean}, both \lean{parts.i} and \lean{parts.ii} remain open (\lean{sorry}), with an explicit \texttt{TODO} requesting upper-density constructions.
+\section{Sharp Finite Error Term Analysis ($C = 118$ Lean, $C = 83$ Exact)}\label{sec:error}
 
-Our earlier exact brute-force values of $f(N)$ for $N = 1,\dots,40$ match OEIS sequence \texttt{A403276}~\cite{OEIS_A403276} (created by Seiichi Manyama, 6~December~2026) term-for-term with zero discrepancies; accordingly, no new OEIS submission is warranted.
+Represent \texttt{c15d} as a sorted partition of $(1/8, 1]$ into $16$ minimal-period rows $(u_i, v_i, p_i, R_i)$: the $9$ emitter rows covering $(1/8, 1/2]$ (split index $s = 9$) and $7$ merged minimal-period top-half rows covering $(1/2, 1]$ (where adjacent identical atomic top-half rows merge cleanly; for example, $(3/5, 4/5]$ has period $3$ with residues $\{1,2\}$ and $(5/6, 9/10]$ has period $216$ with $160$ residues). Let $T_N = \bigcup_{i=0}^{15} \{x \in (u_i N, v_i N] : x \bmod p_i \in R_i\}$, and form $A_N$ by greedy-from-below deletion of any $x \in T_N$ equal to a sum of $\ge 2$ consecutive already-kept elements of $A_N$. By exact bitmask verification (\lean{checkPureRows}), no consecutive block of length $\ge 2$ inside any single row sums to any element of $T_N$ (for top-half rows, $2 \cdot (N/2) = N$).
 
-\subsection{Unresolved literature gaps}
-Besides the paywalled body of~\cite{CoppersmithPhillips1996}, we could not retrieve the full text of Guy's \emph{Unsolved Problems in Number Theory} (3rd~ed., 2004, Section~E30), Erd\H{o}s~\cite{Erdos1992}, or Jordi Lores's private artifacts~\cite{Lores2026Lower}. The Palomar Registry \texttt{recent.json} endpoint only serves the newest $200$ entries, though \texttt{PALOMAR-2026-12-15-000018} was inspected directly via its versioned JSON record.
+\subsection{Directed Type-1 + Type-2 deletion charging ($D_{\mathrm{del}} = 76$)}
+Every deleted element $z \in T_N \setminus A_N$ has a witnessing consecutive block $W \subseteq A_N$ of length $k \ge 2$ summing to $z \le N$.
+\begin{itemize}
+\item \textbf{Type 1 (cross-boundary blocks, exactly $64$).} If $W$ meets $\ge 2$ rows, let $a \in \{0,\dots,8\}$ be the row of $\min W$, and let $r \in \{1,\dots,k-1\}$ be the number of elements of $W$ in rows $> a$. Then $W$ is uniquely determined as the last $k-r$ elements of $A_N \cap [1, v_a N]$ followed by the first $r$ elements of $A_N \cap (v_a N, N]$ (\lean{block\_eq\_of\_cut}). Since $\sum W > ((k-r)u_a + r u_{a+1})N$, only triples with $(k-r)u_a + r u_{a+1} < 1$ can occur. For \texttt{c15d}, kernel evaluation confirms exactly \textbf{$64$} such triples (\lean{type1\_card\_ok}), of which only \textbf{$8$} satisfy $< 1/2$:
+\begin{align*}
+&\bigl(\tfrac{31}{120},0,2,1\bigr),\;
+\bigl(\tfrac{23}{60},0,3,1\bigr),\;
+\bigl(\tfrac{47}{120},0,3,2\bigr),\;
+\bigl(\tfrac{3}{10},1,2,1\bigr),\\
+&\bigl(\tfrac{13}{30},1,3,1\bigr),\;
+\bigl(\tfrac{7}{15},1,3,2\bigr),\;
+\bigl(\tfrac{11}{30},2,2,1\bigr),\;
+\bigl(\tfrac{9}{20},3,2,1\bigr).
+\end{align*}
+\item \textbf{Type 2 (single-row straddling blocks, at most $12$, depth $1$ only).} If $W$ lies entirely within a single emitter row $c$, pure-row exclusion forces $W$ to strictly straddle some earlier deleted element $d \in T_N \setminus A_N$ in row $c$. Writing $p_{\mathrm{left}} \in \{1,\dots,k-1\}$ for the count of elements of $W$ below $d$, the triple $(d, k, p_{\mathrm{left}})$ uniquely determines $W$ via the cut at $d$. For $d > sN$, $\sum W > (p_{\mathrm{left}} u_{\mathrm{eff}}(s) + (k - p_{\mathrm{left}}) s)N$, where $u_{\mathrm{eff}}(s)$ is the smallest left endpoint $u_c$ among emitter rows with $v_c > s$. Applying this to all $8$ Type-1 triples with $s < 1/2$ yields at most \textbf{$12$} Type-2 children (\lean{type2\_card\_ok}), \emph{every one} satisfying $\ge 1/2$ (\lean{depth1\_ok})---so depth~$2$ is empty!
+\end{itemize}
+Therefore $|T_N \setminus A_N| \le 64 + 12 = 76$ for \emph{every} $N \in \N$.
 
-\section{The Construction \texttt{c15d} and Why It Works}\label{sec:construction}
+\subsection{Rounding discrepancy bounds and Table~\ref{tab:err_comp}}
+For each row $(u, v, p, R)$, define $F(X) = |\{x \in \{1,\dots,X\} : x \bmod p \in R\}|$ and $d(X) = F(X) - (|R|/p)X$. Since $d$ is strictly $p$-periodic, $|\{x \in (uN, vN] : x \bmod p \in R\}| \ge (v-u)(|R|/p)N - (\max_{r<p} d(r) - \min_{r<p} d(r) + |R|/p)$. Summing over the $16$ merged rows ($\sum p_i = 2{,}577$) gives exact rational loss $313643/7560 \approx 41.487169 \le 42$ (\lean{c15d\_roundLoss\_le}), hence $C \le 76 + 42 = 118$ for all $N \in \N$.
 
-\subsection{Cell-grid model and admissibility}
-Fix an even grid size $G = 2H$, a base modulus $Q \ge 1$, and a starting emitter cell $c_0$ with $1 \le c_0 < H$. Let
-\[
-J \;=\; \max\{j \in \N : j c_0 < G\}, \qquad
-P \;=\; \operatorname{lcm}(Q, 2Q, \dots, JQ), \qquad
-m \;=\; P / Q,
-\]
-and let $L \ge 0$ be minimal such that $(2 + L) c_0 \ge H$. A \emph{residue table} assigns to each emitter cell $c \in [c_0, H)$ a subset $E_c \subseteq \{0, \dots, Q-1\}$.
-
-For any scale parameter $w \ge 1$ with $Q \mid w$, define the \emph{ground set} $X_0(w) \subseteq [c_0 w, 2Hw)$ by
-\[
-X_0(w) \;=\; \underbrace{\bigcup_{c = c_0}^{H - 1} \bigl\{\,x \in [cw, (c+1)w) : x \bmod Q \in E_c\,\bigr\}}_{X_{\mathrm{em}}(w)}
-\;\cup\;
-\underbrace{[Hw, 2Hw)}_{X_{\mathrm{top}}(w)}.
-\]
-The finite candidate set $A(w) \subseteq X_0(w)$ is formed by a single greedy pass in increasing order: retain $x \in X_0(w)$ if and only if $x$ is not the sum of two or more consecutive elements of $A(w) \cap [0, x)$. By construction, $A(w)$ is automatically $\CSF$.
-
-For any nonempty $E \subseteq \{0,\dots,Q-1\}$ and $j \ge 2$, let $\{b_n\}_{n \in \Z}$ be the strictly increasing enumeration of $\{x \in \Z : x \bmod Q \in E\}$. Translating a $j$-term consecutive window by one full period shifts every summand by $Q$, and hence shifts the sum by $jQ$. Thus the set of attainable $j$-term sums modulo $jQ$,
-\[
-T_j(E) \;=\; \left\{\,\Bigl(\sum_{r=0}^{j-1} b_{s+r}\Bigr) \bmod (jQ) \;:\; 0 \le s < |E|\,\right\},
-\]
-depends only on $E$ and $j$, and its projection modulo $Q$ is $S_j(E) = \{r \bmod Q : r \in T_j(E)\}$.
-
-\begin{definition}[Consistency condition \textup{(C1)}]\label{def:c1}
-A table satisfies \textup{(C1)} if for every emitter cell $c \in [c_0, H)$ with $E_c \neq \emptyset$, every $j \in \{2,\dots,J\}$, and every emitter cell $k \in [jc, j(c+1)) \cap [c_0, H)$, we have
-\[
-S_j(E_c) \cap E_k \;=\; \emptyset.
-\]
-\end{definition}
-
-For each top cell $k \in [H, 2H)$, let $F_k \subseteq \{0,\dots,P-1\}$ be the union over all $j \in \{2,\dots,J\}$ such that $c = \lfloor k/j \rfloor \in [c_0, H)$ and $E_c \neq \emptyset$ of the periodic lifts $\{y \in [0, P) : y \bmod (jQ) \in T_j(E_c)\}$. Because $k = \lfloor x/w \rfloor$ implies $c = \lfloor k/j \rfloor = \lfloor (x/w)/j \rfloor$, any \emph{pure} $j$-term sum from a single emitter cell $c$ landing in top cell $k$ lies in $F_k \pmod P$. Writing $S_1 = \sum_{c=c_0}^{H-1} |E_c|$ and $S_2 = \sum_{k=H}^{2H-1} |F_k|$, the expected unrejected density is
-\begin{equation}\label{eq:delta}
-\delta \;=\; \frac{m S_1 + HP - S_2}{2HP} \;=\; \frac{D}{2HP}.
-\end{equation}
-
-\subsection{The 9-band construction \texttt{c15d}}
-Our baseline table \texttt{c15d} has parameters
-\[
-G = 120, \quad H = 60, \quad c_0 = 15, \quad Q = 144, \quad J = 7, \quad L = 2, \quad P = 60480, \quad m = 420.
-\]
-All $45$ emitter cells $c \in [15, 60)$ are grouped into just $9$ constant bands. Table~\ref{tab:bands} summarizes each band together with its \emph{minimal true period} $Q_{\min}$ dividing $144$.
+Outside Lean, evaluating $|T_N| - \frac{166379}{302400}N$ over a full period $L_{\mathrm{full}} = 1{,}814{,}400$ of all $20$ unmerged rows (\texttt{tight\_error.py}) yields exact minimum $-100673/14400 \approx -6.991181$ (attained at $N = 41{,}727$; maximum $+108599/11200 \approx +9.696339$ at $N = 5{,}913$), proving $C \le 76 + 6.991181 \le 83$ on $A_N = \mathrm{greedy}(T_N^{\mathrm{masked}})$. Finally, \texttt{small\_n\_rust} constructs explicit greedy sets from unmasked $T_N$, independently scans every consecutive sum for zero violations, and chains $7{,}005$ verified sets covering $[M, \lfloor(20|A_M|-1)/11\rfloor]$ across every integer $N \in [154{,}823, 604{,}899]$ ($6.27\,\mathrm{s}$). Combined with Corollary~\ref{cor:604801}, we obtain $20f(N) > 11N$ for every integer $N \ge 154{,}823$.
 
 \begin{table}[ht]
 \centering
-\caption{The $9$ bands of \texttt{c15d} ($G = 120$, $Q = 144$, $c_0 = 15$, $J = 7$, $P = 60480$). Full residue sets appear in Appendix~\ref{app:table}.}\label{tab:bands}
-\small
-\begin{tabular}{@{}cccrccc@{}}
+\caption{Comparison of rigorous all-$N$ finite error bounds for \texttt{c15d} ($166379/302400$).}\label{tab:err_comp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
 \toprule
-Cells $[a,b]$ & Interval $[a/G, (b{+}1)/G)$ & $|E_c|/144$ & Dens. & $Q_{\min}$ & $|E_c|/Q_{\min}$ & Mod $2$ / Mod $3$ \\
+Method & $D_{\mathrm{del}}$ & Rounding loss & All-$N$ $C$ & vs.\ v1.0.0 & $20f(N)>11N$ \\
 \midrule
-$[15, 15]$ & $[1/8,\; 2/15)$   & $14/144$  & $0.0972$ & $72$  & $7/72$  & $\{0,1\}$ / $\{0\}$ \\
-$[16, 19]$ & $[2/15,\; 1/6)$   & $36/144$  & $0.2500$ & $12$  & $3/12$  & $\{0,1\}$ / $\{0\}$ \\
-$[20, 23]$ & $[1/6,\; 1/5)$    & $30/144$  & $0.2083$ & $24$  & $5/24$  & $\{0,1\}$ / $\{0\}$ \\
-$[24, 29]$ & $[1/5,\; 1/4)$    & $144/144$ & $1.0000$ & $1$   & $1/1$   & $\{0,1\}$ / $\{0,1,2\}$ \\
-$[30, 31]$ & $[1/4,\; 4/15)$   & $30/144$  & $0.2083$ & $144$ & $30/144$& $\{0,1\}$ / $\{0\}$ \\
-$[32, 35]$ & $[4/15,\; 3/10)$  & $46/144$  & $0.3194$ & $144$ & $46/144$& $\{0,1\}$ / $\{0,1,2\}$ \\
-$[36, 39]$ & $[3/10,\; 1/3)$   & $72/144$  & $0.5000$ & $12$  & $6/12$  & $\{0,1\}$ / $\{1,2\}$ \\
-$[40, 47]$ & $[1/3,\; 2/5)$    & $96/144$  & $0.6667$ & $3$   & $2/3$   & $\{0,1\}$ / $\{1,2\}$ \\
-$[48, 59]$ & $[2/5,\; 1/2)$    & $72/144$  & $0.5000$ & $2$   & $1/2$   & $\{0\}$ / $\{0,1,2\}$ \\
+v1.0.0 Lean (\lean{P0867Gen}) & $31{,}956{,}480$ & $3{,}993{,}096$ & $35{,}949{,}576$ & $1\times$ & $N \ge 184{,}256{,}809{,}872$ \\
+Unmerged $O(p)$ (Python) & $76$ & $48.3020$ & $125$ & $287{,}596\times$ & $N \ge 640{,}678$ \\
+Endpoint $O(\mathrm{den}\cdot p)$ (Python) & $76$ & $43.6321$ & $120$ & $299{,}580\times$ & $N \ge 615{,}051$ \\
+\textbf{Merged $O(q)$ (Lean v2.0.0)} & $\mathbf{76}$ & $\mathbf{41.4872}$ & $\mathbf{118}$ & $\mathbf{304{,}657\times}$ & $\mathbf{N \ge 604{,}801}$ \\
+Exact full-period $L_{\mathrm{full}}{=}1{,}814{,}400$ (Py.) & $76$ & $6.9912$ & $83$ & $433{,}127\times$ & $N \ge 425{,}411$ \\
+Observed (\texttt{small\_n\_rust}, $N{\le}500\mathrm{k}$) & --- & --- & $30.8920$ & --- & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Exact rational evaluation gives $S_1 = 3306$ (emitter mass $551/24$, mean emitter density $0.510185$), $S_2 = 1{,}024{,}224$ (top mass $27131/630$, mean top density $0.717751$), $D = 420 \cdot 3306 + 60 \cdot 60480 - 1{,}024{,}224 = 3{,}993{,}096$, and
-\[
-\delta \;=\; \frac{3{,}993{,}096}{7{,}257{,}600} \;=\; \frac{166379}{302400} \;=\; 0.550195105820\ldots
-\]
-Note that $\gcd(166379, 302400) = 1$, and there are exactly $45$ emitter-to-emitter \textup{(C1)} triples $(c,j,k)$ with $k \in [15, 60)$, all disjoint.
+\section{Structural Analysis, Theoretical Limits, and Discovery Campaign}\label{sec:limits}
 
-\subsection{Human-readable explanation of the structure}
-Although \texttt{c15d} was discovered by parallel tempering at $Q = 144$, Table~\ref{tab:bands} reveals a striking, human-interpretable modular architecture:
-\begin{enumerate}
-\item \textbf{All-integers engine on $[1/5, 1/4)$.} Band $[24, 29]$ takes \emph{every} integer ($Q_{\min} = 1$, density $1$). Its consecutive pair sums are $n + (n+1) = 2n+1$, which cover all odd integers in $[2/5, 1/2)$ while leaving \emph{every even integer} untouched. This directly enables Band $[48, 59]$ to hold all even integers ($Q_{\min} = 2$, density $1/2$).
-\item \textbf{Mod-$3$ shielding on the lower bands.} The first three bands $[1/8, 1/5)$ (cells $15$--$23$) and Band $[1/4, 4/15)$ (cells $30$--$31$) consist \emph{exclusively} of multiples of $3$. Every $j$-term sum from these bands is automatically $0 \pmod 3$, completely avoiding the residue classes $\{1, 2\} \pmod 3$. Consequently, Band $[1/3, 2/5)$ (cells $40$--$47$) takes \emph{all} non-multiples of $3$ ($Q_{\min} = 3$, density $2/3$), and Band $[3/10, 1/3)$ (cells $36$--$39$) stays inside $\{1, 2\} \pmod 3$ ($Q_{\min} = 12$, density $1/2$).
-\item \textbf{Localized high-period glue.} Only the two narrow transition bands $[30, 31]$ ($1/60$ of the range) and $[32, 35]$ ($1/30$ of the range) genuinely require the full period $Q = 144$. They act as phase-alignment buffers absorbing the $2$-, $3$-, and $4$-term sums from $[15, 23]$ and coordinating their $2$- and $3$-term emissions into the top half.
-\item \textbf{Massive top-half inclusion--exclusion overlap.} In the top half $[1/2, 1)$, distinct $j$-term sums from different emitter bands collide heavily on the exact same forbidden residue classes. The sum of individual forbidden masses is $\sum_{k=60}^{119} \sum_{j=2}^{7} \mathbf{1}_{\lfloor k/j\rfloor \in [15,60)} |T_j(E_{\lfloor k/j\rfloor})| / (jQ) = (1{,}024{,}224 + 1{,}207{,}296)/60480$, whereas the true union mass is only $1{,}024{,}224/60480$. Dividing the overlap saving $1{,}207{,}296$ by $2HP = 7{,}257{,}600$ shows that \textbf{inclusion--exclusion overlap recovers exactly $262/1575 \approx 0.166349$ of total density} (nearly one third of the entire top half).
-\end{enumerate}
+Figure~\ref{fig:profile} illustrates the $9$-band architecture of \texttt{c15d}. Beyond explaining why seven bands have tiny minimal periods ($1, 2, 3, 12, 12, 24, 72$), our analytical lane established four structural facts (details in the campaign reports):
 
-Figure~\ref{fig:profile} displays the per-cell density profile across $[0, 1]$ alongside the inclusion--exclusion overlap gain in $[1/2, 1)$.
+\begin{theorem}[Universal support-cutoff bound]\label{thm:cutoff}
+For any mixed-period interval-row $\CSF$ construction supported on $[u_0, 1]$ with $u_0 \in [0, 1/4]$, integrating the pair-sum inequality $e(y) + \frac{1}{2}e(y/2) \le 1$ and top-half shadow $f(y) \ge \frac{1}{2}e(y/2)$ yields $\delta \le \frac{3}{4} - u_0$.
+\end{theorem}
+\begin{proof}
+Since $|T_2(R)| \ge |R|$ by strict monotonicity of consecutive pair sums, the emitter contribution from $(1/4, 1/2]$ is canceled by its $j=2$ top-half shadow on $(1/2, 1]$: $\delta = \frac{1}{2} + \int_{u_0}^{1/2} e - \int_{1/2}^1 f \le \frac{1}{2} + \int_{u_0}^{1/4} e \le \frac{3}{4} - u_0$.
+\end{proof}
+In particular, $(N/2, N]$ ($u_0 = 1/4 \Rightarrow 1/2$) and Freud's construction ($u_0 = 2/9 \Rightarrow 19/36$) are globally optimal on their supports, and \textbf{crossing $11/20 = 0.55$ is impossible with $u_0 \ge 1/5$}.
+
+Other analytical and numerical bounds confirm why \texttt{c15d} sits in a sharply locked basin:
+\begin{itemize}
+\item \textbf{Modular ceilings \& Karp cycle limits:} Band~$B_1$ ($3/12$, $0\bmod 3$, $T_3 \subseteq 1\bmod 2$) and Band~$B_2$ ($5/24$, $0\bmod 3$, $T_5 \subseteq 2\bmod 4$) are globally optimal over \emph{all} periods $p$; Band~$B_6$ ($6/12$) bypasses Karp's minimum-mean-cycle ceiling of $1/4$ (or $1/3$) by relaxing $T_3 \subseteq 2\bmod 4$ to $4/6$.
+\item \textbf{RTX~5060~Ti GPU exhaustive scans:} Holding the other $8$ bands fixed, \texttt{c15d} is globally optimal on $B_1, B_6, B_7, B_8$ at $p = 12$.
+\item \textbf{Coupled cone rigidity \& HiGHS LP bounds:} All $5$ coupled breakpoints $(a,b,c,d,x_0) = (1/5, 1/4, 1/6, 3/10, 1/8)$ sit at strict cusps or isolated feasible points. Discretization-free pair-sum LP relaxations yield upper bounds $0.576389$ ($u_0 = 1/6$), $0.593056$ ($u_0 = 1/7$), and $0.609375$ ($u_0 = 1/8$), so $0.555$ and $0.560$ are \emph{not} excluded by pair-sum constraints alone.
+\item \textbf{Suffix-safe gluing limit (\#839):} Any gap-glued sequence with $\sum_{s<t} L_s < c_0 w_{t+1}$ necessarily has lower natural density $0$.
+\end{itemize}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/band_profile.pdf}
-\caption{Top: per-cell density profile of \texttt{c15d} ($G = 120$, $Q = 144$, $\rho = 166379/302400$). Bottom: fraction of each top cell $[1/2, 1)$ saved by inclusion--exclusion overlap between distinct $j$-term sum families (total saving $262/1575 \approx 0.1663$ of total density).}\label{fig:profile}
+\includegraphics[width=0.95\textwidth]{figures/band_profile.pdf}
+\caption{Per-cell density profile and top-half inclusion--exclusion overlap savings of \texttt{c15d} ($262/1575 \approx 0.166349$ recovered by overlap).}\label{fig:profile}
 \end{figure}
 
-\section{Proof of the Finite Bound (Erd\H{o}s \#867)}\label{sec:proof867}
-
-We present the proof of Theorem~\ref{thm:generic}(1) in the exact structure formalized by \lean{P0867.lean} and \lean{P0867Gen.lean}. (Earlier informal notes used a tighter, unformalized Lemma~4$'$ defect count; the marker-counting recursion below is simpler to formalize and yields the same exact leading coefficient with an explicit constant $C = D + K$.)
-
-Fix an admissible table $T = (H, c_0, Q, J, L, P, E)$ and a scale $w = Pq$ with $q \ge 1$. Write $X_0 = X_0(w)$ and $A = A(w)$, the greedy $\CSF$ subset of $X_0$.
-
-\subsection{Pure windows and defects}
-For a rejected element $x \in X_0 \setminus A$, there exists a \emph{witnessing window} $W = [l, r] \cap A$ with $|W| \ge 2$ and $\sum_{a \in W} a = x$. Because every element of $X_0$ is at least $c_0 w$ and $x < 2Hw \le (J+1)c_0 w$, we have $|W| \le J$.
-
-Call a window $W$ \emph{pure} if all elements of $W$ belong to a single emitter cell $[cw, (c+1)w)$ (for some $c \in [c_0, H)$) and $W$ consists of $|W|$ consecutive elements of the full ground set $X_0$ (no gap element in $X_0 \setminus A$ lies between $\min W$ and $\max W$).
-
-\begin{lemma}[Pure-window exclusion]\label{lem:pure}
-If $x \in X_0 \setminus A$ has a pure witnessing window $W$ of length $j \in \{2,\dots,J\}$ in cell $c$, then:
-\begin{enumerate}
-\item $x \notin X_{\mathrm{em}}(w)$ (so $x \in X_{\mathrm{top}}(w)$);
-\item $x \in \mathrm{Expl}(w)$, the set of elements $y \in X_{\mathrm{top}}(w)$ such that $y \bmod P \in F_{\lfloor y/w \rfloor}$.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-Since $W$ is pure in cell $c$, its elements are consecutive terms of $\{n \in \Z : n \bmod Q \in E_c\}$, so $\sum_{a \in W} a \bmod (jQ) \in T_j(E_c)$ and $x \in [jcw, j(c+1)w)$. If $x \in X_{\mathrm{em}}(w)$, then $k = \lfloor x/w \rfloor \in [jc, j(c+1)) \cap [c_0, H)$ and $x \bmod Q \in S_j(E_c) \cap E_k$, contradicting~\textup{(C1)}. Thus $x \in X_{\mathrm{top}}(w)$, and by definition of $F_k$, $x \bmod P \in F_{\lfloor x/w \rfloor}$.
-\end{proof}
-
-Define the \emph{bad} (non-explained) rejected set $\mathrm{Bad}(w) = \{x \in X_0 \setminus A : x \notin \mathrm{Expl}(w)\}$. By Lemma~\ref{lem:pure}, every $x \in \mathrm{Bad}(w)$ has a witnessing window $W$ that is \emph{not} pure, so at least one of the following holds:
-\begin{enumerate}
-\item[\textup{(M1)}] $W$ crosses a cell boundary: $\min W$ and $\max W$ lie in different cells $[cw, (c+1)w)$ and $[c'w, (c'+1)w)$ with $c < c'$. Then $W$ contains the last element of $A$ in cell $c$ (a \emph{boundary marker}).
-\item[\textup{(M2)}] All elements of $W$ lie in a single emitter cell $c$, but some gap element $y' \in X_0 \setminus A$ lies strictly between $\min W$ and $\max W$. Since $y' < \max W < x$, we have $y' \in \mathrm{Rej}(w) \cap [c_0 w, x - c_0 w)$ (because $\max W \ge y' + 1$ and $\min W \ge c_0 w$, so $x \ge y' + c_0 w + 1$). Moreover, $W$ contains the greatest element of $A$ strictly below $y'$ (a \emph{defect marker}).
-\end{enumerate}
-
-\subsection{Marker counting and level recursion}
-For any single element $u \in A$, how many windows $W$ of $A$ of length $j \in \{2,\dots,J\}$ can contain $u$? Since $W$ is a contiguous slice of $A$ of length $j$, there are at most $j$ choices for the position of $u$ within $W$. Hence each marker $u \in A$ lies in at most $\sum_{j=2}^J j \le (J+1)^2$ distinct windows of length $2 \le j \le J$. (In \lean{P0867Gen.lean}, the injective key for each window $W$ containing $u$ is the pair $(j, p) \in \{0,\dots,J\}^2$, where $j = |W|$ is the window length and $p = |W \cap [0, u)|$ is the $0$-based left offset of $u$ within $W$, giving at most $(J+1)^2$ pairs.)
-
-There are at most $2H$ cell boundaries (in fact at most $H - c_0$), so at most $2H(J+1)^2$ elements of $X_0 \setminus A$ are of type~\textup{(M1)}. Moreover, distinct defect markers $a \in A$ map injectively to distinct rejected elements $y' \in \mathrm{Rej}(w)$: for each marker $a$, letting $a'$ be the next element of $A$ above $a$, its witnessing rejected element $y'$ lies in the open gap $(a, a')$, and these open gaps are pairwise disjoint across $A$. Write $\mathrm{Rej}(t) = |(X_0 \setminus A) \cap [0, t)|$. Every element of $\mathrm{Bad}(w) \cap [0, t)$ of type~\textup{(M2)} therefore has a defect marker associated to some rejected element $y' < t - c_0 w$ (and in fact $y' \ge c_0 w$, since any rejected element is at least $2c_0 w$). Note also that every element of $X_0 \setminus A$ below $Hw$ lies in $\mathrm{Bad}(w)$ (since $\mathrm{Expl}(w) \subseteq X_{\mathrm{top}}(w) = [Hw, 2Hw)$). Therefore, for any threshold $t \ge c_0 w$,
-\begin{equation}\label{eq:rej_rec}
-\mathrm{Rej}(t) \;\le\; (J+1)^2 \bigl(2H + \mathrm{Rej}(t - c_0 w)\bigr) \qquad (t \le Hw),
-\end{equation}
-and for the full bad set,
-\[
-|\mathrm{Bad}(w)| \;\le\; (J+1)^2 \bigl(2H + \mathrm{Rej}(Hw)\bigr).
-\]
-For the base case, no rejected element can be strictly less than $2c_0 w$, because the sum of two elements of $X_0$ is at least $2c_0 w$. Hence $\mathrm{Rej}(2c_0 w) = 0$. Defining the pure integer recursion
-\[
-\mathrm{lev}(M, h, 0) = 0, \qquad \mathrm{lev}(M, h, r+1) = M\bigl(h + \mathrm{lev}(M, h, r)\bigr),
-\]
-induction on $r$ gives $\mathrm{Rej}((r+2)c_0 w) \le \mathrm{lev}((J+1)^2, 2H, r)$. Since $(2+L)c_0 \ge H$, we obtain $\mathrm{Rej}(Hw) \le \mathrm{lev}((J+1)^2, 2H, L)$ and thus
-\begin{equation}\label{eq:bad_bound}
-|\mathrm{Bad}(w)| \;\le\; \mathrm{lev}\bigl((J+1)^2, 2H, L+1\bigr) \;=\; K(J, H, L),
-\end{equation}
-which is \emph{completely independent of $w$}. For \texttt{c15d} ($J = 7$, $2H = 120$, $L = 2$), $(J+1)^2 = 64$, so:
-\[
-\mathrm{lev}(64, 120, 1) = 7{,}680, \quad
-\mathrm{lev}(64, 120, 2) = 499{,}200, \quad
-\mathrm{lev}(64, 120, 3) = 31{,}956{,}480.
-\]
-
-\subsection{Counting $X_0$, $\mathrm{Expl}$, and passing to all $N$}
-Since $Q \mid w$ and $w = Pq$:
-\begin{itemize}
-\item Each emitter cell $[cw, (c+1)w)$ contains $(w/Q)|E_c| = mq|E_c|$ elements of $X_{\mathrm{em}}(w)$, so $|X_{\mathrm{em}}(w)| = m S_1 q$.
-\item $|X_{\mathrm{top}}(w)| = Hw = HPq$.
-\item In each top cell $[kw, (k+1)w)$ ($H \le k < 2H$), the predicate $y \bmod P \in F_k$ is $P$-periodic, so $|\mathrm{Expl}(w) \cap [kw, (k+1)w)| = q |F_k|$. Summing over $k$ gives $|\mathrm{Expl}(w)| = S_2 q$.
-\end{itemize}
-Since $X_0 \setminus A \subseteq \mathrm{Bad}(w) \cup \mathrm{Expl}(w)$ and $X_{\mathrm{em}} \cap X_{\mathrm{top}} = \emptyset$,
-\[
-|A(Pq)| \;\ge\; |X_0(Pq)| - |\mathrm{Expl}(Pq)| - |\mathrm{Bad}(Pq)| \;\ge\; (mS_1 + HP - S_2) q - K \;=\; Dq - K.
-\]
-Finally, let $M = 2HP$. For arbitrary $N \in \N$, if $N < M$, take $A = \emptyset$ (then $(D/M)N - (D+K) \le 0 = |A|$). If $N \ge M$, write $q = \lfloor N/M \rfloor \ge 1$ and $w = Pq$, so $2Hw = Mq \le N < M(q+1)$ and $A(w) \subseteq [1, N]$. Then
-\[
-|A(w)| \;\ge\; Dq - K \;=\; \frac{D}{M}(Mq) - K \;\ge\; \frac{D}{M}(N - M) - K \;=\; \frac{D}{M} N - (D + K).
-\]
-For \texttt{c15d}, $D = 3{,}993{,}096$ and $K = 31{,}956{,}480$, giving $C = 35{,}949{,}576$ and $\frac{D}{M} = \frac{166379}{302400}$. This proves Theorem~\ref{thm:generic}(1) and Theorem~\ref{thm:finite}. \qed
-
-\begin{remark}[Lean constant vs.\ tight constant]
-The Lean constant $C = 35{,}949{,}576$ is deliberately simple and loose: empirical greedy runs of \texttt{c15d} up to $N = 43{,}545{,}600$ exhibit an exact additive offset of just $22$ (i.e., $|A| = \frac{166379}{302400}N - 22$ at every tested multiple of $2HP = 120P = 7{,}257{,}600$, including $m = 420$ and $m = 2520$).
-\end{remark}
-
-\section{Proof of the Infinite Bound (Erd\H{o}s \#839)}\label{sec:proof839}
-
-We now prove Theorem~\ref{thm:generic}(2) following \lean{P0839Gen.lean}. The key idea is to glue scaled copies $X_0(w_t)$ at astronomically separated scales $w_t = P q_t$ in a \emph{single global greedy pass}, avoiding any limit construction.
-
-\subsection{Locality of the greedy predicate}
-For any predicate $Y : \N \to \mathrm{Prop}$, define recursively $\mathrm{Keep}(Y, x)$ to hold iff $Y(x)$ holds, $x \ge 1$, and there is no interval $[l, r]$ with $r < x$ containing at least two elements $y < x$ satisfying $\mathrm{Keep}(Y, y)$ whose sum equals $x$.
-
-\begin{lemma}[Locality, \lean{keep\_iff\_of\_agree}]\label{lem:locality}
-If $Y_1(y) \iff Y_2(y)$ for all $y \le x$, then $\mathrm{Keep}(Y_1, x) \iff \mathrm{Keep}(Y_2, x)$.
-\end{lemma}
-\begin{proof}
-Immediate strong induction on $x$.
-\end{proof}
-
-\subsection{Augmented single-scale bound with a lower-scale prefix}
-Suppose $L_{\mathrm{pre}} \subseteq [0, u)$ is a finite lower-scale set with $\sum_{y \in L_{\mathrm{pre}}} y < c_0 w$, and let $A_{\mathrm{g}} = \{x < 2Hw : \mathrm{Keep}(L_{\mathrm{pre}} \cup X_0(w), x)\}$. Every element of $A_{\mathrm{g}}$ is at most $2Hw - 1$, and $A_{\mathrm{g}}$ is $\CSF$.
-
-Elements of $X_0(w) \setminus A_{\mathrm{g}}$ fall into two classes depending on whether their witnessing window $W \subseteq A_{\mathrm{g}}$ contains an element strictly below $c_0 w$:
-\begin{itemize}
-\item \textbf{Low windows} ($\min W < c_0 w$). Because $\sum_{y \in L_{\mathrm{pre}}} y < c_0 w \le \sum W$, the window $W$ must also contain at least one element $\ge c_0 w$. Hence $W$ contains the \emph{boundary marker} $b_{\mathrm{mark}} = \max(A_{\mathrm{g}} \cap [0, c_0 w))$. Furthermore, $|W| = |W \cap [0, c_0 w)| + |W \cap [c_0 w, 2Hw)| \le u + J < u + J + 1$, and the position of $b_{\mathrm{mark}}$ within $W$ is at most $|W \cap [0, c_0 w)| \le u$. Thus there are at most $B(u) = (u + J + 1)^2$ elements of $X_0(w) \setminus A_{\mathrm{g}}$ witnessed by low windows.
-\item \textbf{High windows} ($\min W \ge c_0 w$). These lie entirely in $[c_0 w, 2Hw)$, so the exact same pure/marker analysis as in Section~\ref{sec:proof867} applies---with the sole change that a gap element $y' \in X_0(w) \setminus A_{\mathrm{g}}$ may now lie in $[c_0 w, 2c_0 w)$ (if rejected by a low window). Shifting the base case from $2c_0 w$ to $c_0 w$ adds $B(u)$ to each level of the recursion.
-\end{itemize}
-Defining $\mathrm{lev}_A(M, h, B, 0) = 0$ and $\mathrm{lev}_A(M, h, B, r+1) = B + M(h + \mathrm{lev}_A(M, h, B, r))$, we obtain the scale-independent error bound
-\[
-E_{\mathrm{bd}}(u) \;=\; B(u) + (J+1)^2 \bigl(2H + \mathrm{lev}_A((J+1)^2, 2H, B(u), L+1)\bigr),
-\]
-such that
-\begin{equation}\label{eq:single_aug}
-|A_{\mathrm{g}}| \;\ge\; Dq - E_{\mathrm{bd}}(u) \qquad (w = Pq,\; q \ge 1).
-\end{equation}
-
-\subsection{Scale schedule and upper density}
-Set $M = 2HP$ and define the scale sequence $\{q_t\}_{t \ge 0}$ recursively by $q_0 = 1$, $w_t = P q_t$, $N_t = M q_t = 2Hw_t$, and
-\[
-q_{t+1} \;=\; N_t + N_t^2 + (t+1)\,E_{\mathrm{bd}}(N_t) + 1.
-\]
-Clearly $N_t$ is strictly increasing and $N_t^2 < c_0 P q_{t+1} = c_0 w_{t+1}$ (since $c_0 P \ge 1$). Hence the ground sets $X_0(w_t) \subseteq [c_0 w_t, N_t)$ are pairwise disjoint, and setting $L_t = \bigcup_{s < t} X_0(w_s)$ gives $L_t \subseteq [0, N_{t-1})$ and $\sum_{y \in L_t} y \le N_{t-1} \cdot N_{t-1} = N_{t-1}^2 < c_0 w_t$ for all $t \ge 1$ (and $L_0 = \emptyset$ trivially satisfies $\sum L_0 = 0 < c_0 w_0$).
-
-Let $Y = \bigcup_{t \ge 0} X_0(w_t)$ and $A_\infty = \{x \in \N : \mathrm{Keep}(Y, x)\}$. By Lemma~\ref{lem:locality}, $A_\infty \cap [0, N_t) = A_{\mathrm{g}}(L_t, w_t)$ for every $t$. By~\eqref{eq:single_aug} and the choice of $q_t$, for every $t \ge 1$,
-\[
-E_{\mathrm{bd}}(N_{t-1}) \;\le\; \frac{q_t}{t}, \qquad\text{so}\qquad
-\frac{|A_\infty \cap [0, N_t)|}{N_t} \;\ge\; \frac{D q_t - E_{\mathrm{bd}}(N_{t-1})}{M q_t} \;\ge\; \frac{D}{M} - \frac{1}{Mt}.
-\]
-Because $D \ge 2$, we have $|A_\infty \cap [0, N_t)| \ge q_t (D - 1/t) \ge q_t > t$ for all $t \ge 1$, so $A_\infty$ is infinite. Letting $a : \N \to \N$ be the strictly increasing enumeration of $A_\infty$ (\lean{Nat.nth}), every $a(n)$ is positive, $\mathrm{range}(a) = A_\infty$, and $a$ is $\SCF$ because any violation $a(i) = \sum_{\ell=j}^k a(\ell)$ ($j \le k < i$) would either contradict injectivity ($j=k$) or violate $\CSF$ for $A_\infty \cap [0, N_t)$ at a scale $N_t > a(i)$ ($j < k$). Taking $\limsup_{b \to \infty}$ along the subsequence $b = N_t \to \infty$ gives
-\[
-\ud(\mathrm{range}(a)) \;\ge\; \limsup_{t \to \infty} \left(\frac{D}{M} - \frac{1}{Mt}\right) \;=\; \frac{D}{M}.
-\]
-For \texttt{c15d}, $D/M = 166379/302400$, proving Theorem~\ref{thm:generic}(2) and Theorem~\ref{thm:infinite}. \qed
-
-\section{Computational Search, Plateau, and Phase 3 Probes}\label{sec:search}
-
-The table \texttt{c15d} was found using a custom Rust parallel-tempering annealer (\texttt{fast8}) maximizing the exact rational objective~\eqref{eq:delta} over admissible \textup{(C1)} tables (replacing earlier projected mod-$Q$ models that plateaued at $13/24$). Table~\ref{tab:search_prog} records the progression of certified tables leading to \texttt{c15d}.
+\subsection*{Discovery search campaign (Waves 1--5, $>5.12 \times 10^9$ exact evaluations)}
+Across $81$ jobs ($23{,}284.7\,\mathrm{CPU\text{-}s} \approx 6.47$ core-hours) using three custom Rust engines (\texttt{interval\_opt}, \texttt{fast8}, \texttt{band\_lns}, and \texttt{interval\_pt\_fast}), every Basin~A run converged to \texttt{c15d} ($166379/302400$). Three distinct exact Python-checked (Tier~3, not Lean) constructions were preserved (Table~\ref{tab:discoveries}).
 
 \begin{table}[ht]
 \centering
-\caption{Certified progression of periodic residue-band tables in this project (all independently verified by \texttt{verify\_independent.py} with $0$ \textup{(C1)} violations).}\label{tab:search_prog}
-\small
-\begin{tabular}{@{}lrrrrrl@{}}
+\caption{Exact \textup{(C1)}-verified constructions preserved from the discovery campaign.}\label{tab:discoveries}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrll@{}}
 \toprule
-Table & $G$ & $Q$ & $c_0$ & $P$ & Exact $\delta$ & Decimal \\
+Construction & Exact $\rho$ & Decimal & \texttt{emit} & \texttt{top\_surv} & Verification \\
 \midrule
-\texttt{oracle\_freud\_G72\_Q12} & $72$ & $12$ & $12$ & $720$ & $19/36$ & $0.527777778$ \\
-\texttt{oracle\_model\_G240\_Q24} & $240$ & $24$ & $40$ & $1440$ & $13/24$ & $0.541666667$ \\
-\texttt{construction\_G420\_Q24\_c53} & $420$ & $24$ & $53$ & $10080$ & $13837/25200$ & $0.549087302$ \\
-\texttt{construction\_G120\_Q72\_c15c} & $120$ & $72$ & $15$ & $30240$ & $6233/11340$ & $0.549647266$ \\
-\texttt{construction\_G120\_Q144\_c15a} & $120$ & $144$ & $15$ & $60480$ & $99749/181440$ & $0.549763007$ \\
-\texttt{construction\_G120\_Q144\_c15b} & $120$ & $144$ & $15$ & $60480$ & $124709/226800$ & $0.549863316$ \\
-\texttt{construction\_G120\_Q144\_c15c} & $120$ & $144$ & $15$ & $60480$ & $6931/12600$ & $0.550079365$ \\
-\textbf{\texttt{construction\_G120\_Q144\_c15d}} & $\mathbf{120}$ & $\mathbf{144}$ & $\mathbf{15}$ & $\mathbf{60480}$ & $\mathbf{166379/302400}$ & $\mathbf{0.550195106}$ \\
+\textbf{\texttt{c15d} (Champion)} & $\mathbf{166379/302400}$ & $\mathbf{0.550195105820}$ & $0.191319$ & $0.358876$ & \textbf{Tier 1 (Lean v2)} \\
+\texttt{openmid\_443549\_806400} & $443549/806400$ & $0.550035962302$ & $0.190553$ & $0.359483$ & Tier 3 (exact Py.) \\
+\texttt{d736\_126353\_230400} & $126353/230400$ & $0.548407118056$ & $0.193523$ & $0.354884$ & Tier 3 (exact Py.) \\
+\texttt{cak243\_529841\_967680} & $529841/967680$ & $0.547537409061$ & $0.173546$ & $0.373991$ & Tier 3 (exact Py.) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Compact Lean~4.27.0 Architecture and Verification}\label{sec:formal}
+
+The v2.0.0 Lean project (\texttt{lean/}) isolates pure-\lean{Init} structural binary-tree kernel checks (\lean{IntervalCert.lean}, \lean{fuel = 13}, supporting periods $p \le 4{,}096$) from targeted Mathlib imports, eliminating the monolithic \lean{import Mathlib} bottleneck of v1.0.0. Table~\ref{tab:lean_cmp} compares v1.0.0 and v2.0.0 directly.
+
+\begin{table}[ht]
+\centering
+\caption{Formalization comparison: v1.0.0 vs.\ v2.0.0 (\texttt{LEAN\_NUM\_THREADS=1}, Lean~4.27.0).}\label{tab:lean_cmp}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & v1.0.0 & \textbf{v2.0.0 (\texttt{lean-v2/})} & Change \\
+\midrule
+Proof modules (+ root) & $12$ ($13$) & $\mathbf{7}$ ($\mathbf{8}$) & $-42\%$ \\
+Total lines of Lean & $5{,}135$ & $\mathbf{3{,}425}$ & $-33\%$ \\
+Constants / theorems audited & $1{,}341$ / $1{,}179$ & $\mathbf{636}$ / $\mathbf{512}$ & $-53\%$ \\
+Peak RAM per Lean process & $6.6$--$7.1\,\mathrm{GB}$ & $\mathbf{< 400\,\mathrm{MB}}$ & $>16\times$ smaller \\
+\texttt{lean4checker} replay time & $1{,}175\,\mathrm{s}$ ($13/13$) & $\mathbf{185.5\,\mathrm{s}}$ ($8/8$) & $\mathbf{6.33\times}$ faster \\
+Verified finite error constant $C$ & $35{,}949{,}576$ & $\mathbf{118}$ ($\forall N \in \N$) & $\mathbf{304{,}657\times}$ tighter \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Plateau at $166379/302400$ and Phase 3 untried-grid probes}
-In extensive earlier search (26~October~2026), $42$ parallel-tempering chains and $2$ pairwise-descent runs across $(G, Q) \in \{(120, 144), (120, 288), (240, 144)\}$ converged repeatedly to $166379/302400$ from three independent routes and never exceeded it.
+All seven proof modules (\lean{IntervalCert}, \lean{IntervalDefs}, \lean{IntervalCSF}, \lean{C15dData}, \lean{C15dTight}, \lean{IntervalSCF}, \lean{C15dTight839}) and root \lean{Erdos867839v2} build with $0$ errors and $0$ warnings (\texttt{lakefile.toml} sets \lean{autoImplicit = false} and omits \lean{warn.sorry = false}), pass \texttt{verification/source\_scan.py} ($0$ forbidden constructs across $3{,}425$ comment-stripped lines), pass \texttt{AxiomAudit.lean} ($636$ constants, $512$ theorems, $13{,}195$ visited, $0$ project axioms, standard axioms only), pass \texttt{UpstreamPin.lean} ($4/4$ theorems \lean{rfl}-pinned to \cite{FormalConjectures} commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}), and pass \texttt{lean4checker} v4.27.0 via \texttt{lake env lean4checker} ($8/8$ exit~$0$, $185.5\,\mathrm{s}$).
 
-During preparation of this paper (28~December~2026), we ran a time-boxed Phase~3 exploration on eight previously untried $(G, Q, c_0)$ grids at $Q = 72$ (testing $J = 8$ and alternative rational breakpoints $1/9$, $2/9$, $1/7$, $2/7$, $3/7$); Table~\ref{tab:phase3} summarizes the results.
-
-\begin{table}[ht]
-\centering
-\caption{Phase~3 time-boxed parallel-tempering probes on untried grids ($Q = 72$, $R = 8$, $T \in [0.25, 1.2]$, $180\,\mathrm{s}$ soft cap per probe, initialized by projecting \texttt{c15d}). None exceeded \texttt{c15d} ($0.550195106$).}\label{tab:phase3}
-\small
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Probe & $G$ & $c_0$ & $J$ & Start density & Best density & Time (s) \\
-\midrule
-\texttt{A1\_G120\_Q72\_c14} & $120$ & $14$ & $8$ & $0.549732143$ & $0.550079365$ & $180.1$ \\
-\texttt{A2\_G144\_Q72\_c16} & $144$ & $16$ & $8$ & $0.547634663$ & $0.549139293$ & $180.2$ \\
-\texttt{A3\_G144\_Q72\_c17} & $144$ & $17$ & $8$ & $0.547634663$ & $0.548952822$ & $180.1$ \\
-\texttt{B1\_G144\_Q72\_c18} & $144$ & $18$ & $7$ & $0.547634663$ & $0.548952822$ & $122.9$ \\
-\texttt{C1\_G168\_Q72\_c20} & $168$ & $20$ & $8$ & $0.546859843$ & $0.549029982$ & $180.1$ \\
-\texttt{C2\_G168\_Q72\_c21} & $168$ & $21$ & $7$ & $0.546859843$ & $0.549129189$ & $125.4$ \\
-\texttt{D1\_G180\_Q72\_c20} & $180$ & $20$ & $8$ & $0.547180335$ & $0.549925044$ & $180.3$ \\
-\texttt{D2\_G180\_Q72\_c22} & $180$ & $22$ & $8$ & $0.547180335$ & $0.549925044$ & $180.2$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Two qualitative observations stand out (details in \texttt{docs/PHASE3\_EXPERIMENTS.md}). First, in \texttt{A1\_G120\_Q72\_c14}, cell~$14$ remained completely empty while cells $\ge 15$ hit $0.550079365$ ($= 6931/12600$, previously obtained only at $Q=144$ as \texttt{c15c}); in both $G=180$ runs, cells below $23$ ($23/180 \approx 0.1278 \approx 1/8$) remained empty. Second, none of the eight probes improved on $166379/302400$, consistent with the hypothesis that surpassing $0.5502$ requires either larger moduli with finer rational breakpoints (cf.\ Lores's reported denominator $2^{15}\cdot 3^7\cdot 5\cdot 7 = 2{,}508{,}226{,}560$) or significantly longer search budgets. Accordingly, \texttt{c15d} remains our verified headline construction.
-
-\section{Formal Verification, Trust Boundary, and Reproducibility}\label{sec:formal}
-
-\subsection{Architecture of the Lean project}
-The standalone Lean project under \texttt{lean/} pins \texttt{leanprover/lean4:v4.27.0} and Mathlib~v4.27.0 (commit \texttt{a3a10db0e9d66acbebf76c5e6a135066525ac900}) with strict options (\lean{autoImplicit = false}, and intentionally \emph{without} \lean{warn.sorry = false}). It contains exactly $12$ proof modules (5,135 lines total), byte-identical to our 23~October~2026 formalization:
-\begin{itemize}
-\item Generic theory: \lean{P0867.lean} (finite greedy lemmas, \lean{ConsecutiveSumFree}), \lean{P0867Gen.lean} (table-parametric finite proof), \lean{P0839.lean} (\lean{SumOfConsecutiveFree}, \lean{upperDensity}), \lean{P0839Gen.lean} (table-parametric infinite gluing), \lean{P0867Upper.lean} and \lean{P0839Upper.lean} (Adenwalla's $2/3$ upper bound).
-\item Generated certificate for \texttt{c15d}: \lean{P0867Q144dTab.lean} (table definition, \textup{(C1)} in $3$ bitmask chunks, $S_1 = 3306$), \lean{P0867Q144dF1..F3.lean} ($11$ top-cell blocks using \lean{decide +kernel} over \lean{Nat} bitmasks and $y$-slices), \lean{P0867Q144d.lean} ($S_2 = 1{,}024{,}224$, Theorem~\ref{thm:finite}), and \lean{P0839Q144d.lean} (Theorem~\ref{thm:infinite}).
-\end{itemize}
-All $6$ generated modules are reproduced byte-for-byte (modulo header path comments) by \texttt{computation/lean\_gen.py}.
-
-\subsection{Upstream definition pinning and audits}
-We vendor verbatim copies of \texttt{867.lean}, \texttt{839.lean}, and \texttt{Density.lean} from \cite{FormalConjectures} at commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}. The generated module \lean{verification/generated/UpstreamPin.lean} copies the definitions and theorem statements verbatim and proves:
-\begin{itemize}
-\item exact definitional equalities (\lean{rfl}) for \lean{ConsecutiveSumFree} (both \lean{Erdos867Night} and \lean{Erdos867Upper}), \lean{SumOfConsecutiveFree}, \lean{partialDensity}, and \lean{upperDensity};
-\item direct proofs of the upstream statements \lean{erdos\_867}, \lean{lower\_bound}, \lean{adenwalla}, \lean{freud}, and \lean{coppersmith\_phillips\_lower\_bound}, plus \lean{upstream\_best\_867}, \lean{upstream\_eventual\_11\_20}, \lean{upstream\_best\_839}, and \lean{upstream\_839\_upper\_two\_thirds}.
-\end{itemize}
-
-Static scanning (\texttt{verification/source\_scan.py}, comments stripped) finds zero occurrences of \lean{sorry}, \lean{admit}, \lean{axiom}, \lean{native\_decide}, \lean{implemented\_by}, \lean{unsafe}, \lean{partial}, \lean{extern}, \lean{opaque}, or \lean{set\_option}. \texttt{AxiomAudit.lean} performs a single shared-state \lean{Lean.CollectAxioms.collect} walk over every constant in all $12$ modules, auditing $1{,}341$ constants ($1{,}179$ theorems) and visiting $17{,}495$ constants across project and Mathlib dependencies, with $0$ project axiom declarations and only standard axioms used. All $14/14$ theorems in \lean{UpstreamPin.lean} similarly depend solely on the three standard axioms. Finally, \texttt{lean4checker} v4.27.0 independently replays each of the $12$ \lean{Erdos.Proofs.*} modules plus \lean{Erdos867839} ($13/13$ exit~$0$, $1{,}175\,\mathrm{s}$ total).
-
-\subsection{Independent non-Lean verification}
-Two independent implementations confirm \texttt{c15d} outside Lean:
-\begin{itemize}
-\item \textbf{Clean-room Python verifier (\texttt{computation/verify\_independent.py}):} Recomputes \textup{(C1)} ($45/45$ triples disjoint), $S_1$, $S_2$, $D$, and $\delta = 166379/302400$ with exact rational arithmetic, passes negative controls ($\{1,2,3\}$, $\{1,\dots,20\}$, corrupted table) and positive controls ($(250,500]$), checks all $8$ tables in Table~\ref{tab:search_prog}, and runs the literal interval definition check at $m=1$ ($N=17{,}280$, $|A|=9{,}486$) and $m=2$ ($N=34{,}560$, $|A|=18{,}995$) and sorted-window checks at $m=4,10$, all with $0$ violations.
-\item \textbf{Independent Rust verifier (\texttt{computation/verify\_csf}):} Two distinct greedy builders plus window checker and maximality test confirm identical sets with $0$ violations and exact offset $-22$ at $m=420$ ($N=7{,}257{,}600$, $|X_0|=5{,}017{,}320$, $|A|=3{,}993{,}074$) and $m=2520$ ($N=43{,}545{,}600$, $|X_0|=30{,}103{,}920$, $|A|=23{,}958{,}554$, longest window $7$, maximality defects $0$).
-\end{itemize}
-
-\subsection{Trust boundary and docstring provenance}
-The trust boundary of Theorems~\ref{thm:finite}--\ref{thm:generic} comprises the Lean~4.27.0 kernel, the independent \texttt{lean4checker} verifier, the three standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}), and the fidelity of the pinned definitions in \cite{FormalConjectures}. As documented in \texttt{docs/PROVENANCE.md}, preserving the $12$ proof modules byte-identical from 23~October~2026 leaves a few harmless stale \emph{comments} (referencing older commit \texttt{c83a94d}, intermediate bound $6233/11340$ in \lean{P0839Upper.lean}, and monorepo paths); none affect any proof term.
-
-\section{Limitations and Open Problems}\label{sec:open}
+\section{Limitations and Next Research Directions}\label{sec:open}
 
 \begin{enumerate}
-\item \textbf{The remaining density gap.} For the finite problem~\#867, combining Theorem~\ref{thm:finite} (and Lores's private bound~\cite{Lores2026Lower}) with Lores's LRAT-checked upper bound~\cite{Lores2026Upper} leaves
-\[
-0.550195 \;\le\; \liminf_{N\to\infty} \frac{f(N)}{N} \;\le\; \limsup_{N\to\infty} \frac{f(N)}{N} \;\le\; \frac{13865}{21168} \;\approx\; 0.654998
-\]
-(or $0.550585$ on the left if~\cite{Lores2026Lower} is made public and kernel-verified). Whether the true asymptotic density even exists as a limit remains open.
-\item \textbf{Open questions of Erd\H{o}s~\#839.} Neither $\limsup a_n/n = \infty$ nor logarithmic density zero is resolved here; our glued sequence is expected (though not formally proved) to have lower density~$0$ because of the doubly exponential scale growth $q_{t+1} \gg N_t^2$.
-\item \textbf{Non-optimal additive constant.} While empirical sets satisfy $|A| = \frac{166379}{302400}N - 22$, our Lean proof gives $C = 35{,}949{,}576$.
-\item \textbf{Formalization of stronger finite bounds.} Because \lean{P0867Gen.lean} and \lean{P0839Gen.lean} are table-parametric, any future public periodic residue-band table exceeding $166379/302400$ (such as a public version of~\cite{Lores2026Lower} if it fits the \lean{Params} schema) can be transferred mechanically to Lean for both \#867 and \#839.
+\item Surpassing Jordi Lores's private $1380992183/2508226560$ likely requires exact SAT/MaxSAT/CP-SAT synthesis over $2^a\cdot 3^b\cdot 5$-refined interval lattices rather than further local search around \texttt{c15d}.
+\item Neither open question of Erd\H{o}s~\#839 ($\limsup a_n/n = \infty$, logarithmic density~$0$) is addressed here; the wide finite gap $[0.550195, 0.654998]$ remains open.
+\item Extending Lean-v2's verified constant from $C = 118$ to $C = 83$ (and eventually embedding the explicit covering $[154{,}823, 604{,}800]$ if desired) is straightforward future work.
 \end{enumerate}
 
 \appendix
 
-\section{Complete Residue Table for \texttt{c15d}}\label{app:table}
-
-Each band $[a,b]$ assigns to every emitter cell $c \in [a,b]$ the periodic residue set $E_c = \{r \in [0, 144) : r \bmod Q_{\min} \in R_b\}$. Full machine-readable JSON is provided in \texttt{computation/data/construction\_G120\_Q144\_c15d.json}.
-
-\begin{itemize}\setlength{\itemsep}{3pt}\small
-\item \textbf{Cells $[15, 15]$} ($Q_{\min} = 72$, $7/72$): $R = \{3, 15, 24, 27, 39, 51, 63\}$.
-\item \textbf{Cells $[16, 19]$} ($Q_{\min} = 12$, $3/12$): $R = \{0, 6, 9\}$.
-\item \textbf{Cells $[20, 23]$} ($Q_{\min} = 24$, $5/24$): $R = \{3, 6, 12, 15, 18\}$.
-\item \textbf{Cells $[24, 29]$} ($Q_{\min} = 1$, $1/1$): $R = \{0\}$ (all integers).
-\item \textbf{Cells $[30, 31]$} ($Q_{\min} = 144$, $30/144$):
-  \begin{align*}
-  R = \{&6, 9, 12, 21, 24, 27, 33, 42, 45, 48, 57, 60, 63, 69, 72,\\
-        &75, 81, 84, 93, 96, 99, 105, 108, 111, 117, 120, 129, 132, 135, 141\}.
-  \end{align*}
-\item \textbf{Cells $[32, 35]$} ($Q_{\min} = 144$, $46/144$):
-  \begin{align*}
-  R = \{&1, 2, 3, 9, 10, 11, 13, 14, 19, 26, 29, 31, 34, 41, 43, 50, 53, 55, 62, 65, 67, 70, 71, 73,\\
-        &74, 75, 81, 82, 83, 85, 86, 91, 98, 101, 103, 106, 113, 115, 122, 125, 127, 130, 137, 139, 142, 143\}.
-  \end{align*}
-\item \textbf{Cells $[36, 39]$} ($Q_{\min} = 12$, $6/12$): $R = \{1, 2, 4, 8, 10, 11\}$.
-\item \textbf{Cells $[40, 47]$} ($Q_{\min} = 3$, $2/3$): $R = \{1, 2\}$.
-\item \textbf{Cells $[48, 59]$} ($Q_{\min} = 2$, $1/2$): $R = \{0\}$ (all even integers).
-\end{itemize}
-
 \section{AI Assistance and Provenance Disclosure}\label{app:ai}
 
-The research, search software, Lean~4 formalizations, independent verification scripts, literature synthesis, and manuscript drafting in this release were produced with substantial AI assistance (Claude and Codex / Gemini agent systems) operating in a workspace directed, audited, and approved for release by \textbf{Chandler Snively (Quana Labs)}. Specifically:
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item The parallel-tempering annealer (\texttt{fast8}), \texttt{c15d} table discovery, \texttt{lean\_gen.py}, and the initial 23~October~2026 Lean~4.27.0 formalization were generated by AI agents under author direction.
-\item The 28~December~2026 literature audit, clean-room Python verifier, structural period analysis, Phase~3 untried-grid probes, upstream \texttt{rfl} pinning, adversarial referee audits, and manuscript typesetting were likewise AI-assisted.
-\item Every mathematical claim in Theorems~\ref{thm:finite}--\ref{thm:generic} is checked by the Lean~4.27.0 kernel and replayed independently by \texttt{lean4checker} using only standard axioms (with the explicit constant $C = 35{,}949{,}576$ in Theorem~\ref{thm:finite} and threshold in Corollary~\ref{cor:11_20} read from the proof terms, since Theorem~\ref{thm:finite} existentially quantifies $C$), and all finite table computations are independently cross-checked in Python and Rust.
-\item No human mathematician outside Quana Labs has refereed the prose exposition or proof architecture.
-\end{itemize}
+The computational discovery campaign, custom Rust engines, Python/Rust verifiers, compact Lean~4.27.0 formalization, adversarial mathematical referee audit, and manuscript drafting were produced with substantial AI assistance (Claude, Codex, and Gemini agent workflows) directed and reviewed by \textbf{Chandler Snively (Quana Labs)}. Every Tier~1 theorem is checked by the Lean~4.27.0 kernel and independently replayed by \texttt{lean4checker} using only standard axioms. No independent human mathematician has refereed the prose exposition.
 
 \bibliographystyle{plain}
 \bibliography{refs}

@@ -1,10 +1,4 @@
-"""Generate or verify MANIFEST.sha256 for the standalone release repository.
-
-Excludes build caches, VCS metadata, temporary files, and the manifest itself.
-Usage:
-  python verification/make_manifest.py          # write MANIFEST.sha256
-  python verification/make_manifest.py --check  # verify against MANIFEST.sha256
-"""
+"""Generate or verify MANIFEST.sha256 for the standalone v2.0.0 release repository."""
 from __future__ import annotations
 
 import argparse
@@ -50,7 +44,7 @@ def sha256_file(path: pathlib.Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--skip-logs", action="store_true", help="Exclude verification/logs/ during check")
+    ap.add_argument("--skip-logs", action="store_true")
     args = ap.parse_args()
 
     if not args.check:
@@ -75,12 +69,7 @@ def main() -> int:
     actual_files = {p.relative_to(ROOT).as_posix(): p for p in iter_release_files(skip_logs=args.skip_logs)}
     missing = sorted(set(expected) - set(actual_files))
     unlisted = sorted(set(actual_files) - set(expected))
-    changed = []
-    for rel, exp_d in sorted(expected.items()):
-        if rel in actual_files:
-            act_d = sha256_file(actual_files[rel])
-            if act_d != exp_d:
-                changed.append(rel)
+    changed = [rel for rel, exp_d in sorted(expected.items()) if rel in actual_files and sha256_file(actual_files[rel]) != exp_d]
 
     print(f"MANIFEST CHECK: {len(expected)} listed, {len(missing)} missing, {len(changed)} changed, {len(unlisted)} unlisted.")
     if missing:

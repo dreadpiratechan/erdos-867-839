@@ -1,10 +1,12 @@
-"""Static comment-stripped scan of all Lean proof modules for forbidden constructs."""
+"""Static comment-stripped scan of all Lean proof modules in `lean-v2/` for forbidden constructs."""
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PROOF_DIR = ROOT / "lean" / "Erdos" / "Proofs"
+LEAN_DIR = ROOT / "lean" if (ROOT / "lean").exists() else ROOT
+PROOF_DIR = LEAN_DIR / "Erdos" / "Proofs"
+ROOT_MOD = LEAN_DIR / "Erdos867839v2.lean"
 
 PATTERNS = [
     ("sorry", r"\bsorry\b"),
@@ -25,7 +27,6 @@ PATTERNS = [
 
 
 def strip_lean_comments(text: str) -> str:
-    """Remove nested /- ... -/ block comments and -- line comments, preserving newlines."""
     out = []
     i = 0
     n = len(text)
@@ -52,8 +53,10 @@ def strip_lean_comments(text: str) -> str:
 
 def main():
     files = sorted(PROOF_DIR.glob("*.lean"))
-    if len(files) != 12:
-        print(f"ERROR: expected 12 Lean proof modules, found {len(files)}")
+    if ROOT_MOD.exists():
+        files.append(ROOT_MOD)
+    if len(files) < 7:
+        print(f"ERROR: expected at least 7 Lean files, found {len(files)}")
         return 1
     hits = []
     total_lines = 0
@@ -65,7 +68,7 @@ def main():
             for m in re.finditer(pat, stripped):
                 line_no = stripped[:m.start()].count("\n") + 1
                 hits.append((f.name, line_no, name, m.group(0)))
-    print(f"Scanned {len(files)} modules ({total_lines} lines, comments stripped).")
+    print(f"Scanned {len(files)} files ({total_lines} lines, comments stripped).")
     if hits:
         print("HITS FOUND:")
         for h in hits:

@@ -1,7 +1,7 @@
 {
-  "title": "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds for finite and infinite consecutive-sum-free sets",
+  "title": "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds with explicit finite error term C = 118 (v2.0.0, QL-0048)",
   "upload_type": "software",
-  "description": "<p>Lean 4.27.0 formalization, independent Python and Rust verification scripts, explicit periodic residue-band data (G=120, Q=144, c0=15, J=7, P=60480), and standalone manuscript for <em>A Lean-Verified Lower Bound of 166379/302400 for Finite and Infinite Consecutive-Sum-Free Sets (Erdős Problems #867 and #839)</em> by Chandler Snively (Quana Labs).</p><p>The formalization proves (zero sorry, standard axioms only, checked with lean4checker, pinned by rfl to google-deepmind/formal-conjectures) that there exists C such that for every N there is a consecutive-sum-free A &sube; {1,...,N} with |A| &ge; (166379/302400)N - C (hence f(N) &gt; (11/20)N eventually), and that there exists a strictly increasing positive sum-of-consecutive-free sequence with upper natural density &ge; 166379/302400 (and at most 2/3). Both open questions of #839 remain open. As of 2026-12-28, this is the strongest public, Lean-verified lower bound for both problems; a private Dec 22, 2026 submission by Jordi Lores reports 1380992183/2508226560 for finite #867 without public files or a completed headline Lean build.</p><p>The construction search and formalization were developed with AI assistance in a project directed by the author; see the manuscript appendix. Not peer reviewed.</p><p>Code: Apache-2.0. Manuscript, documentation, figures, and data: CC BY 4.0.</p>",
+  "description": "<p>Compact Lean 4.27.0 formalization (7 proof modules, 3,425 lines), independent Python and Rust verifiers, exact rational data JSONs, and standalone v2.0.0 manuscript for <em>Sharp Finite Error Terms and a Compact Lean Formalization for Erdős Problems #867 and #839</em> by Chandler Snively (Quana Labs, QL-0048).</p><p>Key v2.0.0 advance over v1.0.0: reduces the Lean-verified all-N error constant for c15d (166379/302400 &approx; 0.550195105820) by <strong>304,657&times;</strong> from C = 35,949,576 to <strong>C = 118</strong> (1.77&times; tighter than Jordi Lores's reported C = 209), proving 20 f(N) &gt; 11 N for all N &ge; 604,801 in Lean (and for all N &ge; 154,823 via 7,005 Rust-verified explicit sets; exact full-period rounding lowers C to 83 in Python). All 8 modules pass lean4checker v4.27.0 with standard axioms only and rfl-pinning to google-deepmind/formal-conjectures commit eaef1164e46409d504791834b49da8428f8b0db0. Also documents Theorem 4.1 (u_0 &isin; [1/5, 1/4] &rArr; &delta; &le; 3/4 - u_0), structural/LP/GPU limits, and 5.12B exact evaluations across three distinct exact-checked constructions.</p><p>Produced with substantial AI assistance; not peer reviewed. Code: Apache-2.0. Manuscript, documentation, figures, and data: CC BY 4.0.</p>",
   "creators": [
     {"name": "Snively, Chandler", "affiliation": "Quana Labs"}
   ],
@@ -11,6 +11,7 @@
     "consecutive-sum-free",
     "additive combinatorics",
     "natural density",
+    "finite error term",
     "formal verification",
     "Lean 4",
     "Mathlib"
@@ -18,5 +19,5 @@
   "related_identifiers": [
     {"identifier": "https://github.com/dreadpiratechan/erdos-867-839", "relation": "isSupplementTo", "scheme": "url"}
   ],
-  "version": "1.0.0"
+  "version": "2.0.0"
 }

@@ -1,18 +1,18 @@
-import Erdos867839
+import Erdos867839v2
 
 /-!
-Axiom audit of EVERY declaration in the 12 project modules (`Erdos.Proofs.*`).
+Axiom audit of EVERY declaration in the 7 project modules (`Erdos.Proofs.*`).
 Performs a single shared-state `Lean.CollectAxioms.collect` walk over all constants belonging to
-the 12 proof modules, asserting:
-  * module count is exactly 12,
+the 7 proof modules, asserting:
+  * module count is exactly 7,
   * no project module declares an `axiom`, and
   * every constant depends solely on `{propext, Classical.choice, Quot.sound}`.
-Run from `lean/`:  lake env lean ../verification/AxiomAudit.lean
+Run from `lean-v2/`:  lake env lean verification/AxiomAudit.lean
 -/
 
 open Lean Elab Command
 
-def expectedModules : Nat := 12
+def expectedModules : Nat := 7
 
 def standardAxioms : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
 

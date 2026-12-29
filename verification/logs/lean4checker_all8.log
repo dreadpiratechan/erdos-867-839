@@ -1,0 +1,25 @@
+﻿Searching for modules matching: [Erdos.Proofs.IntervalCert]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.IntervalCert: EXIT=0 (16.9s)
+Searching for modules matching: [Erdos.Proofs.IntervalDefs]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.IntervalDefs: EXIT=0 (18.8s)
+Searching for modules matching: [Erdos.Proofs.IntervalCSF]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.IntervalCSF: EXIT=0 (23.7s)
+Searching for modules matching: [Erdos.Proofs.C15dData]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.C15dData: EXIT=0 (28.3s)
+Searching for modules matching: [Erdos.Proofs.C15dTight]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.C15dTight: EXIT=0 (24.6s)
+Searching for modules matching: [Erdos.Proofs.IntervalSCF]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.IntervalSCF: EXIT=0 (24.4s)
+Searching for modules matching: [Erdos.Proofs.C15dTight839]
+Found 1 modules to check
+LEAN4CHECKER Erdos.Proofs.C15dTight839: EXIT=0 (23.1s)
+Searching for modules matching: [Erdos867839v2]
+Found 1 modules to check
+LEAN4CHECKER Erdos867839v2: EXIT=0 (25.7s)
+ALL_LEAN4CHECKER_OK=True

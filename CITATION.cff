@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: >-
   If you use these results, code, or Lean formalization, please cite this repository and
   the accompanying preprint (placeholders should be replaced with the minted DOI/URL upon release).
-title: "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds for finite and infinite consecutive-sum-free sets"
-version: "1.0.0"
+title: "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds with explicit finite error term C = 118"
+version: "2.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/dreadpiratechan/erdos-867-839"
 url: "https://quanalabs.com"
@@ -17,25 +17,28 @@ keywords:
   - consecutive-sum-free sets
   - additive combinatorics
   - natural density
+  - finite error term
   - formal verification
   - Lean 4
   - Mathlib
 abstract: >-
-  Lean 4.27.0 kernel-verified formalization, independent Python and Rust verifiers,
-  explicit 9-band periodic residue table (G=120, Q=144, c0=15, J=7, P=60480), and
-  standalone manuscript establishing that both the finite consecutive-sum-free problem
-  (Erdős #867) and the infinite sum-of-consecutive-free sequence problem (Erdős #839)
-  attain density (respectively upper natural density) at least 166379/302400 ≈ 0.550195105820.
-  The formalization includes a table-parametric Lean framework (P0867Gen, P0839Gen),
-  a formalization of Adenwalla's 2/3 upper bound (P0867Upper, P0839Upper), and definitional
-  pinning (rfl) to google-deepmind/formal-conjectures. Both open questions of #839 remain open.
-  Produced with AI assistance; not peer reviewed.
+  Compact Lean 4.27.0 kernel-verified formalization (7 proof modules, 3,425 lines,
+  < 400 MB peak RAM, 187 s lean4checker replay), independent Python and Rust verifiers,
+  and standalone v2.0.0 manuscript for Erdős Problems #867 and #839 (Quana Labs QL-0048).
+  Proves for ALL N in N that there exists a consecutive-sum-free A subseteq {1,...,N}
+  with |A| >= (166379/302400) N - 118 (a 304,657x tightening of v1.0.0's C = 35,949,576,
+  and 1.77x tighter than Jordi Lores's reported C = 209), giving 20 f(N) > 11 N for all
+  N >= 604,801 in Lean (and N >= 154,823 via 7,005 Rust-verified explicit sets; exact
+  full-period rounding lowers C to 83 outside Lean). For #839, proves upper natural
+  density >= 166379/302400. Definitions are pinned by rfl to
+  google-deepmind/formal-conjectures commit eaef1164e46409d504791834b49da8428f8b0db0.
+  Produced with substantial AI assistance; not peer reviewed.
 preferred-citation:
   type: article
-  title: "A Lean-Verified Lower Bound of 166379/302400 for Finite and Infinite Consecutive-Sum-Free Sets (Erdős Problems #867 and #839)"
+  title: "Sharp Finite Error Terms and a Compact Lean Formalization for Erdős Problems #867 and #839 (166379/302400, C = 118)"
   authors:
     - family-names: Snively
       given-names: Chandler
       affiliation: Quana Labs
   year: 2026
-  notes: "Preprint (draft prepared 2026-12-28). Not peer reviewed."
+  notes: "Preprint v2.0.0 (draft prepared 2026-12-29, Quana Labs QL-0048). Not peer reviewed."

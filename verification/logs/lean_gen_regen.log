@@ -1,8 +1,0 @@
-# lean_gen.py regeneration byte-identity check (modulo header path comments)
-P0867Q144dTab.lean: body_identical=True
-P0867Q144dF1.lean: body_identical=True
-P0867Q144dF2.lean: body_identical=True
-P0867Q144dF3.lean: body_identical=True
-P0867Q144d.lean: body_identical=True
-P0839Q144d.lean: body_identical=True
-RESULT: PASS (6/6 generated Lean modules identical modulo header comments)
