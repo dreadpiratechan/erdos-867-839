@@ -3,7 +3,7 @@ message: >-
   If you use these results, code, or Lean formalization, please cite this repository and
   the accompanying preprint (placeholders should be replaced with the minted DOI/URL upon release).
 title: "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds with explicit finite error term C = 118"
-version: "2.0.0"
+version: "2.0.1"
 license: Apache-2.0
 repository-code: "https://github.com/dreadpiratechan/erdos-867-839"
 url: "https://quanalabs.com"
@@ -24,7 +24,7 @@ keywords:
 abstract: >-
   Compact Lean 4.27.0 kernel-verified formalization (7 proof modules, 3,425 lines,
   < 400 MB peak RAM, 187 s lean4checker replay), independent Python and Rust verifiers,
-  and standalone v2.0.0 manuscript for Erdős Problems #867 and #839 (Quana Labs QL-0048).
+  and standalone v2.0.1 manuscript for Erdős Problems #867 and #839 (Quana Labs QL-0055).
   Proves for ALL N in N that there exists a consecutive-sum-free A subseteq {1,...,N}
   with |A| >= (166379/302400) N - 118 (a 304,657x tightening of v1.0.0's C = 35,949,576,
   and 1.77x tighter than Jordi Lores's reported C = 209), giving 20 f(N) > 11 N for all
@@ -41,4 +41,4 @@ preferred-citation:
       given-names: Chandler
       affiliation: Quana Labs
   year: 2026
-  notes: "Preprint v2.0.0 (draft prepared 2026-12-29, Quana Labs QL-0048). Not peer reviewed."
+  notes: "Preprint v2.0.1 (2026-12-29, Quana Labs QL-0055). Not peer reviewed."

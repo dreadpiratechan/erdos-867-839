@@ -1,8 +1,8 @@
-# Erdős Problems #867 and #839 — v2.0.0 (`QL-0048`)
+# Erdős Problems #867 and #839 — v2.0.1 (`QL-0055`)
 
 Compact Lean 4.27.0 formalization, sharp explicit finite error-term analysis, independent Python/Rust verifiers, and standalone manuscript for **Chandler Snively (Quana Labs)**, *Sharp Finite Error Terms and a Compact Lean Formalization for Erdős Problems #867 and #839*.
 
-> **Status:** Draft v2.0.0 release candidate (`QL-0048`, 29 December 2026). **Not peer reviewed.** Substantial AI assistance was used; see Appendix B of `manuscript/main.pdf`. Preserves v1.0.0 separately.
+> **Status:** Public release v2.0.1 (`QL-0055`, 29 December 2026; relocated from provisional `QL-0048` after `QL-0044..QL-0054` were allocated to concurrent Quana Labs series). **Not peer reviewed.** Substantial AI assistance was used; see Appendix A of `manuscript/main.pdf`. Preserves `v1.0.0` and `v2.0.0` tags for archival history.
 
 ## Headline Results
 
