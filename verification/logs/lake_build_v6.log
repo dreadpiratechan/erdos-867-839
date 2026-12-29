@@ -1,0 +1,2341 @@
+﻿✔ [1/4] Built Erdos.Proofs.IntervalCert (1.1s)
+✔ [1459/1464] Built Erdos.Proofs.IntervalDefs (58s)
+✔ [1461/1468] Built Erdos.Proofs.IntervalCSF (16s)
+✔ [1466/1470] Built Erdos.Proofs.IntervalCover (5.8s)
+✔ [1467/1470] Built Erdos.Proofs.TrV4Data (28s)
+✔ [1468/1471] Built Erdos.Proofs.IntervalSCF (19s)
+✔ [1469/1472] Built Erdos.Proofs.TrV4Tight (15s)
+✔ [1470/1473] Built Erdos.Proofs.TrV4Tight839 (3.8s)
+✔ [1471/1474] Built Erdos.Proofs.TrV3V4Data (27s)
+✔ [1472/1475] Built Erdos.Proofs.TrV3V4Tight (15s)
+✔ [1473/1476] Built Erdos.Proofs.TrV3V4Cover (50s)
+✔ [1474/1477] Built Erdos.Proofs.Sp29Data (36s)
+✔ [1475/1480] Built Erdos.Proofs.Sp29Tight (22s)
+✔ [1476/1480] Built Erdos.Proofs.C15dV4Data (13s)
+✔ [1477/1481] Built Erdos.Proofs.C15dV4Tight (13s)
+✔ [1478/1482] Built Erdos867839v4 (4.9s)
+✔ [1480/1483] Built Erdos.Proofs.IntervalCoverFast (5.3s)
+✔ [1481/1484] Built Erdos.Proofs.IntervalDelFast (17s)
+✔ [1482/1485] Built Erdos.Proofs.IntervalPairCancel (15s)
+✔ [1483/1485] Built Erdos.Proofs.TrV4V5Paired (11s)
+⚠ [1484/1489] Built Erdos.Proofs.TrV4FastTrees (38s)
+warning: Erdos/Proofs/TrV4FastTrees.lean:179:84: This simp argument is unused:
+  List.all
+
+Hint: Omit it from the simp argument list.
+  simp only [checkFastRows, rows, fastRows, Bool.and_eq_true, beq_iff_eq, List.zip, L̵i̵s̵t̵.̵a̵l̵l̵,̵ ̵rowEq, true_and,
+  ̲  ̲ ̲ ̲and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/TrV4FastTrees.lean:179:101: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  simp only [checkFastRows, rows, fastRows, Bool.and_eq_true, beq_iff_eq, List.zip, List.all, rowEq,
+  ̲ t̵r̵u̵e̵_̵a̵n̵d̵,̵  ̲ ̲and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/TrV4FastTrees.lean:179:111: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [checkFastRows, rows, fastRows, Bool.and_eq_true, beq_iff_eq, List.zip, List.all, rowEq,
+  ̲ t̵r̵u̵e̵_̵a̵n̵d̵,̵  ̲ ̲t̲r̲u̲e̲_̲and_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1485/1490] Built Erdos.Proofs.TrV3V4FastTrees (27s)
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:89: 'exact t6_q2_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:106: 'exact t6_q3_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:123: '(rw [show
+      0 +
+          prefRangeFast
+            0xc081f18e20631f02078810231881f18e204081e2078e388103c7038e38e207c6300638e381c7030238e3818f020408e31f02310230238181f18c08e31f03038818811881f18e204081e3038e388103c7038e38c018c6300638e381c7810238e3c0c7020408e31f0231881023
+            864 8 0 256 =
+        88
+      by decide];
+  exact t6_q1_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:417: '(rw [show
+      0 +
+          prefRangeFast
+            0xc081f18e20631f02078810231881f18e204081e2078e388103c7038e38e207c6300638e381c7030238e3818f020408e31f02310230238181f18c08e31f03038818811881f18e204081e3038e388103c7038e38c018c6300638e381c7810238e3c0c7020408e31f0231881023
+            864 9 0 512 =
+        173
+      by decide];
+  exact t6_q2_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:712: '(rw [show
+      0 +
+            prefRangeFast
+              0xc081f18e20631f02078810231881f18e204081e2078e388103c7038e38e207c6300638e381c7030238e3818f020408e31f02310230238181f18c08e31f03038818811881f18e204081e3038e388103c7038e38c018c6300638e381c7810238e3c0c7020408e31f0231881023
+              864 9 0 512 +
+          prefRangeFast
+            0xc081f18e20631f02078810231881f18e204081e2078e388103c7038e38e207c6300638e381c7030238e3818f020408e31f02310230238181f18c08e31f03038818811881f18e204081e3038e388103c7038e38c018c6300638e381c7810238e3c0c7020408e31f0231881023
+            864 8 512 256 =
+        270
+      by decide];
+  exact t6_q3_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:89: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:106: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:123: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:417: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:34:712: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:91: 'exact t11_q2_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:109: 'exact t11_q3_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:127: '(rw [show
+      0 +
+          prefRangeFast
+            0x5f5ffe7f55eb73d79ff3f79daf55fcfff5f57bbf3ff9ff3ded7bfe7f55ef7bd7bbf3ff9ff77f56bff5f57bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bd7bbf7755ef7bddfbbf7bd7bd7bd7f3f5ef5fd7df9fbbd7bd7bd7f5f7ad5fddff3ff9fbbd7bdef55fcffbd6ff9ff3df9fbbd7f5f7e7f55eb73df9ff3d79daf55fcfdf5fd7bbf3f79ff3fed7bfe7f55ef7bd7bbf3ff9ff77f56bdf5fd7bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bdfbbf77bdef7bddfbbf7bd7bd7bd7f3f5ef57d7ff9fbbd7bd7bd5f5fdaf5fddff3ff9fbbd7bdef55fcffbd6f79ff3ff9fbbd
+            1728 9 0 512 =
+        399
+      by decide];
+  exact t11_q1_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:640: '(rw [show
+      0 +
+          prefRangeFast
+            0x5f5ffe7f55eb73d79ff3f79daf55fcfff5f57bbf3ff9ff3ded7bfe7f55ef7bd7bbf3ff9ff77f56bff5f57bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bd7bbf7755ef7bddfbbf7bd7bd7bd7f3f5ef5fd7df9fbbd7bd7bd7f5f7ad5fddff3ff9fbbd7bdef55fcffbd6ff9ff3df9fbbd7f5f7e7f55eb73df9ff3d79daf55fcfdf5fd7bbf3f79ff3fed7bfe7f55ef7bd7bbf3ff9ff77f56bdf5fd7bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bdfbbf77bdef7bddfbbf7bd7bd7bd7f3f5ef57d7ff9fbbd7bd7bd5f5fdaf5fddff3ff9fbbd7bdef55fcffbd6f79ff3ff9fbbd
+            1728 10 0 1024 =
+        795
+      by decide];
+  exact t11_q2_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:1155: '(rw [show
+      0 +
+            prefRangeFast
+              0x5f5ffe7f55eb73d79ff3f79daf55fcfff5f57bbf3ff9ff3ded7bfe7f55ef7bd7bbf3ff9ff77f56bff5f57bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bd7bbf7755ef7bddfbbf7bd7bd7bd7f3f5ef5fd7df9fbbd7bd7bd7f5f7ad5fddff3ff9fbbd7bdef55fcffbd6ff9ff3df9fbbd7f5f7e7f55eb73df9ff3d79daf55fcfdf5fd7bbf3f79ff3fed7bfe7f55ef7bd7bbf3ff9ff77f56bdf5fd7bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bdfbbf77bdef7bddfbbf7bd7bd7bd7f3f5ef57d7ff9fbbd7bd7bd5f5fdaf5fddff3ff9fbbd7bdef55fcffbd6f79ff3ff9fbbd
+              1728 10 0 1024 +
+          prefRangeFast
+            0x5f5ffe7f55eb73d79ff3f79daf55fcfff5f57bbf3ff9ff3ded7bfe7f55ef7bd7bbf3ff9ff77f56bff5f57bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bd7bbf7755ef7bddfbbf7bd7bd7bd7f3f5ef5fd7df9fbbd7bd7bd7f5f7ad5fddff3ff9fbbd7bdef55fcffbd6ff9ff3df9fbbd7f5f7e7f55eb73df9ff3d79daf55fcfdf5fd7bbf3f79ff3fed7bfe7f55ef7bd7bbf3ff9ff77f56bdf5fd7bd7bd7bbf3ffd7d5ef5f9fd7bd7bd7bdfbbf77bdef7bddfbbf7bd7bd7bd7f3f5ef57d7ff9fbbd7bd7bd5f5fdaf5fddff3ff9fbbd7bdef55fcffbd6f79ff3ff9fbbd
+            1728 9 1024 512 =
+        1188
+      by decide];
+  exact t11_q3_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:91: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:109: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:127: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:640: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:54:1155: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:91: 'exact t12_q2_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:109: 'exact t12_q3_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:127: '(rw [show
+      0 + prefRangeFast 0xddeff7dded7fdfeff7fdef7fdffdf6d7efd6ddef77dfed7fdfeff7fdef7fdffdf6d7efd6 288 7 0 128 = 107 by
+      decide];
+  exact t12_q1_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:279: '(rw [show
+      0 + prefRangeFast 0xddeff7dded7fdfeff7fdef7fdffdf6d7efd6ddef77dfed7fdfeff7fdef7fdffdf6d7efd6 288 8 0 256 = 213 by
+      decide];
+  exact t12_q2_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:431: '(rw [show
+      0 + prefRangeFast 0xddeff7dded7fdfeff7fdef7fdffdf6d7efd6ddef77dfed7fdfeff7fdef7fdffdf6d7efd6 288 8 0 256 +
+          prefRangeFast 0xddeff7dded7fdfeff7fdef7fdffdf6d7efd6ddef77dfed7fdfeff7fdef7fdffdf6d7efd6 288 7 256 128 =
+        319
+      by decide];
+  exact t12_q3_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:91: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:109: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:127: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:279: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:66:431: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:91: 'exact t14_q2_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:109: 'exact t14_q3_ok' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:127: '(rw [show
+      0 +
+          prefRangeFast
+            0xb8bbbbbbbbbbbbbb3bbbbbbbbabbbbb9bbbbbbb3bbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbabbbbb9b3bbbbbbbbbbbb3bbabbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbab3bbb9bbbbbbbbbbbabb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbb3bbbabbbbb9bbbbbabbbbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbb33bbbbbbbbabbbb
+            1080 9 0 512 =
+        366
+      by decide];
+  exact t14_q1_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:478: '(rw [show
+      0 +
+          prefRangeFast
+            0xb8bbbbbbbbbbbbbb3bbbbbbbbabbbbb9bbbbbbb3bbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbabbbbb9b3bbbbbbbbbbbb3bbabbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbab3bbb9bbbbbbbbbbbabb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbb3bbbabbbbb9bbbbbabbbbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbb33bbbbbbbbabbbb
+            1080 10 0 1024 =
+        734
+      by decide];
+  exact t14_q2_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:831: '(rw [show
+      0 +
+            prefRangeFast
+              0xb8bbbbbbbbbbbbbb3bbbbbbbbabbbbb9bbbbbbb3bbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbabbbbb9b3bbbbbbbbbbbb3bbabbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbab3bbb9bbbbbbbbbbbabb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbb3bbbabbbbb9bbbbbabbbbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbb33bbbbbbbbabbbb
+              1080 10 0 1024 +
+          prefRangeFast
+            0xb8bbbbbbbbbbbbbb3bbbbbbbbabbbbb9bbbbbbb3bbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbabbbbb9b3bbbbbbbbbbbb3bbabbbbbabbbbb9bbbbbbbbbbbbbb3bbbbbbbbab3bbb9bbbbbbbbbbbabb3bbbbbbbbabbbbb9bbbbbbbbbbbbbb3bbbb3bbbabbbbb9bbbbbabbbbbbbb3bbbbbbbbabbbbb9bbbbbbbbbbbbb33bbbbbbbbabbbb
+            1080 9 1024 512 =
+        1101
+      by decide];
+  exact t14_q3_ok)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:91: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:109: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:127: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:478: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos/Proofs/TrV3V4FastTrees.lean:80:831: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [1486/1490] Built Erdos.Proofs.TrV3V5Paired (10s)
+✔ [1487/1491] Built Erdos.Proofs.TrV3V4Cover85k (31s)
+✔ [1488/1491] Built Erdos.Proofs.Sp29V5Paired (10s)
+✔ [1489/1492] Built Erdos.Proofs.TrV4Cover42k (780s)
+✔ [1490/1493] Built Erdos.Proofs.Sp29R8Data (26s)
+✔ [1491/1494] Built Erdos.Proofs.Sp29R8Tight (24s)
+✔ [1492/1495] Built Erdos.Proofs.Sp29R8Tight839 (5.2s)
+✔ [1493/1496] Built Erdos.Proofs.Sp29R8V5Paired (12s)
+✔ [1494/1497] Built Erdos.Proofs.C15dV5Paired (10s)
+✔ [1495/1498] Built Erdos.Proofs.R6eU16Data (4.9s)
+✔ [1496/1499] Built Erdos.Proofs.R6eU16Tight (15s)
+✔ [1497/1499] Built Erdos.Proofs.R6eU16V5Paired (9.0s)
+✔ [1498/1504] Built Erdos.Proofs.UpperBoundU12 (9.8s)
+✔ [1501/1506] Built Erdos.Proofs.UpperBoundDeBruijn (24s)
+✔ [1502/1506] Built Erdos.Proofs.UpperBoundU15 (29s)
+✔ [1503/1507] Built Erdos.Proofs.UpperBoundU16Tight (295s)
+✔ [1504/1507] Built Erdos.Proofs.UpperBoundU16Compact (6.5s)
+✔ [1505/1507] Built Erdos.Proofs.UpperBoundU15Tight (291s)
+✔ [1506/1508] Built Erdos.Proofs.UpperBoundU18Compact (138s)
+✔ [1507/1508] Built Erdos.Proofs.UpperBoundU18Tight (656s)
+✔ [2130/2133] Built Erdos.Proofs.Erdos839DivRecip (39s)
+✔ [2131/2133] Built Erdos867839v5 (5.6s)
+✔ [2215/2222] Built Erdos.Proofs.UpperBoundU19 (9.4s)
+⚠ [2217/2223] Built Erdos.Proofs.Erdos839LogUB92_141 (105s)
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:150: unused variable `v33`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:154: unused variable `v34`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:158: unused variable `v35`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:198: unused variable `v45`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:202: unused variable `v46`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:206: unused variable `v47`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:210: unused variable `v48`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:43:214: unused variable `v49`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:65:5: unused variable `c21`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:68:5: unused variable `c24`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:71:5: unused variable `c27`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:72:5: unused variable `c28`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:76:5: unused variable `c32`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:80:5: unused variable `c36`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:84:5: unused variable `c40`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:85:5: unused variable `c41`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:86:5: unused variable `c42`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:89:5: unused variable `c45`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:90:5: unused variable `c46`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:95:5: unused variable `c51`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:96:5: unused variable `c52`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:97:5: unused variable `c53`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:100:5: unused variable `c56`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:101:5: unused variable `c57`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:102:5: unused variable `c58`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:106:5: unused variable `c62`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:108:5: unused variable `c64`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:109:5: unused variable `c65`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:110:5: unused variable `c66`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:111:5: unused variable `c67`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:112:5: unused variable `c68`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:113:5: unused variable `c69`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:114:5: unused variable `c70`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:115:5: unused variable `c71`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:116:5: unused variable `c72`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:117:5: unused variable `c73`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:118:5: unused variable `c74`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:119:5: unused variable `c75`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:121:5: unused variable `c77`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:124:5: unused variable `c80`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:125:5: unused variable `c81`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:126:5: unused variable `c82`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:127:5: unused variable `c83`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:130:5: unused variable `c86`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:131:5: unused variable `c87`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:132:5: unused variable `c88`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:135:5: unused variable `c91`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:136:5: unused variable `c92`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:139:5: unused variable `c95`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:140:5: unused variable `c96`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:141:5: unused variable `c97`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:142:5: unused variable `c98`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:143:5: unused variable `c99`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:144:5: unused variable `c100`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:145:5: unused variable `c101`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:146:5: unused variable `c102`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:147:5: unused variable `c103`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:148:5: unused variable `c104`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:149:5: unused variable `c105`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:150:5: unused variable `c106`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:152:5: unused variable `c108`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:156:5: unused variable `c112`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:157:5: unused variable `c113`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:158:5: unused variable `c114`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:161:5: unused variable `c117`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:162:5: unused variable `c118`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:165:5: unused variable `c121`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:171:5: unused variable `c127`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:172:5: unused variable `c128`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:175:5: unused variable `c131`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:176:5: unused variable `c132`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:177:5: unused variable `c133`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:178:5: unused variable `c134`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:180:5: unused variable `c136`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:182:5: unused variable `c138`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:183:5: unused variable `c139`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:184:5: unused variable `c140`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:185:5: unused variable `c141`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:186:5: unused variable `c142`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:187:5: unused variable `c143`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:188:5: unused variable `c144`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:190:5: unused variable `c146`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:191:5: unused variable `c147`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:192:5: unused variable `c148`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:193:5: unused variable `c149`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:194:5: unused variable `c150`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:195:5: unused variable `c151`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:204:5: unused variable `c160`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:205:5: unused variable `c161`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:208:5: unused variable `c164`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:210:5: unused variable `c166`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:237:5: unused variable `c193`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:253:5: unused variable `c209`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:258:5: unused variable `c214`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:259:5: unused variable `c215`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:273:5: unused variable `c229`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3872:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3872:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3872:169: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, Nat.reduceAdd, true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3873:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3873:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3873:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3877:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3877:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3877:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3878:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3878:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3878:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3882:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3882:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3882:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3883:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3883:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3883:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3887:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3887:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3887:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3888:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3888:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3888:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3888:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3892:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3892:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3892:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3892:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3893:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3893:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3893:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3893:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3897:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3897:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3897:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3897:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3898:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3898:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3898:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3898:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3902:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3902:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3902:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3902:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3903:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3903:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3903:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3903:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3907:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3907:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3907:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3907:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3908:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3908:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3908:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3908:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3912:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3912:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3912:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3913:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3913:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3913:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3913:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3917:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3917:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3917:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3917:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3918:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3918:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3918:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3918:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3922:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3922:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3922:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3922:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3923:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3923:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3923:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3923:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3927:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3927:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3927:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3927:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3928:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3928:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3928:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3928:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3932:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3932:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3932:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3932:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3933:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3933:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3933:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3933:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3937:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3937:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3937:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3937:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3938:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3938:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3938:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3938:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3942:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3942:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3942:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3942:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3943:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3943:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3943:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3943:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3947:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3947:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3947:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3947:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3948:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3948:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3948:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3948:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3952:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3952:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3952:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3952:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3953:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3953:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3953:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3953:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3957:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3957:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3957:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3957:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3958:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3958:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3958:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3958:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3962:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3962:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3962:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3962:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3963:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3963:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3963:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3963:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3967:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3967:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3967:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3967:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3968:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3968:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3968:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3968:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3972:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3972:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3972:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3972:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3973:103: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3973:116: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3973:130: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:3973:145: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4143:116: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4143:129: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4143:143: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4143:158: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4167:116: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4167:129: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4167:143: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4167:158: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4211:116: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4211:129: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4211:143: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4211:158: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4236:116: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4236:129: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4236:143: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4236:158: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4260:116: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4260:129: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4260:143: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4260:158: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4304:116: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4304:129: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4304:143: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4304:158: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4329:117: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4329:130: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4329:144: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4329:159: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4353:117: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4353:130: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4353:144: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4353:159: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4389:117: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4389:130: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4389:144: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4389:159: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4438:117: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4438:130: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4438:144: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4438:159: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4515:118: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4515:131: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4515:145: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4515:160: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4585:118: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵at̵.̵a̵dd_zero, Nat.add_assoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4585:131: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_z̵e̵r̵o̵,̵ ̵N̵at̵.̵a̵d̵d̵_̵a̵ssoc, Nat.reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4585:145: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.a̵d̵d̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵reduceAdd, true_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4585:160: This simp argument is unused:
+  Nat.reduceAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, N̵a̵t.̵re̵d̵uc̵eA̵d̵d̵,̵ ̵t̵r̵u̵e̵_or, or_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4585:175: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [Cset, Finset.mem_union, Finset.mem_insert,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Finset.mem_singleton, Nat.one_mul, Nat.add_zero, Nat.add_assoc, Nat.reduceAdd, t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4713:45: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB92_141.lean:4748:38: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵r̵u̵e̵_̵o̵r̵,̵ ̵o̵r̵_̵t̵r̵u̵e̵]̵[̲o̲r̲_̲t̲r̲u̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2219/2224] Built Erdos.Proofs.Erdos839LogUB64_99 (39s)
+warning: Erdos/Proofs/Erdos839LogUB64_99.lean:338:29: unused variable `hα1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos/Proofs/Erdos839LogUB64_99.lean:2087:94: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_14, Finset.mem_insert, Finset.mem_singleton, true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/Erdos839LogUB64_99.lean:2630:159: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_14,
+  ̲  ̲ ̲ ̲Finset.mem_insert, Finset.mem_singleton, t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2221/2225] Built Erdos.Proofs.LogUB179C3_34 (26s)
+warning: Erdos/Proofs/LogUB179C3_34.lean:1511:94: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_34, Finset.mem_insert, Finset.mem_singleton, true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/LogUB179C3_34.lean:2053:159: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_34,
+  ̲  ̲ ̲ ̲Finset.mem_insert, Finset.mem_singleton, t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2222/2226] Built Erdos.Proofs.LogUB179C3_70 (55s)
+warning: Erdos/Proofs/LogUB179C3_70.lean:2492:94: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_70, Finset.mem_insert, Finset.mem_singleton, true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/LogUB179C3_70.lean:3279:159: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_70,
+  ̲  ̲ ̲ ̲Finset.mem_insert, Finset.mem_singleton, t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2223/2226] Built Erdos.Proofs.LogUB179C3_257 (32s)
+warning: Erdos/Proofs/LogUB179C3_257.lean:1899:95: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_257, Finset.mem_insert, Finset.mem_singleton, true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/LogUB179C3_257.lean:2474:175: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_257,
+  ̲  ̲ ̲ ̲Finset.mem_insert, Finset.mem_singleton, t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2224/2227] Built Erdos.Proofs.Erdos839Campaign6 (16s)
+⚠ [2225/2228] Built Erdos.Proofs.LogUB179C3_278 (32s)
+warning: Erdos/Proofs/LogUB179C3_278.lean:1881:95: This simp argument is unused:
+  or_true
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_278, Finset.mem_insert, Finset.mem_singleton, true_or,̵ ̵o̵r̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos/Proofs/LogUB179C3_278.lean:2435:175: This simp argument is unused:
+  true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [cPairs_c3_278,
+  ̲  ̲ ̲ ̲Finset.mem_insert, Finset.mem_singleton, t̵r̵u̵e̵_̵or,̵ ̵o̵r̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2226/2229] Built Erdos.Proofs.Erdos839LogUB179_279 (7.1s)
+✔ [2227/2229] Built Erdos.Proofs.Erdos839DivRecipK2 (78s)
+✔ [2228/2229] Built Erdos.Proofs.Erdos839PairCap119_120 (6.4s)
+✔ [2275/2279] Built Erdos.Proofs.Erdos839DivRecip2Adic (53s)
+⚠ [2277/2279] Built Erdos.Proofs.Erdos839DInterleavedBarrier (31s)
+warning: Erdos/Proofs/Erdos839DInterleavedBarrier.lean:133:5: unused variable `hpos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2278/2279] Built Erdos867839v6 (5.7s)
+Build completed successfully (2279 jobs).

@@ -1,4 +1,4 @@
-import Erdos867839v5
+import Erdos867839v6
 
 /-! # Upstream Statement Pin (`google-deepmind/formal-conjectures` `eaef1164e46409d504791834b49da8428f8b0db0`)
     Campaign V (`lean-v5/`): exact `rfl` definitional pins + upstream-typed theorems & `#print axioms`. -/
@@ -147,3 +147,113 @@ theorem upstream_erdos839_div_recip :
 #print axioms upstream_upper_u18_compact
 #print axioms upstream_upper_u18_tight
 #print axioms upstream_erdos839_div_recip
+
+/-! ## Direct Upstream-Typed Headline Campaign VI Theorems -/
+theorem upstream_erdos839_limsup_gap_ge_3 (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    ∀ N0 : ℕ, ∃ n : ℕ, N0 ≤ n ∧ 3 ≤ a (n + 1) - a n :=
+  Erdos839Campaign6.erdos839_limsup_gap_ge_3 a hpos hmono hsocf
+
+theorem upstream_erdos839_density_cap (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    Upstream.upperDensity (Set.range a) +
+        (1 / 2 : ℝ) * Filter.liminf (fun b => Upstream.partialDensity (Set.range a) Set.univ b) Filter.atTop ≤ 1 :=
+  Erdos839Campaign6.erdos839_density_cap a hpos hmono hsocf
+
+theorem upstream_erdos839_lowerDensity_le_two_thirds (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    Filter.liminf (fun b => Upstream.partialDensity (Set.range a) Set.univ b) Filter.atTop ≤ 2 / 3 :=
+  Erdos839Campaign6.erdos839_lowerDensity_le_two_thirds a hpos hmono hsocf
+
+theorem upstream_erdos839_no_eventually_periodic (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    ¬∃ M Q, 0 < Q ∧ ∀ x : ℕ, M ≤ x → (x ∈ Set.range a ↔ x + Q ∈ Set.range a) :=
+  Erdos839Campaign6.erdos839_no_eventually_periodic a hpos hmono hsocf
+
+theorem upstream_erdos839_no_beatty (α β : ℝ)
+    (hα : 1 ≤ α) (hβ0 : 0 ≤ β) (hβ1 : β < 1) :
+    ¬Upstream.SumOfConsecutiveFree (fun n => ⌊α * ((n : ℝ) + 1) + β⌋₊) :=
+  Erdos839Campaign6.erdos839_no_beatty α β hα hβ0 hβ1
+
+theorem upstream_upper_bound_u19 :
+    ∀ N : ℕ, ∀ A ⊆ Finset.Icc (N / 9 + 1) N, Upstream.ConsecutiveSumFree A →
+      (A.card : ℝ) ≤ (11 / 18 : ℝ) * (N : ℝ) + 13 :=
+  UpperBoundU19.upper_bound_u19
+
+theorem upstream_erdos839_log_density_le_92_141 (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    Filter.limsup (fun N => (∑ n ∈ Finset.range N with a n ≤ N, (1 : ℝ) / (a n : ℝ)) / Real.log (N : ℝ))
+      Filter.atTop ≤ 92 / 141 :=
+  Erdos839LogUB92_141.erdos839_upper_log_density_le_92_141 a hpos hmono hsocf
+
+theorem upstream_erdos839_log_density_le_64_99 (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    Filter.limsup (fun N => (∑ n ∈ Finset.range N with a n ≤ N, (1 : ℝ) / (a n : ℝ)) / Real.log (N : ℝ))
+      Filter.atTop ≤ 64 / 99 :=
+  Erdos839LogUB64_99.erdos839_upper_log_density_le_64_99 a hpos hmono hsocf
+
+theorem upstream_erdos839_log_density_le_179_279 (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) :
+    Filter.limsup (fun N => (∑ n ∈ Finset.range N with a n ≤ N, (1 : ℝ) / (a n : ℝ)) / Real.log (N : ℝ))
+      Filter.atTop ≤ 179 / 279 :=
+  Erdos839LogUB179_279.erdos839_upper_log_density_le_179_279 a hpos hmono hsocf
+
+open Classical in
+theorem upstream_erdos839_pair_sum_cap_131_132 (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) (N : ℕ) :
+    132 * ({y ∈ Finset.Icc 1 N | y ∈ Set.range a}.card +
+        {y ∈ Finset.Icc 1 (N / 2) | y ∈ Set.range a}.card) ≤ 131 * N + 163 :=
+  Erdos839LogUB64_99.erdos839_pair_sum_cap_131_132 a hpos hmono hsocf N
+
+open Classical in
+theorem upstream_erdos839_pair_sum_cap_119_120 (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a) (hsocf : Upstream.SumOfConsecutiveFree a) (N : ℕ) :
+    120 * ({y ∈ Finset.Icc 1 N | y ∈ Set.range a}.card +
+        {y ∈ Finset.Icc 1 (N / 2) | y ∈ Set.range a}.card) ≤ 119 * N + 151 :=
+  Erdos839PairCap119_120.erdos839_pair_sum_cap_119_120 a hpos hmono hsocf N
+
+theorem upstream_erdos839_div_recip_k2 :
+    ∃ a : ℕ → ℕ, (∀ n, 1 ≤ a n) ∧ StrictMono a ∧ Upstream.SumOfConsecutiveFree a ∧
+      ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x →
+        (1397 / 1000 : ℝ) * Real.log (Real.log (x : ℝ)) ≤
+          ∑ n ∈ Finset.range x with a n ≤ x, (1 : ℝ) / (a n : ℝ) :=
+  ⟨Erdos839DivRecipK2.k2Seq, Erdos839DivRecipK2.k2Seq_pos, Erdos839DivRecipK2.k2Seq_strictMono,
+   Erdos839DivRecipK2.k2Seq_socf, Erdos839DivRecipK2.k2Seq_recip_ge_1397_log_log⟩
+
+theorem upstream_erdos839_div_recip_2adic :
+    ∃ a : ℕ → ℕ, (∀ n, 1 ≤ a n) ∧ StrictMono a ∧ Upstream.SumOfConsecutiveFree a ∧
+      ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x →
+        (118 / 100 : ℝ) * Real.log (Real.log (x : ℝ)) ≤
+          ∑ n ∈ Finset.range x with a n ≤ x, (1 : ℝ) / (a n : ℝ) :=
+  ⟨Erdos839DivRecip2Adic.a2Seq, Erdos839DivRecip2Adic.a2Seq_pos, Erdos839DivRecip2Adic.a2Seq_strictMono,
+   Erdos839DivRecip2Adic.a2Seq_socf, Erdos839DivRecip2Adic.a2Seq_recip_ge_118_log_log⟩
+
+theorem upstream_erdos839_d_interleaved_barrier (a : ℕ → ℕ)
+    (hpos : ∀ n, 1 ≤ a n) (hmono : StrictMono a)
+    (B : ℕ → Finset ℕ) (M : ℕ → ℝ) (D : ℕ) (hD : 1 ≤ D)
+    (c0 lam c : ℝ) (hc0 : 0 < c0) (hc0_lt : c0 < 1) (hlam : 1 < lam) (hc : 0 < c)
+    (hM_pos : ∀ k, 0 < M k)
+    (hne : ∀ k, (B k).Nonempty)
+    (hbd : ∀ k, ∀ x ∈ B k, c0 * M k ≤ (x : ℝ) ∧ (x : ℝ) ≤ M k)
+    (hgrow : ∀ k, lam * M k ≤ M (k + 1))
+    (hiso : ∀ k, ∀ x ∈ B (k + D), c * (∑ y ∈ B k, (y : ℝ)) ≤ (x : ℝ))
+    (hcov : ∀ n, ∃ k, a n ∈ B k) :
+    Filter.Tendsto (fun x : ℕ =>
+      (∑ n ∈ Finset.range x with a n ≤ x, (1 : ℝ) / (a n : ℝ)) / Real.log (x : ℝ))
+      Filter.atTop (nhds 0) :=
+  Erdos839DInterleavedBarrier.d_interleaved_logDensity_zero a hpos hmono B M D hD c0 lam c hc0 hc0_lt hlam hc hM_pos hne hbd hgrow hiso hcov
+
+#print axioms upstream_erdos839_limsup_gap_ge_3
+#print axioms upstream_erdos839_density_cap
+#print axioms upstream_erdos839_lowerDensity_le_two_thirds
+#print axioms upstream_erdos839_no_eventually_periodic
+#print axioms upstream_erdos839_no_beatty
+#print axioms upstream_upper_bound_u19
+#print axioms upstream_erdos839_log_density_le_92_141
+#print axioms upstream_erdos839_log_density_le_64_99
+#print axioms upstream_erdos839_log_density_le_179_279
+#print axioms upstream_erdos839_pair_sum_cap_131_132
+#print axioms upstream_erdos839_pair_sum_cap_119_120
+#print axioms upstream_erdos839_div_recip_k2
+#print axioms upstream_erdos839_div_recip_2adic
+#print axioms upstream_erdos839_d_interleaved_barrier

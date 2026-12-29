@@ -1,0 +1,5 @@
+﻿TOTAL: 21932 constants (18151 theorems) in 55 modules
+axioms used by any of them: [propext, Quot.sound, Classical.choice]
+constants visited in the dependency walk (project and Mathlib): 49562
+axiom declarations inside the project modules: 0
+AXIOM AUDIT PASSED: every constant of the 55 modules depends only on propext, Classical.choice, Quot.sound

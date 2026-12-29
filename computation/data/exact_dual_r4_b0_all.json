@@ -1,0 +1,17 @@
+{
+  "name": "B0_B2L_B378 B1=ALL [R4 DUAL]",
+  "proof_tier": "Hybrid (exact Fraction weak duality over LP with upward-rounded 1e-12 cut-oracle RHSs)",
+  "highs_ub_float64": 0.5700451940048956,
+  "exact_rational_ub": "129286250000316823/226800000000000000",
+  "exact_rational_ub_float": 0.5700451940049243,
+  "duality_gap": 2.864375403532904e-14,
+  "denom_cap": 100000000,
+  "all_y_ub_nonneg": true,
+  "nnz_eq": 6,
+  "nnz_ub": 422,
+  "nnz_w_ub": 216,
+  "nnz_w_lb": 138,
+  "elapsed_s": 0.03,
+  "live_periodic_checks": 48,
+  "live_min_slack": 0.2932098765432103
+}

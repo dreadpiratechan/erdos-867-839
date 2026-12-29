@@ -20,136 +20,120 @@
   urlcolor=blue!55!black
 }
 
-\title{Formalized Density Bounds, Cutoff Upper Bounds, Finite Thresholds,\\
-and Divergent Reciprocal Sums for Erd\H{o}s Problems \#867 and \#839}
+\title{Global Logarithmic Upper Bounds, Gap Lower Bounds, Divergent Reciprocal Cascades,\\
+and Exact $f(1)$--$f(200)$ for Erd\H{o}s Problems \#867 and \#839}
 
 \author{Chandler Snively\\
 Quana Labs\\
 \texttt{lab@quanalabs.com}}
 
-\date{December 29, 2026 \quad---\quad \texttt{QL-0048 v5.0.0} (Not Peer Reviewed)}
+\date{December 29, 2026 \quad---\quad \texttt{QL-0048 v6.0.0} (Published Release, Not Peer Reviewed)}
 
 \begin{document}
+\sloppy
 \maketitle
 
 \begin{center}
 \fbox{\parbox{0.93\linewidth}{\small
-\textbf{Publication status notice.} This manuscript is \texttt{QL-0048 v5.0.0} (Campaign~V formal consolidation). It has \textbf{not} been peer reviewed. Prior published releases (\texttt{v1.0.0}, \texttt{v2.0.2}, \texttt{v3.0.0}, and \texttt{v4.0.0}) are preserved. The exploratory target $\rho > 14/25 = 0.560$ was \textbf{not} achieved constructively, and neither Erd\H{o}s~\#867 nor the two original open questions of Erd\H{o}s~\#839 ($\underline{d} > 0$? $\delta_{\log} > 0$?) is solved. Throughout, we strictly distinguish Tier~1 Lean~4.27.0 + \texttt{lean4checker} theorems, Tier~2 compiled-Rust checks, Tier~3 exact \texttt{fractions.Fraction} dual certificates, Hybrid duals, and Float64 LP relaxations.}}
+\textbf{Publication status notice.} This manuscript is \texttt{QL-0048 v6.0.0} (Campaign~VI published release). It has \textbf{not} been peer reviewed. All prior published releases (\texttt{v1.0.0}--\texttt{v5.0.0}) remain preserved. Neither Erd\H{o}s~\#867 nor the two original open questions of Erd\H{o}s~\#839 ($\underline{d}(A)>0$? $\delta_{\log}(A)>0$?) is solved, and the constructive target $\rho > 14/25 = 0.560$ was \textbf{not} achieved. Throughout, we strictly distinguish scope levels (\textbf{L1}--\textbf{L6}) and proof tiers (\textbf{Tier~1} Lean~4.27.0 + \texttt{lean4checker}, \textbf{Tier~2} compiled Rust / zero-trust pure-Python RUP/DRAT, \textbf{Tier~3} exact \texttt{fractions.Fraction} + independent PB solvers, \textbf{Hybrid}, and \textbf{Float64}). Upper, lower, natural, and logarithmic densities are never conflated.}}
 \end{center}
 
-\begin{abstract}
-We present the complete, formally verified consolidation of Campaign~V for Erd\H{o}s Problem~\#867 (maximum cardinality $f(N)$ of a consecutive-sum-free subset of $\{1,\dots,N\}$) and Erd\H{o}s Problem~\#839 (infinite strictly increasing sum-of-consecutive-free sequences $1 \le a_1 < a_2 < \dots$). Our Lean~4.27.0 library comprises 42 proof modules (44 total with root targets, 16{,}064 constants, 12{,}477 theorems), verified against the verbatim definitions of \texttt{google-deepmind/formal-conjectures} (commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}) across 18/18 upstream-typed headline pins, with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and 44/44 \texttt{lean4checker} kernel replay.
-
-While the strongest lower bound remains $\rho_{\mathrm{rec}} = 100043/181440 \approx 0.551383377425$ (\texttt{tr\_B5\_left\_FREE}), Campaign~V establishes five verified advances:
+\begin{abstract}\sloppy
+We report Campaign~VI for Erd\H{o}s Problem~\#867 (maximum cardinality $f(N)$ of a consecutive-sum-free subset of $\{1,\dots,N\}$) and Erd\H{o}s Problem~\#839 (infinite strictly increasing sum-of-consecutive-free sequences $1 \le a_1 < a_2 < \dots$). Expanding the Lean~4.27.0 formalization from 42 to \textbf{55} proof modules (\textbf{58} with root targets; 21{,}932 constants, 18{,}151 theorems, 58 scanned source files / 49{,}737 lines, zero forbidden constructs, 32/32 upstream \texttt{formal-conjectures} pins, and \texttt{58/58 PASS} ($2630.29$\,s) \texttt{lean4checker} kernel replay), we establish five principal advances alongside our preserved \texttt{v5.0.0} constructive record $100043/181440 \approx 0.551383$:
 \begin{enumerate}
-  \item \textbf{New Lean-certified records on secondary families:} A non-$1/5$-spine construction \texttt{r8\_sp29\_b3l\_p48} ($s = 29/144$) achieves exact density $599677/1088640 \approx 0.550849684009$ (beating our \texttt{v4.0.0} \texttt{sp29} bound by $+0.000264703$ and strictly exceeding Lores's reported finite fraction $1380992183/2508226560 \approx 0.550585104641$), with an explicit \#839 upper-density proof (\texttt{roundLoss} $\le 85$). On the $u_0 = 1/6$ cutoff slice, \texttt{r6e\_u16\_best} reaches $941/1728 \approx 0.544560185185$ ($+1/1728$ over $235/432$).
-  \item \textbf{Coupled-prefix error-constant reductions:} Formalizing $F(X) = \mathrm{pref}_i(X) + \mathrm{pref}_h(2X)$ over disjoint $2\times$-aligned endpoint pairs lowers certified finite error constants $C$ ($f(N) \ge \rho N - C$ for all $N \in \mathbb{N}$) uniformly across all six Lean constructions: \texttt{tr\_B5\_left\_FREE} ($180 \to 153$), \texttt{tr\_166729\_302400} ($160 \to 144$), \texttt{c15d\_min} ($110 \to 103$), \texttt{sp29\_tr\_b0\_b2l} ($162 \to 158$), \texttt{r8\_sp29\_b3l\_p48} ($170 \to 154$), and \texttt{r6e\_u16\_best} ($79 \to 67$).
-  \item \textbf{Pure-Lean eventual threshold $N \ge 42{,}618$:} Exact deletion-tree verification lowers the Lean-certified threshold for $20 f(N) > 11 N$ from $N \ge 115{,}000$ (\texttt{v4.0.0}) to $N \ge 42{,}618$ ($-72{,}382$). A persisted \texttt{verify\_every=1} Rust audit caught and repaired a four-integer gap $\{33971, 33972, 33973, 33974\}$, yielding Tier-2/3 gap-free coverage across $[31{,}000, 42{,}618]$.
-  \item \textbf{Seven Level-5 cutoff upper bounds in Lean and exact $B_7$-free closure:} Balanced \texttt{IntTree.merge} dual certificates prove, for arbitrary CSF $A \subseteq \{\lfloor u_0 N \rfloor + 1, \dots, N\}$: $|A| \le \frac{5}{8}N + 10$ ($u_0 = 1/12$), $\frac{1927}{3168}N + 168 < \frac{39}{64}N + 168$ ($u_0 = 1/8$), $\frac{1037}{1800}N + 70 < \frac{83}{144}N + 70$ ($u_0 = 1/6$), and $\frac{197}{360}N + 119 < \frac{11}{20}N + 119$ ($u_0 = 1/5$), alongside three compact counterparts. In Tier~3 exact \texttt{Fraction} arithmetic, $M=6, j \le 4$ duals tighten $u_0 = 1/8$ to $\le 0.606954$ and $u_0 = 1/6$ to $\le 0.575810$, and an exact zero-matrix-rounding Level-4 dual proves that $B_7$-only liberation at $u_0 = 1/6$ cannot exceed $0.556588956239 < 557/1000 < 14/25$.
-  \item \textbf{Erd\H{o}s~\#839 divergent reciprocal sums and exact $f(1)$--$f(126)$:} \texttt{Erdos839DivRecip.lean} certifies an explicit $18 \mid M_k$ SOCF sequence $A^*$ satisfying $\overline{d}(A^*) \ge 1/2$, $\underline{d}(A^*) = 0$, and $\sum 1/a_n = \infty$ (without claiming priority over Freud 1993). A Tier-2/3 3-layer $162 \mid M_k$ upgrade $A^{**}$ reaches $\overline{d}(A^{**}) = 41/81 \approx 0.50617 > 1/2$ and $\sum_{a \le x} 1/a \ge (1.27886 - o(1))\ln\ln x$, complemented by a sharp $\Theta(\ln\ln x)$ barrier for sum-isolated block constructions. Finally, \texttt{exact\_fn\_v2.rs} extends exact finite extremizer computations to $f(1)$--$f(126)$.
+  \item \textbf{Unrestricted (\textbf{L6}) upper logarithmic density bounds:} Pure-\texttt{Prop} straight-line DRAT$\to$Lean~4 proof terms (zero \texttt{decide} on SAT cores) certify $\overline{\delta}_{\log}(A) \le 92/141$, $64/99$, and $\mathbf{179/279 \approx 0.641577}$ (\textbf{Tier~1 Lean}, $12.85\times$ the Coppersmith--Phillips margin below $2/3$, strictly below Yi~Yu's Dec.~2026 fractions $38/59$ and $9/14$). In \textbf{Tier~2} (11/11 pure-Python RUP/DRAT, 35{,}770 lemmas, 3{,}132/3{,}132 empirical CSF checks), $k$-hit $\{2^i 3^j\}$ multi-cores reach $\mathbf{3334/5201 \approx 0.641031}$. Combining direct $p_r$-coupled windows with $00 \Rightarrow D_2$ and Wentges/trust-region stabilized column generation ($S = 200$--$280$) pushes \textbf{Tier~3} (5/5 \texttt{CP-SAT} \texttt{INFEASIBLE}, 5/5 \texttt{Z3 unsat}, pure \texttt{Fraction} weak duality, 2{,}100/2{,}100 empirical CSF checks) to $\mathbf{\overline{\delta}_{\log}(A) \le 6315321/10^7 = 0.6315321}$ (raw $\approx 0.631532053$, $17.99\times$ CP margin, $\mathbf{-0.001319}$ below Yi~Yu's $0.632851$, though still above Leandro Narosky's $0.6165015635$). A single-cut certificate (\texttt{r7\_S7\_plus\_j6\_polish2}) achieves $\mathbf{\le 49253/77910 \le 3160891/5000000 = 0.6321782}$ (raw $\approx 0.632178154$, $\mathrm{nnz}=1$, exact \texttt{Fraction} dual $\beta=5622/12985$, $\lambda=2/12985$, $\min c_2 = 0$).
+  \item \textbf{All-$N$ natural-density pair bounds and \textbf{L5}/\textbf{L4} upper bounds:} \textbf{Tier~1 Lean} proves $132(|A(N)|+|A(N/2)|) \le 131N + 163$, tightened to $\mathbf{120(|A(N)|+|A(N/2)|) \le 119N + 151}$, and an elementary zero-flow $u_0 = 1/9$ bound $18|A| \le 11N + 234$ (\textbf{L5}). For the \textbf{L4} $u_0 = 1/8$ family with orbit-switching allowed ($B_1 = \mathrm{ALL}$), coupled $M_6 + W_4 + W_5$ exact-\texttt{Fraction} weak duality ($24/24$ live $M_6$ checks; $336/336$ cumulative R1--R4 periodic checks) gives $\{B_0=\mathbb{Z},B_{2L},B_3,B_7,B_8\} \le 6455050000018657/11340000000000000 \approx 0.569228395064 < 0.570$ (\textbf{Hybrid}).
+  \item \textbf{Unconditional Erd\H{o}s~\#839 theorems and $D$-interleaved barrier:} \textbf{Tier~1 Lean} proves $\limsup(a_{n+1}-a_n) \ge 3$ (18-step branch-free fork core), $\overline{d}(A) + \frac{1}{2}\underline{d}(A) \le 1$, $\underline{d}(A) \le 2/3$, no eventually periodic or Beatty-sequence infinite SOCF sets, and the \emph{Generalized $D$-Interleaved Barrier} (disjoint blocks with $\min(B_{k+D}) > c S(B_k)$ force $\sum_{a\le x}1/a = O(\ln\ln x)$ and $\delta_{\log}=0$).
+  \item \textbf{Reciprocal-sum cascades and non-uniqueness of base~3:} \textbf{Tier~1 Lean} improves our formalized lower bound via a $K=2$, $243 \mid M_k$ 8-gap construction to $\sum_{a\le x} 1/a \ge (1.397 - o(1))\ln\ln x$ (exact constant $\approx 1.39720$) and formalizes a new $2$-adic twin $A^{2\mathrm{adic}}$ ($b=2, L_{\min}=3$, $\overline{d}=2/5$, $\ge 1.18\ln\ln x$). Exhaustive search over $b \in \{2,\dots,12\}$ shows $\ln 3/\ln 2 \approx 1.5849625$ is uniquely maximized by exactly these two bases.
+  \item \textbf{Exact $f(1)$--$f(200)$ and constructive rigidity:} A 256-bit Rust solver (\texttt{exact\_fn\_v3.rs}, $130$--$179\times$ fewer nodes than \texttt{v2}) extends the proved sequence by 74 new values to $\mathbf{200/200}$ \textbf{PROVED} ($f(200)=113$, all 74 of $f(127..200)$ strictly $>14/25$; 200/200 Python CSF verified, $0$ violations), plus 16/16 proved $f_{1/8}, f_{1/6}$ at $N \in \{180,\dots,252\}$. Clean-room exploration (14 families, $X=3Z$ closure, direct bitset search, shadow-preimage Karp audit, 6 perturbed spines) confirms the rigidity of $100043/181440$ while finding a new \#2 non-$1/5$ spine $37/184 \mapsto 1913999/3477600 \approx 0.550379$.
 \end{enumerate}
 \end{abstract}
 
-\section{Introduction, Literature Context, and Epistemic Stratification}
+\section{Introduction and Updated Competitive Landscape}
 
-A finite set $A \subseteq \{1,\dots,N\}$ is \emph{consecutive-sum-free} (CSF) if no sum of two or more consecutive elements of $A$ (ordered increasingly) lies in $A$. Let $f(N) = \max\{|A| : A \subseteq \{1,\dots,N\}\text{ CSF}\}$. Erd\H{o}s Problem~\#867~\cite{Erdos1978,ErdosProblems867} asks whether $f(N) \le N/2 + O(1)$ and more broadly to determine $\lim_{N\to\infty} f(N)/N$. Erd\H{o}s Problem~\#839~\cite{ErdosProblems839} concerns infinite strictly increasing \emph{sum-of-consecutive-free} (SOCF) sequences $1 \le a_1 < a_2 < \dots$, asking whether the lower asymptotic density $\underline{d}(A)$ or logarithmic density $\delta_{\log}(A)$ can be positive.
+A finite set $A \subseteq \{1,\dots,N\}$ is \emph{consecutive-sum-free} (CSF) if no sum of two or more consecutive elements of $A$ lies in $A$, and $f(N) = \max\{|A| : A \subseteq \{1,\dots,N\}\text{ CSF}\}$. An infinite strictly increasing sequence $1 \le a_1 < a_2 < \dots$ is \emph{sum-of-consecutive-free} (SOCF) if no term equals the sum of two or more consecutive earlier terms. Erd\H{o}s~\#867~\cite{Erdos1978,ErdosProblems867} asks for the behavior of $f(N)/N$; Erd\H{o}s~\#839~\cite{ErdosProblems839} asks whether an infinite SOCF sequence can have positive lower density ($\underline{d}(A)>0$) or positive logarithmic density ($\delta_{\log}(A)>0$). Both original \#839 questions remain \textbf{open}.
 
-\paragraph{Classical and recent literature.}
-Freud~\cite{Freud1993} disproved the naive $1/2$ barrier for \#839 upper density ($19/36 \approx 0.527778$) and constructed SOCF sequences with divergent reciprocal sum. Coppersmith and Phillips~\cite{CoppersmithPhillips1996} proved the finite lower bound $13/24 \approx 0.541667$ and an upper bound $2/3 - 1/512 \approx 0.664714$ (as summarized in zbMATH and secondary accounts; full paywalled body not directly retrieved). In December 2026, substantial community activity advanced both directions: on lower bounds, \texttt{cakirmert}~\cite{Cakirmert2026}, Alc\'antara~\cite{Alcantara2026}, Ameztoy~\cite{Ameztoy2026} ($1061819/1935360 \approx 0.548642$, Lean~4.32.0), and Lores~\cite{Lores2026Lower} ($1380992183/2508226560 \approx 0.550585$, reported finite bound, private author files); on upper bounds, Yi~Yu~\cite{YiYu2026Zenodo} (transfer bounds and sparse short window laws on Zenodo), S\'anchez Santamar\'ia~\cite{Santamaria2026} ($\overline{d} \le 1771/2700 \approx 0.655926$, Lean-replayed SAT refutations), Lores~\cite{Lores2026Upper} ($\overline{d} \le 13865/21168 \approx 0.654998$, LRAT-verified), and Narosky~\cite{Narosky2026} (upper logarithmic density $\le 0.6165015635$). OEIS~A403276~\cite{OEIS_A403276} catalogs exact values of $f(N)$. Formal definitions are pinned to \texttt{google-deepmind/formal-conjectures}~\cite{FormalConjectures} commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}.
+Live literature checks on December~29, 2026 place Campaign~VI against classical results of Freud~\cite{Freud1993} ($19/36$) and Coppersmith--Phillips~\cite{CoppersmithPhillips1996} ($13/24$ lower; $2/3 - 1/512 \approx 0.664714$ upper), and recent December~2026 submissions: Ameztoy~\cite{Ameztoy2026} ($1061819/1935360$), Lores lower~\cite{Lores2026Lower} ($1380992183/2508226560$), S\'anchez Santamar\'ia~\cite{Santamaria2026} ($\overline{d} \le 1771/2700$), Lores upper~\cite{Lores2026Upper} ($\overline{d} \le 13865/21168 \approx 0.654998$), Yi~Yu~\cite{YiYu2026Zenodo} (Zenodo updates reaching $38/59$, $9/14$, and $0.632851$), and Narosky~\cite{Narosky2026} ($\overline{\delta}_{\log} \le 0.6165015635$). Formal statements are pinned to \texttt{google-deepmind/formal-conjectures}~\cite{FormalConjectures} commit \texttt{eaef1164\allowbreak e46409d5\allowbreak 04791834\allowbreak b49da842\allowbreak 8f8b0db0}.
 
-\paragraph{Epistemic stratification.}
-We classify every claim by \emph{scope level}: \textbf{L1} single candidate; \textbf{L2} fixed period; \textbf{L3} fixed family; \textbf{L4} all-periods restricted family; \textbf{L5} unrestricted class on $(\lfloor u_0 N\rfloor, N]$; \textbf{L6} original Erd\H{o}s~\#867/\#839. We classify every justification by \emph{proof tier}: \textbf{Tier~1} Lean~4.27.0 + \texttt{lean4checker}; \textbf{Tier~2} compiled Rust verifier; \textbf{Tier~3} pure-stdlib Python \texttt{fractions.Fraction}; \textbf{Hybrid} exact-\texttt{Fraction} weak duality over float64 Howard Karp-cut RHS entries; \textbf{Float64} HiGHS numerical LP. Upper, lower, natural, and logarithmic densities are kept strictly distinct.
-
-\section{Constructive Lower Bounds and Coupled-Prefix Error Cancellation}
-
-Table~\ref{tab:comparison} summarizes all comparable lower bounds across the literature and our Tier~1 Lean library. Every Quana Labs construction in the table is verified for all $N \in \mathbb{N}$ directly against verbatim upstream definitions in \texttt{verification/UpstreamPin.lean}.
+\section{Unrestricted (\textbf{L6}) Upper Logarithmic Density Bounds}
 
 \begin{table}[h]
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}llrrl@{}}
 \toprule
-Construction / Source & Spine & Exact $\delta$ & Decimal & Lean $C$ (v4 $\to$ v5) & Verification Tier \\
+Source / Certificate & Bound (Exact / Rational Ceiling) & Decimal & $\times$ CP Margin & Tier / Verification \\
 \midrule
-Freud (1993)~\cite{Freud1993} & --- & $19/36$ & $0.527778$ & --- & Literature (\#839 upper) \\
-Coppersmith--Phillips (1996)~\cite{CoppersmithPhillips1996} & --- & $13/24$ & $0.541667$ & --- & Literature (finite) \\
-\texttt{r6e\_u16\_best} ($u_0=1/6$, new) & $1/5$ & $941/1728$ & $0.544560$ & $79 \to \mathbf{67}$ & Tier~1 Lean + \texttt{lean4checker} \\
-Ameztoy (2026)~\cite{Ameztoy2026} & --- & $1061819/1935360$ & $0.548642$ & $3900$ (ext.) & Lean 4.32.0 (external) \\
-\texttt{c15d\_min} & $1/5$ & $166379/302400$ & $0.550195$ & $110 \to \mathbf{103}$ & Tier~1 Lean + \texttt{lean4checker} \\
-\texttt{sp29\_tr\_b0\_b2l} & $29/144$ & $3596333/6531840$ & $0.550585$ & $162 \to \mathbf{158}$ & Tier~1 Lean + \texttt{lean4checker} \\
-Lores (2026, rep.~priv.)~\cite{Lores2026Lower} & --- & $1380992183/2508226560$ & $0.550585$ & $209$ (rep.) & External script-checked \\
-\textbf{\texttt{r8\_sp29\_b3l\_p48} (new)} & $29/144$ & $\mathbf{599677/1088640}$ & $\mathbf{0.550850}$ & $170 \to \mathbf{154}$ & \textbf{Tier~1 Lean + \texttt{lean4checker}} \\
-\texttt{tr\_166729\_302400} & $1/5$ & $166729/302400$ & $0.551353$ & $160 \to \mathbf{144}$ & Tier~1 Lean + \texttt{lean4checker} \\
-\textbf{\texttt{tr\_B5\_left\_FREE}} & $1/5$ & $\mathbf{100043/181440}$ & $\mathbf{0.551383}$ & $180 \to \mathbf{153}$ & \textbf{Tier~1 Lean + \texttt{lean4checker}} \\
+Coppersmith--Phillips (1996)~\cite{CoppersmithPhillips1996} & $2/3 - 1/512$ & $0.664714$ & $1.00\times$ & Literature \\
+Yi~Yu (Dec. 2026)~\cite{YiYu2026Zenodo} & $38/59$, $9/14$, $0.632851$ & $0.632851$ & $17.31\times$ & External preprints \\
+Narosky (Dec. 2026)~\cite{Narosky2026} & --- & $0.6165015635$ & $25.68\times$ & External finite cert \\
+\midrule
+\texttt{Erdos839LogUB92\_141} & $92/141$ & $0.65248227$ & $7.26\times$ & \textbf{Tier~1 Lean} (63 pure-\texttt{Prop} lemmas) \\
+\texttt{Erdos839LogUB64\_99} & $64/99$ & $0.64646465$ & $10.34\times$ & \textbf{Tier~1 Lean} (43 pure-\texttt{Prop} lemmas) \\
+\textbf{\texttt{Erdos839LogUB179\_279}} & $\mathbf{179/279}$ & $\mathbf{0.64157706}$ & $\mathbf{12.85\times}$ & \textbf{Tier~1 Lean} (5-core pure-\texttt{Prop}) \\
+\texttt{l6\_log\_k\_hit\_verified} & $\mathbf{3334/5201}$ & $\mathbf{0.64103057}$ & $\mathbf{13.13\times}$ & \textbf{Tier~2} (11/11 DRAT, 35.8k lemmas) \\
+\texttt{lean\_spec\_pq\_tier3\_best} & $1274401/2000000$ & $0.63720040$ & $15.09\times$ & Tier~3 (10/10 CP-SAT+Z3, 1/1 DRAT) \\
+\texttt{lean\_spec\_pq\_r6\_best} & $6334191/10000000$ & $0.63341905$ & $17.02\times$ & Tier~3 (12/12 CP-SAT+Z3, 5{,}040 CSF) \\
+\texttt{r7\_polish2} ($\mathrm{nnz}=1$) & $3160891/5000000$ & $\mathbf{0.6321782}$ & $17.66\times$ & Tier~3 (1/1 CP-SAT+Z3, 420 CSF) \\
+\textbf{\texttt{lean\_spec\_pq\_r7\_best} ($\mathrm{nnz}=5$)} & $\mathbf{6315321/10000000}$ & $\mathbf{0.6315321}$ & $\mathbf{17.99\times}$ & \textbf{Tier~3} (5/5 CP-SAT+Z3, 2{,}100 CSF) \\
 \bottomrule
 \end{tabular}}
-\caption{Lower bounds for Erd\H{o}s~\#867 (and \#839 upper density where separately formalized). Note that \texttt{r8\_sp29\_b3l\_p48} is strictly above Lores's reported fraction and is certified for both \#867 and \#839 (\texttt{roundLoss} $\le 85$).}
-\label{tab:comparison}
+\caption{Progression of \textbf{L6} upper logarithmic density bounds $\overline{\delta}_{\log}(A)$ compared against classical and Dec.~2026 external results. All Tier~1 Lean bounds are kernel-verified with zero \texttt{decide} on SAT cores.}
+\label{tab:l6log}
 \end{table}
 
-\paragraph{Coupled-prefix cancellation.}
-Module \texttt{IntervalPairCancel.lean} formalizes the coupled-prefix functional $F(X) = \mathrm{pref}_i(X) + \mathrm{pref}_h(2X)$ over disjoint $2\times$-aligned endpoint pairs. The predicate \texttt{checkPairsValid} enforces \texttt{nodupNat} across every paired index so no row endpoint is double-counted, yielding the reduced error constants in Table~\ref{tab:comparison} for all $N \in \mathbb{N}$.
+\paragraph{Pure-\texttt{Prop} DRAT$\to$Lean compilation (Tier~1).}
+From the local implication $00 \Rightarrow D_2$ (two consecutive elements in a multiplier slice force a consecutive 2-sum in $D_2$), a 76-variable, 237-clause unsatisfiable core yields $\overline{\delta}_{\log}(A) \le 92/141$. Compiling every RUP lemma directly into straight-line \texttt{Or.elim}/\texttt{by\_cases} proof terms avoids kernel \texttt{decide} overhead entirely. Stacking 5 sparse cores with exact rational weights $[50,55,24,85,38]/252$ yields $D_{\mathrm{exact}} = 186/7$ and $\overline{\delta}_{\log}(A) \le 179/279 \approx 0.64157706$.
 
-\paragraph{Eventual threshold for $20 f(N) > 11 N$.}
-Using exact deletion trees (\texttt{IntervalDelFast.lean}, \texttt{TrV4FastTrees.lean}; \texttt{checkMidCut} proved sound for both even and odd $M$), module \texttt{TrV4Cover42k.lean} (52 batches, $B=12$, 619 checkpoints) proves
-\[
-  \forall N \ge 42{,}618,\qquad \exists A \subseteq \{1,\dots,N\} \text{ CSF with } \frac{11}{20}N < |A|,
-\]
-cutting the pure-Lean threshold by $72{,}382$ from \texttt{v4.0.0}'s $115{,}000$ (chaining into \texttt{TrV3V4Cover85k.lean} at $N \ge 85{,}000$). Across $[31{,}000, 42{,}618]$, a persisted \texttt{verify\_every=1} deep Rust audit (saved in \texttt{verification/logs/} as \texttt{rust\_cover\_31k\_42618\_vevery1\_clean.txt}) caught a genuine four-integer gap $\{33971, 33972, 33973, 33974\}$ where \texttt{tr\_B5\_left\_FREE}, \texttt{tr\_166729\_302400}, and \texttt{r8\_sp29\_b3l\_p48} each fell short by $1$--$3$ elements. Our \texttt{gap\_repair.rs} tool closed all four with independent Python-verified CSF witnesses ($18687, 18685, 18686, 18686$; margins $+59, +8, +17, +6$).
+\paragraph{Grand-unified $(p_r,q_r)$ \texttt{POS-D2} engine (Tier~3).}
+Coupling direct residue-weighted inequalities $\sum w_x(m,i)\mathbf{1}_A(ma+i) + \sum w_d(m,i)\mathbf{1}_{D_2}(ma+i) \le U$ ($w_x \ge 0$, $w_d \le 0$) with $P p \le A_x \mu$, $P q \ge A_d \mu$, $\frac{3}{2}\sum p + \sum q \le 1$, and $p_r + q_r \le 1/L$ overcomes the $D_2$-only bottleneck. Wentges dual smoothing with box trust-region column generation, persistent column caching (\texttt{\_cols.npz}), and integer weight scaling $S = 200\text{--}280$ converges to $\mathbf{0.63153205}$ ($\mathrm{nnz}=5$, $5/5$ \texttt{CP-SAT INFEASIBLE}, $5/5$ \texttt{Z3 unsat}, pure \texttt{Fraction} $\min c_2 = 5.85\times 10^{-16} \ge 0$, $2{,}100/2{,}100$ empirical CSF checks). Notably, a single active cut (\texttt{r7\_S7\_plus\_j6\_polish2}) already achieves $49253/77910 \approx 0.63217815 < 0.632851$, and its pre-release \texttt{MINOR-3} float64 rounding artifact ($\min c_2 = -6.65\times 10^{-17}$) has been resolved in this release with exact \texttt{Fraction} fields ($\beta = 5622/12985$, $\lambda = 2/12985$, $\min c_1 = 1$, $\min c_2 = 0$, plus minimally rounded-up IEEE-754 compatibility values).
 
-\paragraph{Non-$1/5$-spine optimization.}
-Native Rust SA/LNS (\texttt{rust\_multiband\_opt}, \texttt{i128} rationals, residue-class block flips mod $2$--$24$) improved spine $s = 29/144$ from $3596333/6531840$ to \texttt{r8\_sp29\_b3l\_p48} $= 599677/1088640$ by jointly sacrificing local density on $B_{05} = (1/5, 29/144]$ ($0.333 \to 0.250$) and $B_{03} = (1/6, 8/45]$ ($0.278 \to 0.208$) to shrink top-half shadow loss. Seven neighboring rational spines ($19/96, 31/150, 11/54, 13/64, 41/200, 17/84, 23/112$) scored $0.545913$--$0.547558$, confirming $29/144$ as sharply distinguished.
+\paragraph{Natural density, $H_K$ equivalence, and dyadic forcing.}
+For all $N$, Tier~1 Lean proves $120(|A(N)|+|A(N/2)|) \le 119N + 151$ (\texttt{Erdos839PairCap119\_120}). We also prove algebraically that replacing $\mathrm{overcount}_K$ by $\mathrm{net}_K = \sum_{j=2}^K c_j - (1-a)$ collapses $(1+\delta(\mathrm{net}_K))/H_K \le \delta$ identically to $\frac{3}{2}\delta + \delta(d_2) \le 1$. Any hypothetical $\overline{d}(A) = 2/3$ SOCF set is forced to oscillate by $\ge 0.1153$ between even and odd dyadic bands; because the $3/4 \leftrightarrow 1/2$ oscillator satisfies $\delta_{\log}(D_2) = 1/16 > 0.0385$, global $D_2$-density alone cannot refute $\overline{d}(A) = 2/3$. Sound $L=12$ telescoping returns $2/3$; all-$N$ $\overline{d}(A) < 2/3 - 1/512$ remains open in our framework.
 
-\section{Level-5 Cutoff Upper Bounds and Level-4 Obstructions}
-\label{sec:ub}
+\section{Erd\H{o}s~\#839 Structural Theorems and Reciprocal-Sum Cascades}
 
-\begin{theorem}[Tier~1 Lean Level-5 Unrestricted Cutoff Upper Bounds]
-For every $N \in \mathbb{N}$ and every consecutive-sum-free subset $A \subseteq \{\lfloor u_0 N\rfloor + 1, \dots, N\}$ (arbitrary $A$, no periodicity assumed):
-\begin{align*}
-  u_0 = 1/12:\quad & |A| \le \tfrac{5}{8}N + 10 && (\text{\texttt{UpperBoundU12}}), \\
-  u_0 = 1/8:\quad  & |A| \le \tfrac{1403}{2304}N + 86, \quad |A| \le \tfrac{1927}{3168}N + 168 < \tfrac{39}{64}N + 168 && (\text{\texttt{U18Compact, U18Tight}}), \\
-  u_0 = 1/6:\quad  & |A| \le \tfrac{167}{288}N + 22, \quad |A| \le \tfrac{1037}{1800}N + 70 < \tfrac{83}{144}N + 70 && (\text{\texttt{U16Compact, U16Tight}}), \\
-  u_0 = 1/5:\quad  & |A| \le \tfrac{263}{480}N + 39, \quad |A| \le \tfrac{197}{360}N + 119 < \tfrac{11}{20}N + 119 && (\text{\texttt{U15, U15Tight}}).
-\end{align*}
+{\raggedright In \textbf{Tier~1 Lean~4.27.0} (\texttt{Erdos839Campaign6}, \texttt{Erdos839DInterleavedBarrier}, \texttt{Erdos839DivRecipK2}, \texttt{Erdos839DivRecip2Adic}), depending strictly on $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$:\par}
+\begin{theorem}[Gap, Density Cap, and Structural Exclusions]
+For every strictly increasing positive integer SOCF sequence $a : \mathbb{N} \to \mathbb{N}$:
+(i)~$\limsup_{n\to\infty}(a_{n+1} - a_n) \ge 3$;
+(ii)~$\overline{d}(A) + \frac{1}{2}\underline{d}(A) \le 1$ and $\underline{d}(A) \le 2/3$;
+(iii)~$a$ is neither eventually periodic nor a Beatty sequence.
 \end{theorem}
-The proof engine \texttt{UpperBoundDeBruijn.lean} establishes soundness of balanced binary-tree \texttt{IntTree.merge} accumulation of sparse integer dual multipliers (\texttt{deBruijn\_dual\_sound\_of\_merge}), keeping every proof check within Lean~4.27.0's default recursion and heartbeat limits. Pure-stdlib Python \texttt{fractions.Fraction} $M = 6, j \le 4$ duals (Tier~3, \texttt{exact\_dual\_round11\_m6\_j4.json}) further tighten $u_0 = 1/8$ to $\le 0.6069536130$ and $u_0 = 1/6$ to $\le 0.5758099415$ (plus compact $u_0 = 1/5 \le 493/900$, $\mathrm{den} \le 10^4$).
+\begin{theorem}[Generalized $D$-Interleaved Barrier]
+If a positive integer sequence partitions into disjoint blocks $B_k \subseteq [c_0 M_k, M_k]$ with $c_0 \in (0,1)$, $M_{k+1} \ge \lambda M_k$ ($\lambda > 1$), and $\min(B_{k+D}) > c\sum_{y \in B_k} y$ for fixed $D \ge 1$ and $c > 0$, then $\sum_{a_n \le x} 1/a_n = O_{D,c,c_0,\lambda}(\ln\ln x)$ and $\delta_{\log}(A) = 0$.
+\end{theorem}
+\begin{theorem}[$K=2$ and $2$-adic Divergent-Reciprocal Twins]
+There exist explicit SOCF sequences satisfying (i)~$\sum_{a_n \le x} 1/a_n \ge (1397/1000)\ln\ln x$ eventually ($K=2$, $243 \mid M_k$, exact constant $\approx 1.39720$), and (ii)~$\sum_{a_n \le x} 1/a_n \ge (118/100)\ln\ln x$ eventually ($A^{2\mathrm{adic}}$, $b=2, R=\{1\}, L_{\min}=3$, exact constant $\frac{3}{4}\ln 3 / \ln 2 \approx 1.18872$).
+\end{theorem}
+Exhaustive search over $b \in \{2,\dots,12\}$ confirms $C_{\mathrm{cascade}} = \frac{|\mathcal{R}|}{b-1}\frac{\ln L_{\min}}{\ln 2}$ peaks uniquely at $\ln 3/\ln 2 \approx 1.5849625$ via exactly two bases ($b=3, A^{\mathrm{casc}}$ and $b=2, A^{2\mathrm{adic}}$). For $G=3$ ($\max\text{gap} \le 3$), finite CaDiCaL CEGAR reaches \texttt{UNSAT} on $[12,360]$ (40.8k cuts), whereas 23/23 symbolic $q$-multiplier instances remain \texttt{SAT} via $\{0,1,4,5,6,8,10,12,13,14,17\} \bmod 18$. Across ten non-sum-isolated Rust constructions to $10^7$--$10^8$, none surpasses \texttt{greedy\_std} ($S(10^8)=6.4379$, $d(10^8)=0.1764$).
 
-\paragraph{Consequence (lower-tail necessity for $0.560$).}
-Any CSF set $A \subseteq (\lfloor N/8 \rfloor, N]$ attaining asymptotic density $\ge 14/25 = 0.560$ must place at least $(14/25 - 197/360) N = \frac{23}{1800}N \approx 0.012778 N$ elements in $(N/8, N/5]$ (average density $\ge 23/135 \approx 0.170370$).
+\section{Exact Finite Sequence $f(1)$--$f(200)$ and Constructive Rigidity}
 
-\paragraph{Closure of $B_7$-only liberation (L4 / Tier~3).}
-Adding exact mod-6 order-4 ($j \le 5$) de Bruijn flow constraints collapses Campaign~IV's $u_0 = 1/6, \{B_3, B_8\}$, $B_7$-free LP relaxation bound ($407/720 \approx 0.565278$) to
-\[
-  \delta(\{B_3, B_8\},\, u_0 = 1/6) \le 0.556588956239 < \frac{557}{1000} < \frac{14}{25}
-\]
-over all periods $p \in \mathbb{N}$, with zero case splits on $B_7$ and zero matrix-coefficient rounding (certificate \texttt{exact\_dual\_b7free\_m6.json}, $\mathrm{DEN}=10^{10}$, gap $+1.212\times 10^{-9}$, re-verified by pure-stdlib \texttt{a1\_verify\_dual\_independent.py}). Hollowing $B_3$ at $u_0 \in \{1/10, 1/12\}$ likewise loses strictly to $B_3 = \mathbb{Z}$.
+Using 256-bit \texttt{exact\_fn\_v3.rs} (exact bitwise \texttt{dp\_pair\_cut} with $130$--$179\times$ fewer nodes than \texttt{v2}), we prove 74 new exact values $f(127)$--$f(200)$, completing \textbf{200/200} \textbf{PROVED} entries ($f(1)$--$f(200)$; 0 timeouts, 200/200 pure-Python CSF verified, $f(N+1)-f(N)\in\{0,1\}$):
+\begin{center}\scriptsize\ttfamily
+1,2,2,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,12,12,12,13,14,14,15,15,16,17,17,17,18,19,20,20,21,22,22,23,24,\\
+25,25,25,26,27,27,28,28,29,30,30,31,32,32,33,34,34,35,36,36,36,37,38,38,38,39,40,40,41,42,42,42,42,43,\\
+43,44,45,45,46,46,47,48,48,49,49,50,50,51,51,52,52,53,54,54,54,55,56,57,57,57,58,58,59,59,60,61,61,62,\\
+62,63,63,64,64,65,65,66,67,67,68,68,69,69,70,70,71,72,72,73,73,74,75,75,75,76,76,77,78,78,78,79,80,80,\\
+81,82,82,82,83,84,85,85,86,87,87,87,87,88,89,90,91,91,92,92,92,93,93,94,94,95,95,96,96,97,98,98,99,99,\\
+100,100,101,102,103,103,104,104,105,105,106,106,107,107,108,109,109,110,110,111,112,113,113,113
+\end{center}
+On $N=127..200$: mean $f(N)/N = 0.566212$, $\min = 78/139 = 0.561151$ ($N=139$), $\max = 75/131 = 0.572519$ ($N=131$), and all 74/74 exceed $14/25 = 0.560$. Cutoff extremizers $f_{1/8}(N)$ and $f_{1/6}(N)$ are proved at all 8 targets $N \in \{180,192,200,210,216,224,240,252\}$ ($f_{1/8}(252)=140$, $f_{1/6}(252)=139$). Note that lower bounds $f(N) \ge b$ are Python-witness verified, whereas upper bounds $f(N) \le b$ rely on the Tier~2 Rust branch-and-bound certificates (not Lean).
 
-\paragraph{Multi-band $u_0 = 1/8$ frontier and $u_0 = 0$ obstruction.}
-Hybrid exact-\texttt{Fraction} duals over float64 Howard Karp-cut RHS entries give $\{B_3, B_7, B_8\} \le 0.575800252229$ and $\{B_0 = \mathbb{Z}, B_{2L}, B_3, B_7, B_8\} \le 0.570886328931$. Under uniform $B_1$ mod-2 orbits, all five $B_1 = (1,1,1)$ branches fall strictly below $0.570$ ($0.565603$--$0.568314$), isolating $B_1 = (0,0,1)$ as the sole remaining branch above $0.568$. At $u_0 = 0$, local de Bruijn flows hit an exact $2/3$ width-doubling wall ($T_2(I_c) \subseteq 2I_c$), and a concrete $W=6$ ($N=144$) CP-SAT counterexample achieves zero deficit by making $T_3(A_0)$ collide with $T_2(A_1)$ on $5/6$ ($83\%$) of its points.
+\paragraph{Constructive rigidity and \textbf{L4}/\textbf{L5} cutoffs.}
+Our \texttt{v5.0.0} Lean record \texttt{tr\_B5\_left\_FREE} $= 100043/181440$ ($C=153$, $N\ge 42{,}618$) withstood 27 template-free runs ($u_0=1/8..1/16$, best blank-seed polish $2959/5400$), 52 $F06$ cross-pollination probes, 14 clean-room families ($F10 = 97/180$, $Z289\_540 = 289/540$, $6m12 = 2311/4320$, with $X=3Z$ LP gap closed), unrestricted element-level direct bitset search (\texttt{direct\_csf.rs}, 40/40 verified, $\mathrm{ham}=11/983$ at $N=5040$), 14 shadow-preimage Karp/SA sweeps (7/23 sub-bands Karp-optimal), and 6 perturbed spines (new \#2 non-$1/5$ spine $37/184 \mapsto 1913999/3477600 \approx 0.550379$). On \textbf{L5}, \texttt{UpperBoundU19.lean} proves $18|A| \le 11N + 234$ ($11/18$). On \textbf{L4} ($u_0=1/8$, $B_1=\mathrm{ALL}$), coupled $M_6+W_4+W_5$ exact-\texttt{Fraction} weak duality ($24/24$ live $M_6$ checks; $336/336$ cumulative R1--R4 checks) gives $\{B_0=\mathbb{Z},B_{2L},B_3,B_7,B_8\} \le 6455050000018657/11340000000000000 \approx 0.569228395064 < 0.570$ (\textbf{Hybrid}).
 
-\section{Exact Finite Extremizers and Erd\H{o}s~\#839}
+\section{Lean~4.27.0 Verification, Limitations, and AI Disclosure}
 
-\paragraph{Exact $f(1)$--$f(126)$.}
-Using a zero-allocation undo stack and a sound \texttt{u128} disjoint adjacent-sum clique cut in Rust (\texttt{exact\_fn\_v2.rs}), we computed all $126$ values $f(1)$--$f(126)$ in $129.47$\,s ($0$ timeouts; artifact \texttt{computation/data/exact\_fN\_ext.json}). Each lower bound $f(N) \ge \mathrm{best}$ is independently Python-verified CSF ($126/126$, $0$ violations; $125/125$ monotonicity checks); each optimality upper bound $f(N) \le \mathrm{best}$ trusts the soundness of \texttt{exact\_fn\_v2.rs}'s branch-and-bound pruning, self-tested against exhaustive $2^N$ enumeration on $N = 1$--$18$. Notable values include $f(59)=36$, $f(95)=54$, $f(100)=57$, $f(106)=61$, $f(124)=70$, $f(125)=71$, and $f(126)=72$. Among $33 \le N \le 126$, every value satisfies $f(N)/N \ge 70/124 \approx 0.564516 > 11/20$ (whereas $f(22)=12$ and $f(31)=17$ dip below $11/20$).
+All 55 \texttt{Erdos.Proofs.*} modules (\texttt{Erdos867839v6}, 58 total with root targets, 21{,}932 constants, 18{,}151 theorems) pass: (1)~\texttt{lake build Erdos867839v6} (\texttt{EXIT=0}), (2)~\texttt{source\_scan.py} (58 files / 49{,}737 lines, 0 forbidden constructs), (3)~\texttt{AxiomAudit.lean} (0 project axioms, strictly \{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}), (4)~\texttt{UpstreamPin.lean} (32/32 upstream-typed pins), and (5)~\texttt{lean4checker} (\texttt{58/58 PASS}, $2630.29$\,s, \texttt{failed=0}).
 
-\paragraph{Erd\H{o}s~\#839 divergent reciprocal sums and $\Theta(\ln\ln x)$ barrier.}
-Module \texttt{Erdos839DivRecip.lean} (Tier~1 Lean) constructs an explicit $18 \mid M_k$ two-layer mod-3 buffered-splicing sequence $A^*$ and proves simultaneously: positivity, strict monotonicity, \texttt{SumOfConsecutiveFree aSeq}, $\overline{d}(A^*) \ge 1/2$ (\texttt{limsup}), $\underline{d}(A^*) = 0$ (\texttt{liminf}), and $\sum_{n} 1/a_n = \infty$ (plus the standalone real-log inequality $1.19 < (\frac{2}{3}\ln 3 + \frac{1}{3}\ln\frac{4}{3})/\ln 2$). We make no priority claim over Freud~\cite{Freud1993} for the existence of such sequences; our contribution is an elementary, machine-verified construction in Lean~4.27.0. In Tier~2/3, a three-layer $162 \mid M_k$ 9-adic upgrade $A^{**}$ achieves $\overline{d}(A^{**}) = 41/81 \approx 0.50617 > 1/2$, $\underline{d} = 0$, $\delta_{\log} = 0$, and $\sum_{a \le x} 1/a \ge (1.27886 - o(1))\ln\ln x$. Finally, any sum-isolated block construction ($B_k \subseteq [c_0 M_k, M_k]$, $|B_k| \ge \rho M_k$, $\min B_{k+1} > c S(B_k)$) obeys $M_{k+1} = \Omega(M_k^2)$ and hence $\sum_{a \le x} 1/a = O(\ln\ln x)$ and $\delta_{\log} = 0$---demonstrating why reaching empirical \texttt{Greedy-839} scaling ($\approx 1.8470 + 0.5412(\ln\ln x)^2$ on $[10^3, 10^8]$) or resolving Q1/Q2 requires abandoning sum-isolation.
-
-\section{Formal Verification, Reproducibility, and AI Disclosure}
-
-All 44 Lean files reside in \texttt{lean/} (Lean~\texttt{v4.27.0}, Mathlib~\texttt{v4.27.0}, \texttt{autoImplicit = false}). Five verification gates passed with raw logs saved under \texttt{verification/logs/}:
-\begin{enumerate}
-  \item \textbf{Build:} \texttt{lake build Erdos867839v4 Erdos867839v5} --- 2{,}131 jobs, exit~0.
-  \item \textbf{Source scan:} 44 files (24{,}872 lines, comment-stripped), 0 forbidden constructs (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{set\_option}, \texttt{unsafe}, \texttt{partial}, \texttt{extern}, \texttt{opaque}).
-  \item \textbf{Axiom audit:} 16{,}064 constants (12{,}477 theorems) in 42 \texttt{Erdos.Proofs.*} modules, 43{,}027 dependency nodes visited, 0 project axioms, solely \texttt{[propext, Quot.sound, Classical.choice]}.
-  \item \textbf{Upstream pin:} 4 exact \texttt{rfl} definitional pins and 18/18 upstream-typed headline theorems matching \texttt{formal-conjectures} commit \texttt{eaef1164e46409d504791834b49da8428f8b0db0}.
-  \item \textbf{Kernel replay:} \texttt{lean4checker} replayed 44/44 modules (all 42 proof modules plus both root targets) with exit~0 in 1{,}376.88\,s.
-\end{enumerate}
+\paragraph{Limitations and open problems.}
+Erd\H{o}s~\#839 Q1 ($\underline{d}>0$?) and Q2 ($\delta_{\log}>0$?) remain open, as does constructive $\rho > 14/25$ and all-$N$ natural $\overline{d}(A) < 2/3 - 1/512$. Our Tier~3 $0.63153205$ bound relies on \texttt{CP-SAT}/\texttt{Z3} PB unsatisfiability (not yet \texttt{VeriPB}/Lean-verified), and Narosky's $0.6165015635$ remains stronger on $\overline{\delta}_{\log}$.
 
 \paragraph{AI assistance disclosure.}
-AI coding and research agents (Claude, Codex, and Gemini workflows) directed by Chandler Snively (Quana Labs) produced discovery scripts, Rust optimizers, Lean code generators, proofs, adversarial referee passes, and manuscript drafts. No external human mathematician has peer-reviewed this manuscript. Every Tier~1 claim rests solely on the Lean~4.27.0 kernel and external \texttt{lean4checker} replay; every Tier~3 claim rests on standalone pure-stdlib \texttt{fractions.Fraction} verification.
+All mathematical exploration, Rust/Python/SAT software, LaTeX drafting, and Lean~4.27.0 proof engineering were conducted autonomously by AI research agents directed by Chandler Snively (Quana Labs). Every Tier~1 Lean theorem is kernel-verified and independently replayed; every Tier~2/3 certificate was independently re-checked via separate solvers/verifiers. Internal AI referee reviews are \textbf{not} external human peer review.
 
 \bibliographystyle{plain}
 \bibliography{refs}
-
 \end{document}

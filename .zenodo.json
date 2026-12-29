@@ -1,14 +1,14 @@
 {
-  "title": "Formalized Density Bounds, Cutoff Upper Bounds, Finite Thresholds, and Divergent Reciprocal Sums for Erdős Problems #867 and #839 (v5.0.0)",
+  "title": "Global Logarithmic Upper Bounds, Gap Lower Bounds, Divergent Reciprocal Cascades, and Exact f(1)-f(200) for Erdős Problems #867 and #839 (v6.0.0)",
   "upload_type": "software",
-  "description": "v5.0.0 release containing 42 Lean 4.27.0 proof modules (44/44 lean4checker replay, 18/18 upstream pins, 0 project axioms): coupled-prefix error constants across 6 constructions (tr_B5_left_FREE 100043/181440 C=153, new non-1/5 r8_sp29_b3l_p48 599677/1088640 C=154 beating Lores, new u0=1/6 r6e_u16_best 941/1728 C=67), pure-Lean N >= 42,618 cover, 7 Level-5 cutoff upper bounds (incl. u0=1/5 <= 197/360 N + 119 < 11/20 N), Erdos839DivRecip (limsup >= 1/2, liminf = 0, divergent reciprocal sum), pure-stdlib exact dual certificates (incl. B7-free u0=1/6 <= 0.556589 < 14/25), exact f(1..126), compiled PDF manuscript, and SHA-256 manifest.",
+  "description": "v6.0.0 release containing 55 Lean 4.27.0 proof modules (58 with root targets, 21,932 constants, 18,151 theorems, 58/58 lean4checker replay, 32/32 upstream pins, 0 project axioms): Tier-1 Lean unrestricted L6 upper logarithmic density bounds (92/141, 64/99, 179/279 via pure-Prop DRAT->Lean proof terms), Tier-2 k-hit DRAT multi-core (3334/5201), Tier-3 (p_r,q_r) POS-D2 bounds (6315321/10^7 nnz=5; single-cut 49253/77910 <= 3160891/5000000 with exact Fraction duals), all-N natural pair caps (119/120), L5 u0=1/9 (11/18), L4 B0Z/B1=ALL Hybrid dual (0.569228395 < 0.570), unconditional Erdos #839 theorems (limsup gap >= 3, density cap, no eventually periodic/Beatty, D-interleaved barrier, K=2 >= 1.397 ln ln x, 2-adic >= 1.18 ln ln x), exact f(1..200) (200/200 proved & Python CSF verified), exact f_{1/8}, f_{1/6} cutoffs, preserved v5.0.0 record 100043/181440 (C=153), compiled PDF manuscript, and SHA-256 manifest.",
   "creators": [
     {
       "name": "Snively, Chandler",
       "affiliation": "Quana Labs"
     }
   ],
-  "version": "5.0.0",
+  "version": "6.0.0",
   "license": "apache-2.0",
   "keywords": [
     "Erdos problem 867",

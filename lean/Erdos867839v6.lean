@@ -1,0 +1,14 @@
+import Erdos867839v5
+import Erdos.Proofs.Erdos839Campaign6
+import Erdos.Proofs.UpperBoundU19
+import Erdos.Proofs.Erdos839LogUB92_141
+import Erdos.Proofs.Erdos839LogUB64_99
+import Erdos.Proofs.LogUB179C3_34
+import Erdos.Proofs.LogUB179C3_70
+import Erdos.Proofs.LogUB179C3_257
+import Erdos.Proofs.LogUB179C3_278
+import Erdos.Proofs.Erdos839LogUB179_279
+import Erdos.Proofs.Erdos839DivRecipK2
+import Erdos.Proofs.Erdos839PairCap119_120
+import Erdos.Proofs.Erdos839DInterleavedBarrier
+import Erdos.Proofs.Erdos839DivRecip2Adic

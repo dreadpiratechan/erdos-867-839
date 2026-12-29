@@ -6,7 +6,11 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEAN_DIR = ROOT / "lean" if (ROOT / "lean").exists() else ROOT
 PROOF_DIR = LEAN_DIR / "Erdos" / "Proofs"
-ROOT_MODS = [LEAN_DIR / "Erdos867839v4.lean", LEAN_DIR / "Erdos867839v5.lean"]
+ROOT_MODS = [
+    LEAN_DIR / "Erdos867839v4.lean",
+    LEAN_DIR / "Erdos867839v5.lean",
+    LEAN_DIR / "Erdos867839v6.lean",
+]
 
 PATTERNS = [
     ("sorry", r"\bsorry\b"),
