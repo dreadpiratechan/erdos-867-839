@@ -1,4 +1,4 @@
-import Erdos867839v2
+import Erdos867839v3
 
 /-!
 Axiom audit of EVERY declaration in the 7 project modules (`Erdos.Proofs.*`).
@@ -7,7 +7,7 @@ the 7 proof modules, asserting:
   * module count is exactly 7,
   * no project module declares an `axiom`, and
   * every constant depends solely on `{propext, Classical.choice, Quot.sound}`.
-Run from `lean-v2/`:  lake env lean verification/AxiomAudit.lean
+Run from `lean-v3/`:  lake env lean verification/AxiomAudit.lean
 -/
 
 open Lean Elab Command

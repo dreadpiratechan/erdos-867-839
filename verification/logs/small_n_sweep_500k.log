@@ -1,1 +1,0 @@
-﻿SWEEP_OK cert=computation/data/c15d_min.json range=[1..500000] stride=10 checked=50000 verified=1000 max_offset=30.7844 (at N=85771) max_del=70588 (at N=499981) last_le_11_20=150031 t=19.87s

@@ -1,30 +1,30 @@
-# Erdős Problems #867 and #839 — v2.0.2 (`QL-0048`)
+# Erdős Problems #867 and #839 — v3.0.0 (`QL-0048`)
 
-Compact Lean 4.27.0 formalization, sharp explicit finite error-term analysis, independent Python/Rust verifiers, and standalone manuscript for **Chandler Snively (Quana Labs)**, *Sharp Finite Error Terms and a Compact Lean Formalization for Erdős Problems #867 and #839*.
+Lean 4.27.0 kernel-verified formalization, `lean4checker` replay (8/8), first-principles HiGHS Karp LP builder, independent Python/Rust verifiers, and standalone manuscript for **Chandler Snively (Quana Labs)**, *Triple-Resonance Lower Bounds of 166729/302400 for Erdős Problems #867 and #839*.
 
-> **Status:** Public release v2.0.2 (`QL-0048`, 28 December 2026). **Not peer reviewed.** Substantial AI assistance was used; see Appendix A of `manuscript/main.pdf`. Preserves `v1.0.0`, `v2.0.0`, and `v2.0.1` tags for archival history.
+> **Status:** Released `v3.0.0` (28 December 2026). **Not peer reviewed.** Substantial AI assistance was used; see Appendix A of `manuscript/main.pdf`. Preserves `v2.0.2` (`166379/302400`, `C = 118`) and archival `v1.0.0` tags and release assets.
 
 ## Headline Results
 
 | Claim | Value | Verification Tier |
 | --- | --- | --- |
-| Finite lower bound (#867), all `N : ℕ` | `f(N) ≥ (166379/302400) N − 118` | **Lean 4.27.0 + `lean4checker` (8/8), `rfl`-pinned** |
-| Explicit `20 f(N) > 11 N` (Lean) | All `N ≥ 604,801` | **Lean 4.27.0 + `lean4checker`** |
-| Infinite upper density (#839) | `upperDensity(range a) ≥ 166379/302400` | **Lean 4.27.0 + `lean4checker`, `rfl`-pinned** |
-| Exact full-period error constant (`L = 1,814,400`) | `C = 83` (`76 + 6.9912`) | Exact Python `Fraction` (`tight_error.py`) |
-| Explicit `20 f(N) > 11 N` (covering) | All `N ≥ 154,823` | `7,005` Rust CSF-verified sets (`small_n_rust`) + `C = 118` tail |
-| Distinct campaign discoveries | `443549/806400`, `126353/230400`, `529841/967680` | Exact Python `verify_interval.py` (`0` violations) |
-
-Compared to v1.0.0 (`C = 35,949,576`, 12 proof modules, 5,135 lines, ~7 GB peak RAM, 1,175 s `lean4checker`), v2.0.0 cuts the Lean-verified error constant by **304,657×** (`C = 118`, **1.77× tighter** than Jordi Lores's reported `C = 209` for his private Dec 22, 2026 construction `1380992183/2508226560`), shrinks the Lean codebase to **7 proof modules / 3,425 lines** (`< 400 MB` RAM), and accelerates full `lean4checker` replay by **~6×**.
+| Finite lower bound (#867), all `N : ℕ` | `f(N) ≥ (166729/302400) N − 169` (`≈ 0.551352513228 N − 169`) | **Lean 4.27.0 + `lean4checker` (8/8, `146.2 s`), `rfl`-pinned** |
+| Strictly beats `QL-0048` v2.0.2 (`c15d`) | `+1/864` (`+350/302400 ≈ +0.001157407`) | **Lean 4.27.0 (`erdos867_v3_beats_c15d`)** |
+| Strictly beats Jordi Lores (`1380992183/2508226560`) | `+9624173/12541132800 ≈ +0.000767408587` (and `C = 169 < 209`) | **Lean 4.27.0 (`erdos867_v3_beats_lores`)** |
+| Explicit `20 f(N) > 11 N` (pure Lean) | All `N ≥ 124,953` (`4.84×` lower than v2's `604,801`) | **Lean 4.27.0 + `lean4checker`** |
+| Explicit `20 f(N) > 11 N` (`+ small_n_rust`) | All **`N ≥ 40,449`** (`13,043` lower than Lores's `53,492`!) | `847` Rust CSF-verified sets on $E \cup (N/2, N]$ (`0.15 s`) + Lean tail |
+| Infinite upper density (#839) | `upperDensity(range a) ≥ 166729/302400` | **Lean 4.27.0 + `lean4checker`, `rfl`-pinned** |
+| New non-`1/5` spine family (`sp29_144`) | `238979/435456 ≈ 0.548801715902` (beats Ameztoy `0.548642`) | Exact Python `verify_interval.py` (`0` violations) |
 
 ## Quick Reproduction
 
 ```bash
 python3 verification/make_manifest.py --check
 python3 verification/source_scan.py
-python3 computation/verify_interval.py computation/data/c15d_min.json
-python3 computation/tight_error.py computation/data/c15d_min.json
-cd computation/small_n_rust && cargo build --release && ./target/release/small_n_check ../data/c15d_min.json cover 154823 604800
+python3 computation/verify_interval.py computation/data/tr_166729_302400.json
+python3 computation/build_triple_resonance.py
+python3 computation/tight_error.py computation/data/tr_166729_302400.json
+cd computation/small_n_rust && cargo build --release && ./target/release/small_n_check ../data/tr_166729_302400.json cover 40449 124953
 ```
 
 For full Lean 4.27.0 rebuild and `lean4checker` replay:

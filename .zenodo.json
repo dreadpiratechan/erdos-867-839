@@ -1,7 +1,7 @@
 {
-  "title": "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds with explicit finite error term C = 118 (v2.0.2, QL-0048)",
+  "title": "Erdős Problems #867 and #839: Lean-verified 166729/302400 triple-resonance lower bounds (v3.0.0, QL-0048)",
   "upload_type": "software",
-  "description": "<p>Compact Lean 4.27.0 formalization (7 proof modules, 3,425 lines), independent Python and Rust verifiers, exact rational data JSONs, and standalone v2.0.2 manuscript for <em>Sharp Finite Error Terms and a Compact Lean Formalization for Erdős Problems #867 and #839</em> by Chandler Snively (Quana Labs, QL-0048).</p><p>Key advance over v1.0.0: reduces the Lean-verified all-N error constant for c15d (166379/302400 &approx; 0.550195105820) by <strong>304,657&times;</strong> from C = 35,949,576 to <strong>C = 118</strong> (1.77&times; tighter than Jordi Lores's reported C = 209), proving 20 f(N) &gt; 11 N for all N &ge; 604,801 in Lean (and for all N &ge; 154,823 via 7,005 Rust-verified explicit sets; exact full-period rounding lowers C to 83 in Python). All 8 modules pass lean4checker v4.27.0 with standard axioms only and rfl-pinning to google-deepmind/formal-conjectures commit eaef1164e46409d504791834b49da8428f8b0db0. Also documents Theorem 4.1 (u_0 &isin; [1/5, 1/4] &rArr; &delta; &le; 3/4 - u_0), structural/LP/GPU limits, and 5.12B exact evaluations across three distinct exact-checked constructions.</p><p>Produced with substantial AI assistance; not peer reviewed. Code: Apache-2.0. Manuscript, documentation, figures, and data: CC BY 4.0.</p>",
+  "description": "<p>Version 3.0.0 release by Chandler Snively (Quana Labs, QL-0048). Lean 4.27.0 formalization (7 proof modules, 3,684 lines, balanced NatTree and foldOrTree checkers, 8/8 lean4checker EXIT=0 in 146.2 s, rfl-pinned to google-deepmind/formal-conjectures commit eaef1164e46409d504791834b49da8428f8b0db0), first-principles HiGHS Karp LP builder, independent Python/Rust verifiers, exact rational certificates, and standalone manuscript.</p><p>Headline result: <strong>166729/302400 &approx; 0.551352513228</strong> for both Erdős #867 (with explicit all-N error constant <strong>C = 169</strong>, 20 f(N) &gt; 11 N for all N &ge; 124,953 in Lean and N &ge; 40,449 via 847 Rust-verified CSF sets) and Erdős #839 (upper natural density &ge; 166729/302400), strictly beating both v2.0.2 (166379/302400) and Jordi Lores's reported finite bound (1380992183/2508226560 &approx; 0.550585104641, C = 209, N &ge; 53,492).</p><p>Produced with substantial AI assistance; not peer reviewed. Code: Apache-2.0. Manuscript, documentation, figures, and data: CC BY 4.0.</p>",
   "creators": [
     {"name": "Snively, Chandler", "affiliation": "Quana Labs"}
   ],
@@ -19,5 +19,5 @@
   "related_identifiers": [
     {"identifier": "https://github.com/dreadpiratechan/erdos-867-839", "relation": "isSupplementTo", "scheme": "url"}
   ],
-  "version": "2.0.2"
+  "version": "3.0.0"
 }

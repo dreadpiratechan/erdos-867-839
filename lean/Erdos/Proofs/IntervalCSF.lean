@@ -173,7 +173,7 @@ lemma checkDisc_sound {bits p k loBd hiBd : ℕ} (h : checkDisc bits p k loBd hi
       (p : ℤ) * (prefMod bits p X : ℤ) ≤ (k : ℤ) * (X : ℤ) + (hiBd : ℤ) := by
   simp only [checkDisc, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
   obtain ⟨⟨⟨hp, _⟩, hok⟩, hk_raw⟩ := h
-  obtain ⟨hcnt, hbd⟩ := checkDiscTree_sound bits p k loBd hiBd 13 0 p 0 hok
+  obtain ⟨hcnt, hbd⟩ := checkDiscTree_sound bits p k loBd hiBd 15 0 p 0 hok
   have hk : prefMod bits p p = k := by
     have := prefMod_add_eq bits p 0 p
     simp [prefMod] at this
@@ -571,12 +571,12 @@ lemma projModTree_testBit (g : ℕ) (_hg : 0 < g) :
           rwa [show half + (r - (lo + half)) = r - lo by omega]
         exact ih (m >>> half) (lo + half) (len - half) r hfpos (by omega) (by omega) (by omega) hhi
 
-lemma projMod_testBit {bits m g r : ℕ} (hg : 0 < g) (hr : r < m) (hm : m ≤ 4096)
+lemma projMod_testBit {bits m g r : ℕ} (hg : 0 < g) (hr : r < m) (hm : m ≤ 16384)
     (hb : bits.testBit r = true) :
     (projMod bits m g).testBit (r % g) = true := by
   unfold projMod
   simp only [show (g == 0) = false by simp; omega, Bool.false_eq_true, ↓reduceIte]
-  exact projModTree_testBit g hg 13 bits 0 m r (by omega) (Nat.zero_le _) (by omega) (by norm_num; omega) (by simpa using hb)
+  exact projModTree_testBit g hg 15 bits 0 m r (by omega) (Nat.zero_le _) (by omega) (by norm_num; omega) (by simpa using hb)
 
 lemma maskToListTree_spec :
     ∀ fuel m lo len, 1 ≤ fuel → len ≤ 2 ^ (fuel - 1) →
@@ -684,15 +684,144 @@ lemma foldl_or_testBit {α : Type*} (l : List α) (f : α → ℕ) (acc b : ℕ)
       · exact Or.inl (Or.inr (by simp [hfx]))
       · exact Or.inr ⟨x, hx, hfx⟩
 
+lemma foldOrTree_testBit (f : ℕ → ℕ) :
+    ∀ fuel lo len b, 1 ≤ fuel → len ≤ 2 ^ (fuel - 1) →
+      ((foldOrTree f fuel lo len).testBit b = true ↔
+        ∃ s, lo ≤ s ∧ s < lo + len ∧ (f s).testBit b = true) := by
+  intro fuel
+  induction fuel with
+  | zero => intro _ _ _ h; omega
+  | succ fuel ih =>
+    intro lo len b _ hlen
+    rcases len with _ | len'
+    · simp [foldOrTree]; intro x h1 h2; omega
+    · rcases len' with _ | len''
+      · simp [foldOrTree]
+        constructor
+        · intro h; exact ⟨lo, le_refl _, le_refl _, h⟩
+        · rintro ⟨s, h1, h2, h3⟩
+          have : s = lo := by omega
+          rwa [← this]
+      · set len := len'' + 2
+        set half := len / 2
+        have hhalf_pos : 1 ≤ half := by omega
+        have hhalf_lt : half < len := by omega
+        have hrem_pos : 1 ≤ len - half := by omega
+        have hfpos : 1 ≤ fuel := by
+          cases fuel with
+          | zero => simp at hlen; omega
+          | succ _ => omega
+        have hpw : 2 ^ fuel = 2 * 2 ^ (fuel - 1) := by
+          conv_lhs => rw [show fuel = (fuel - 1) + 1 by omega]
+          rw [pow_succ]; ring
+        have hlen' : len ≤ 2 ^ fuel := by simpa using hlen
+        have hL_le : half ≤ 2 ^ (fuel - 1) := by omega
+        have hR_le : len - half ≤ 2 ^ (fuel - 1) := by omega
+        have hdef : foldOrTree f (fuel + 1) lo len =
+            foldOrTree f fuel lo half ||| foldOrTree f fuel (lo + half) (len - half) := rfl
+        rw [hdef, Nat.testBit_or, Bool.or_eq_true,
+            ih lo half b hfpos hL_le, ih (lo + half) (len - half) b hfpos hR_le]
+        constructor
+        · rintro (⟨s, h1, h2, h3⟩ | ⟨s, h1, h2, h3⟩)
+          · exact ⟨s, h1, by omega, h3⟩
+          · exact ⟨s, by omega, by omega, h3⟩
+        · rintro ⟨s, h1, h2, h3⟩
+          by_cases hs : s < lo + half
+          · left; exact ⟨s, h1, hs, h3⟩
+          · right; exact ⟨s, by omega, by omega, h3⟩
+
+def NatTree.toList : NatTree → List ℕ
+  | .empty => []
+  | .leaf x => [x]
+  | .node _ l r => l.toList ++ r.toList
+
+def NatTree.WF : NatTree → Prop
+  | .empty => True
+  | .leaf _ => True
+  | .node sz l r => sz = l.size + r.size ∧ l.WF ∧ r.WF
+
+lemma NatTree.size_eq_length : ∀ {t : NatTree}, t.WF → t.size = t.toList.length
+  | .empty, _ => rfl
+  | .leaf _, _ => rfl
+  | .node _ l r, ⟨hsz, hwl, hwr⟩ => by
+    rw [NatTree.size, NatTree.toList, List.length_append, hsz,
+        NatTree.size_eq_length hwl, NatTree.size_eq_length hwr]
+
+lemma NatTree.getD_eq_toList : ∀ {t : NatTree}, t.WF → ∀ i d, t.getD i d = t.toList.getD i d
+  | .empty, _, _, _ => by simp [NatTree.getD, NatTree.toList]
+  | .leaf x, _, i, d => by
+    cases i <;> simp [NatTree.getD, NatTree.toList]
+  | .node _ l r, ⟨_, hwl, hwr⟩, i, d => by
+    simp only [NatTree.getD, NatTree.toList, NatTree.size_eq_length hwl]
+    by_cases h : i < l.toList.length
+    · rw [if_pos h, NatTree.getD_eq_toList hwl i d]
+      simp [List.getD_eq_getElem?_getD, List.getElem?_append_left h]
+    · rw [if_neg h, NatTree.getD_eq_toList hwr (i - l.toList.length) d]
+      have hge : l.toList.length ≤ i := Nat.le_of_not_lt h
+      simp [List.getD_eq_getElem?_getD, List.getElem?_append_right hge]
+
+lemma maskToTree_spec :
+    ∀ fuel m lo len,
+      (maskToTree fuel m lo len).WF ∧
+      (maskToTree fuel m lo len).toList = maskToListTree fuel m lo len := by
+  intro fuel
+  induction fuel with
+  | zero => intro _ _ _; exact ⟨trivial, rfl⟩
+  | succ fuel ih =>
+    intro m lo len
+    rcases len with _ | len'
+    · exact ⟨trivial, rfl⟩
+    · rcases len' with _ | len''
+      · simp only [maskToTree, maskToListTree]
+        by_cases h : (m &&& 1 == 1) = true
+        · rw [if_pos h, if_pos h]; exact ⟨trivial, rfl⟩
+        · rw [if_neg h, if_neg h]; exact ⟨trivial, rfl⟩
+      · set len := len'' + 2
+        set half := len / 2
+        set maskLo := (1 <<< half) - 1
+        by_cases hm : (m == 0) = true
+        · have h1 : maskToTree (fuel + 1) m lo len = .empty := by
+            show (if m == 0 then NatTree.empty else _) = .empty; rw [if_pos hm]
+          have h2 : maskToListTree (fuel + 1) m lo len = [] := by
+            show (if m == 0 then [] else _) = []; rw [if_pos hm]
+          rw [h1, h2]; exact ⟨trivial, rfl⟩
+        · have ⟨hwl, hl⟩ := ih (m &&& maskLo) lo half
+          have ⟨hwr, hr⟩ := ih (m >>> half) (lo + half) (len - half)
+          have h1 : maskToTree (fuel + 1) m lo len =
+              (match maskToTree fuel (m &&& maskLo) lo half,
+                     maskToTree fuel (m >>> half) (lo + half) (len - half) with
+               | .empty, r => r
+               | l, .empty => l
+               | l, r => .node (l.size + r.size) l r) := by
+            show (if m == 0 then NatTree.empty else _) = _
+            rw [if_neg hm]; rfl
+          have h2 : maskToListTree (fuel + 1) m lo len =
+              maskToListTree fuel (m &&& maskLo) lo half ++
+              maskToListTree fuel (m >>> half) (lo + half) (len - half) := by
+            show (if m == 0 then [] else _) = _; rw [if_neg hm]
+          rw [h1, h2, ← hl, ← hr]
+          cases hL : maskToTree fuel (m &&& maskLo) lo half <;>
+          cases hR : maskToTree fuel (m >>> half) (lo + half) (len - half) <;>
+          simp only [hL, hR] at hwl hwr ⊢
+          · exact ⟨trivial, rfl⟩
+          · exact ⟨trivial, by simp [NatTree.toList]⟩
+          · exact ⟨hwr, by simp [NatTree.toList]⟩
+          · exact ⟨trivial, by simp [NatTree.toList]⟩
+          · exact ⟨⟨rfl, trivial, trivial⟩, by simp [NatTree.toList]⟩
+          · exact ⟨⟨rfl, trivial, hwr⟩, by simp [NatTree.toList]⟩
+          · exact ⟨hwl, by simp [NatTree.toList]⟩
+          · exact ⟨⟨rfl, hwl, trivial⟩, by simp [NatTree.toList]⟩
+          · exact ⟨⟨rfl, hwl, hwr⟩, by simp [NatTree.toList]⟩
+
 lemma windowSumsMask_of_pure {bits p j : ℕ} {W : Finset ℕ} {lo hi : ℕ}
-    (hp : 0 < p) (hp_le : p ≤ 4096) (hj : 0 < j)
+    (hp : 0 < p) (hp_le : p ≤ 16384) (hj : 0 < j)
     (hW_sub : W ⊆ (Finset.Ioc lo hi).filter (fun x => bits.testBit (x % p) = true))
     (hW_pure : ∀ z ∈ (Finset.Ioc lo hi).filter (fun x => bits.testBit (x % p) = true),
       ∀ a ∈ W, ∀ b ∈ W, a ≤ z → z ≤ b → z ∈ W)
     (hW_card : W.card = j) :
     (windowSumsMask bits p j).testBit ((∑ w ∈ W, w) % (j * p)) = true := by
-  set els := maskToListTree 13 bits 0 p
-  have ⟨hels_pw, hels_mem⟩ := maskToListTree_spec 13 bits 0 p (by omega) (by norm_num; omega)
+  set els := maskToListTree 15 bits 0 p
+  have ⟨hels_pw, hels_mem⟩ := maskToListTree_spec 15 bits 0 p (by omega) (by norm_num; omega)
   have hels_iff : ∀ r, r ∈ els ↔ r < p ∧ bits.testBit r = true := by
     intro r; simpa using hels_mem r
   set k := els.length
@@ -844,20 +973,75 @@ lemma windowSumsMask_of_pure {bits p j : ℕ} {W : Finset ℕ} {lo hi : ℕ}
   have hmod_eq : (∑ t ∈ Finset.range j, (els[(s + t) % k]'(Nat.mod_lt _ hk_pos) + p * ((s + t) / k))) % (j * p) =
       (∑ w ∈ W, w) % (j * p) := by
     rw [hsum_eq, ← hsum_shift, Nat.add_mul_mod_self_right]
-  have hget_eq : (List.range k).foldl (fun acc s =>
+  have hk_le : k ≤ p := by
+    have hnd : els.Nodup := hels_pw.imp (fun {a b} h => Nat.ne_of_lt h)
+    have hsub : els.toFinset ⊆ Finset.range p := by
+      intro x hx
+      rw [List.mem_toFinset] at hx
+      exact Finset.mem_range.mpr ((hels_iff x).mp hx).1
+    have hcard : els.toFinset.card ≤ (Finset.range p).card := Finset.card_le_card hsub
+    rw [List.toFinset_card_of_nodup hnd, Finset.card_range] at hcard
+    exact hcard
+  set tr := maskToTree 15 bits 0 p
+  have ⟨htr_wf, htr_list⟩ := maskToTree_spec 15 bits 0 p
+  have htr_size : tr.size = k := by
+    rw [NatTree.size_eq_length htr_wf, htr_list]
+  have htr_getD : ∀ r (hr : r < k), tr.getD r 0 = els[r]'hr := by
+    intro r hr
+    rw [NatTree.getD_eq_toList htr_wf, htr_list, List.getD_eq_getElem?_getD,
+        List.getElem?_eq_getElem hr]
+    rfl
+  have hget_eq : foldOrTree (fun s =>
       let tot := (List.range j).foldl (fun sum t =>
         let idx := s + t
         let q := idx / k
         let r := idx - q * k
         sum + els.toArray.getD r 0 + p * q) 0
-      acc ||| (1 <<< (tot % (j * p)))) 0 = windowSumsMask bits p j := by
+      1 <<< (tot % (j * p))) 15 0 k = windowSumsMask bits p j := by
     unfold windowSumsMask
-    change _ = if k == 0 then 0 else _
-    rw [if_neg (by simp; omega)]
+    change _ = if tr.size == 0 then 0 else _
+    rw [htr_size, if_neg (by simp; omega)]
+    congr 1
+    funext s
+    have hinner : (List.range j).foldl (fun sum t =>
+        let idx := s + t
+        let q := idx / k
+        let r := idx - q * k
+        sum + els.toArray.getD r 0 + p * q) 0 =
+        (List.range j).foldl (fun sum t =>
+        let idx := s + t
+        let q := idx / k
+        let r := idx - q * k
+        sum + tr.getD r 0 + p * q) 0 := by
+      have hg : ∀ (l : List ℕ) (acc : ℕ),
+          l.foldl (fun sum t =>
+            let idx := s + t; let q := idx / k; let r := idx - q * k
+            sum + els.toArray.getD r 0 + p * q) acc =
+          l.foldl (fun sum t =>
+            let idx := s + t; let q := idx / k; let r := idx - q * k
+            sum + tr.getD r 0 + p * q) acc := by
+        intro l; induction l with
+        | nil => intro acc; rfl
+        | cons hd tl ih =>
+          intro acc
+          simp only [List.foldl_cons]
+          have hr_eq : s + hd - (s + hd) / k * k = (s + hd) % k := by
+            have hdm : k * ((s + hd) / k) + (s + hd) % k = s + hd := Nat.div_add_mod (s + hd) k
+            have hm : (s + hd) / k * k = k * ((s + hd) / k) := mul_comm _ _
+            omega
+          have hlt : (s + hd) % k < k := Nat.mod_lt _ hk_pos
+          have ha : els.toArray.getD ((s + hd) % k) 0 = els[(s + hd) % k]'hlt := by
+            simp only [Array.getD, List.size_toArray]; exact dif_pos hlt
+          have hb : tr.getD ((s + hd) % k) 0 = els[(s + hd) % k]'hlt := htr_getD _ hlt
+          rw [hr_eq, ha, hb]
+          exact ih _
+      exact hg (List.range j) 0
+    rw [hinner]
   rw [← hget_eq]
-  rw [foldl_or_testBit]
-  right
-  exact ⟨s, List.mem_range.mpr hs_lt, by rw [hfold_eq, hmod_eq]⟩
+  rw [foldOrTree_testBit _ 15 0 k _ (by omega) (by norm_num; omega)]
+  refine ⟨s, Nat.zero_le _, by omega, ?_⟩
+  simp only [Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow]
+  rw [hfold_eq, hmod_eq, decide_eq_true_eq]
 
 /-- Extract the bitwise-disjointness fact from `checkPureRows = true` without unfolding `projMod`. -/
 lemma checkPureRows_get {rows : List Row} {split jMax i j k : ℕ}
@@ -889,8 +1073,8 @@ inside a single emitter row `i < split` can sum to ANY element of `unionRows row
 theorem checkPureRows_sound {rows : List Row} {split jMax N i z : ℕ} {W : Finset ℕ}
     (hv : checkRowsValid rows split jMax = true)
     (hpure : checkPureRows rows split jMax = true)
-    (hplen : ∀ r ∈ rows, r.p ≤ 4096)
-    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 4096)
+    (hplen : ∀ r ∈ rows, r.p ≤ 16384)
+    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 16384)
     (hi : i < split) (hW_sub : W ⊆ (rows.getD i defaultRow).toFinset N)
     (hW_pure : ∀ x ∈ (rows.getD i defaultRow).toFinset N,
       ∀ a ∈ W, ∀ b ∈ W, a ≤ x → x ≤ b → x ∈ W)
@@ -902,8 +1086,8 @@ theorem checkPureRows_sound {rows : List Row} {split jMax N i z : ℕ} {W : Fins
   obtain ⟨k, ⟨hk, hzk⟩, _⟩ := unique_row_of_mem hv hz
   set ri := rows.getD i defaultRow
   set rk := rows.getD k defaultRow
-  have hpi_le : ri.p ≤ 4096 := hplen ri (getD_mem_of_lt rows defaultRow (by omega))
-  have hpk_le : rk.p ≤ 4096 := hplen rk (getD_mem_of_lt rows defaultRow hk)
+  have hpi_le : ri.p ≤ 16384 := hplen ri (getD_mem_of_lt rows defaultRow (by omega))
+  have hpk_le : rk.p ≤ 16384 := hplen rk (getD_mem_of_lt rows defaultRow hk)
   have hpi_pos : 0 < ri.p := (hall i (by omega)).2.2.1
   have hpk_pos : 0 < rk.p := (hall k hk).2.2.1
   have hudi : 0 < ri.ud := (hall i (by omega)).1
@@ -949,7 +1133,7 @@ theorem checkPureRows_sound {rows : List Row} {split jMax N i z : ℕ} {W : Fins
   have hbit_i : (windowSumsMask ri.bits ri.p j).testBit (z % (j * ri.p)) = true := by
     rw [← hsum]
     exact windowSumsMask_of_pure hpi_pos (by omega) (by omega) hW_sub hW_pure rfl
-  have hjp_le : j * ri.p ≤ 4096 := le_trans (Nat.mul_le_mul_right _ hcardM) (hjp i hi)
+  have hjp_le : j * ri.p ≤ 16384 := le_trans (Nat.mul_le_mul_right _ hcardM) (hjp i hi)
   have hpi : (projMod (windowSumsMask ri.bits ri.p j) (j * ri.p) g).testBit (z % g) = true := by
     rw [← Nat.mod_mod_of_dvd z (Nat.gcd_dvd_left (j * ri.p) rk.p)]
     have hlt : z % (j * ri.p) < j * ri.p := Nat.mod_lt z (Nat.mul_pos (by omega : 0 < j) hpi_pos)
@@ -1515,8 +1699,8 @@ lemma sum_split_lt_mul {W : Finset ℕ} {P : ℕ → Prop} [DecidablePred P]
 theorem del_card_le {rows : List Row} {split jMax N : ℕ}
     (hv : checkRowsValid rows split jMax = true)
     (hpure : checkPureRows rows split jMax = true)
-    (hplen : ∀ r ∈ rows, r.p ≤ 4096)
-    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 4096)
+    (hplen : ∀ r ∈ rows, r.p ≤ 16384)
+    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 16384)
     (hd1 : checkDepth1Only rows split jMax = true) :
     (unionRows rows N \ greedySet (unionRows rows N)).card ≤
       (type1List rows split jMax).length + (type2List rows split jMax).length := by
@@ -1990,8 +2174,8 @@ theorem erdos867_tight {rows : List Row} {disc : List (ℕ × ℕ)} {split jMax 
     (hlen_d : disc.length = rows.length)
     (hv : checkRowsValid rows split jMax = true)
     (hpure : checkPureRows rows split jMax = true)
-    (hplen : ∀ r ∈ rows, r.p ≤ 4096)
-    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 4096)
+    (hplen : ∀ r ∈ rows, r.p ≤ 16384)
+    (hjp : ∀ i < split, jMax * (rows.getD i defaultRow).p ≤ 16384)
     (hdisc : (List.zip rows disc).all (fun (r, b) => checkDisc r.bits r.p r.k b.1 b.2) = true)
     (hd1 : checkDepth1Only rows split jMax = true) (N : ℕ) :
     ∃ A ⊆ Finset.Icc 1 N, Erdos867V2.ConsecutiveSumFree A ∧

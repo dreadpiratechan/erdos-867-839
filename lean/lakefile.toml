@@ -1,5 +1,5 @@
-name = "erdos867839v2"
-defaultTargets = ["Erdos867839v2"]
+name = "erdos867839v3"
+defaultTargets = ["Erdos867839v3"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -16,4 +16,4 @@ name = "Erdos"
 globs = ["Erdos.+"]
 
 [[lean_lib]]
-name = "Erdos867839v2"
+name = "Erdos867839v3"
