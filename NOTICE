@@ -1,0 +1,22 @@
+Erdős Problems #867 and #839: Lean 4 formalization, verification scripts, and manuscript
+Copyright 2026 Chandler Snively (Quana Labs)
+
+Code (Lean sources, Python scripts, Rust verifier, shell scripts):
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Manuscript, documentation, figures, and data tables:
+  Licensed under Creative Commons Attribution 4.0 International (see LICENSE-CC-BY-4.0.md).
+
+Upstream attribution:
+  The directory `verification/upstream/` contains verbatim copies of:
+    - FormalConjectures/ErdosProblems/867.lean
+    - FormalConjectures/ErdosProblems/839.lean
+    - FormalConjecturesForMathlib/Data/Set/Density.lean
+    - LICENSE
+  from `google-deepmind/formal-conjectures` at commit
+  `eaef1164e46409d504791834b49da8428f8b0db0`, licensed under Apache-2.0
+  (Copyright 2026 The Formal Conjectures Authors).
+  The proof modules `P0867.lean`, `P0867Upper.lean`, and `P0839.lean` include verbatim
+  copies of the problem definitions (`ConsecutiveSumFree`, `SumOfConsecutiveFree`,
+  `partialDensity`, `upperDensity`) from that repository; `verification/generated/UpstreamPin.lean`
+  proves definitional equality (`rfl`) between those copies and the pinned upstream text.

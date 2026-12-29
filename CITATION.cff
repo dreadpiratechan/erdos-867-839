@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  If you use these results, code, or Lean formalization, please cite this repository and
+  the accompanying preprint (placeholders should be replaced with the minted DOI/URL upon release).
+title: "Erdős Problems #867 and #839: Lean-verified 166379/302400 lower bounds for finite and infinite consecutive-sum-free sets"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/dreadpiratechan/erdos-867-839"
+url: "https://quanalabs.com"
+authors:
+  - family-names: Snively
+    given-names: Chandler
+    affiliation: Quana Labs
+    email: lab@quanalabs.com
+keywords:
+  - Erdős problems
+  - consecutive-sum-free sets
+  - additive combinatorics
+  - natural density
+  - formal verification
+  - Lean 4
+  - Mathlib
+abstract: >-
+  Lean 4.27.0 kernel-verified formalization, independent Python and Rust verifiers,
+  explicit 9-band periodic residue table (G=120, Q=144, c0=15, J=7, P=60480), and
+  standalone manuscript establishing that both the finite consecutive-sum-free problem
+  (Erdős #867) and the infinite sum-of-consecutive-free sequence problem (Erdős #839)
+  attain density (respectively upper natural density) at least 166379/302400 ≈ 0.550195105820.
+  The formalization includes a table-parametric Lean framework (P0867Gen, P0839Gen),
+  a formalization of Adenwalla's 2/3 upper bound (P0867Upper, P0839Upper), and definitional
+  pinning (rfl) to google-deepmind/formal-conjectures. Both open questions of #839 remain open.
+  Produced with AI assistance; not peer reviewed.
+preferred-citation:
+  type: article
+  title: "A Lean-Verified Lower Bound of 166379/302400 for Finite and Infinite Consecutive-Sum-Free Sets (Erdős Problems #867 and #839)"
+  authors:
+    - family-names: Snively
+      given-names: Chandler
+      affiliation: Quana Labs
+  year: 2026
+  notes: "Preprint (draft prepared 2026-12-28). Not peer reviewed."

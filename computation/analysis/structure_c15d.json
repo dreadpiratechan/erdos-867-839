@@ -1,0 +1,405 @@
+{
+  "G": 120,
+  "H": 60,
+  "Q": 144,
+  "c0": 15,
+  "J": 7,
+  "P": 60480,
+  "bands": [
+    {
+      "lo": 15,
+      "hi": 15,
+      "width": 1,
+      "interval": "[15/120, 16/120)",
+      "count_mod_144": 14,
+      "density": "7/72",
+      "density_float": 0.09722222222222222,
+      "minimal_period": 72,
+      "count_mod_min_period": 7,
+      "sub_residues": [
+        3,
+        15,
+        24,
+        27,
+        39,
+        51,
+        63
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        0
+      ],
+      "residues_mod_4": [
+        0,
+        3
+      ]
+    },
+    {
+      "lo": 16,
+      "hi": 19,
+      "width": 4,
+      "interval": "[16/120, 20/120)",
+      "count_mod_144": 36,
+      "density": "1/4",
+      "density_float": 0.25,
+      "minimal_period": 12,
+      "count_mod_min_period": 3,
+      "sub_residues": [
+        0,
+        6,
+        9
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        0
+      ],
+      "residues_mod_4": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "lo": 20,
+      "hi": 23,
+      "width": 4,
+      "interval": "[20/120, 24/120)",
+      "count_mod_144": 30,
+      "density": "5/24",
+      "density_float": 0.20833333333333334,
+      "minimal_period": 24,
+      "count_mod_min_period": 5,
+      "sub_residues": [
+        3,
+        6,
+        12,
+        15,
+        18
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        0
+      ],
+      "residues_mod_4": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "lo": 24,
+      "hi": 29,
+      "width": 6,
+      "interval": "[24/120, 30/120)",
+      "count_mod_144": 144,
+      "density": "1",
+      "density_float": 1.0,
+      "minimal_period": 1,
+      "count_mod_min_period": 1,
+      "sub_residues": [
+        0
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        0,
+        1,
+        2
+      ],
+      "residues_mod_4": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "lo": 30,
+      "hi": 31,
+      "width": 2,
+      "interval": "[30/120, 32/120)",
+      "count_mod_144": 30,
+      "density": "5/24",
+      "density_float": 0.20833333333333334,
+      "minimal_period": 144,
+      "count_mod_min_period": 30,
+      "sub_residues": [
+        6,
+        9,
+        12,
+        21,
+        24,
+        27,
+        33,
+        42,
+        45,
+        48,
+        57,
+        60,
+        63,
+        69,
+        72,
+        75,
+        81,
+        84,
+        93,
+        96,
+        99,
+        105,
+        108,
+        111,
+        117,
+        120,
+        129,
+        132,
+        135,
+        141
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        0
+      ],
+      "residues_mod_4": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "lo": 32,
+      "hi": 35,
+      "width": 4,
+      "interval": "[32/120, 36/120)",
+      "count_mod_144": 46,
+      "density": "23/72",
+      "density_float": 0.3194444444444444,
+      "minimal_period": 144,
+      "count_mod_min_period": 46,
+      "sub_residues": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        13,
+        14,
+        19,
+        26,
+        29,
+        31,
+        34,
+        41,
+        43,
+        50,
+        53,
+        55,
+        62,
+        65,
+        67,
+        70,
+        71,
+        73,
+        74,
+        75,
+        81,
+        82,
+        83,
+        85,
+        86,
+        91,
+        98,
+        101,
+        103,
+        106,
+        113,
+        115,
+        122,
+        125,
+        127,
+        130,
+        137,
+        139,
+        142,
+        143
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        0,
+        1,
+        2
+      ],
+      "residues_mod_4": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "lo": 36,
+      "hi": 39,
+      "width": 4,
+      "interval": "[36/120, 40/120)",
+      "count_mod_144": 72,
+      "density": "1/2",
+      "density_float": 0.5,
+      "minimal_period": 12,
+      "count_mod_min_period": 6,
+      "sub_residues": [
+        1,
+        2,
+        4,
+        8,
+        10,
+        11
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        1,
+        2
+      ],
+      "residues_mod_4": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "lo": 40,
+      "hi": 47,
+      "width": 8,
+      "interval": "[40/120, 48/120)",
+      "count_mod_144": 96,
+      "density": "2/3",
+      "density_float": 0.6666666666666666,
+      "minimal_period": 3,
+      "count_mod_min_period": 2,
+      "sub_residues": [
+        1,
+        2
+      ],
+      "residues_mod_2": [
+        0,
+        1
+      ],
+      "residues_mod_3": [
+        1,
+        2
+      ],
+      "residues_mod_4": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "lo": 48,
+      "hi": 59,
+      "width": 12,
+      "interval": "[48/120, 60/120)",
+      "count_mod_144": 72,
+      "density": "1/2",
+      "density_float": 0.5,
+      "minimal_period": 2,
+      "count_mod_min_period": 1,
+      "sub_residues": [
+        0
+      ],
+      "residues_mod_2": [
+        0
+      ],
+      "residues_mod_3": [
+        0,
+        1,
+        2
+      ],
+      "residues_mod_4": [
+        0,
+        2
+      ]
+    }
+  ],
+  "emitter_mass": "551/24",
+  "top_mass": "27131/630",
+  "top_raw_forbidden_mass": "4649/126",
+  "top_union_forbidden_mass": "10669/630",
+  "top_overlap_gain_over_total": "262/1575",
+  "top_overlap_gain_float": 0.16634920634920636,
+  "delta": "166379/302400",
+  "c1_band_edges": [
+    {
+      "from_band": "[15,15]",
+      "j": 2,
+      "to_band": "[30,31]",
+      "emitted_mod_Q": 7,
+      "target_mod_Q": 30
+    },
+    {
+      "from_band": "[15,15]",
+      "j": 3,
+      "to_band": "[40,47]",
+      "emitted_mod_Q": 10,
+      "target_mod_Q": 96
+    },
+    {
+      "from_band": "[16,19]",
+      "j": 2,
+      "to_band": "[32,35]",
+      "emitted_mod_Q": 18,
+      "target_mod_Q": 46
+    },
+    {
+      "from_band": "[16,19]",
+      "j": 2,
+      "to_band": "[36,39]",
+      "emitted_mod_Q": 18,
+      "target_mod_Q": 72
+    },
+    {
+      "from_band": "[16,19]",
+      "j": 3,
+      "to_band": "[48,59]",
+      "emitted_mod_Q": 12,
+      "target_mod_Q": 72
+    },
+    {
+      "from_band": "[20,23]",
+      "j": 2,
+      "to_band": "[40,47]",
+      "emitted_mod_Q": 15,
+      "target_mod_Q": 96
+    },
+    {
+      "from_band": "[24,29]",
+      "j": 2,
+      "to_band": "[48,59]",
+      "emitted_mod_Q": 72,
+      "target_mod_Q": 72
+    }
+  ],
+  "mean_emitter_density": 0.5101851851851852,
+  "mean_top_density": 0.7177513227513228
+}

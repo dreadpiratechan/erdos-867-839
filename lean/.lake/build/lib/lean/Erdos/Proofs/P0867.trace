@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["663ddb04ea860314.olean"],
+  "i": "27fd4e67207e5355.ilean",
+  "c": "58c551ec0bb88b06.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\Cli\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean;C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\build\\lib\\lean c:\\Users\\quana\\.elan\\toolchains\\leanprover--lean4---v4.27.0\\bin\\lean.exe C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\Erdos\\Proofs\\P0867.lean -o C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\build\\lib\\lean\\Erdos\\Proofs\\P0867.olean -i C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\build\\lib\\lean\\Erdos\\Proofs\\P0867.ilean -c C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\build\\ir\\Erdos\\Proofs\\P0867.c --setup C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\.lake\\build\\ir\\Erdos\\Proofs\\P0867.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["Erdos.Proofs.P0867:deps",
+   [["deps",
+     [["erdos867839/Erdos:extraDep",
+       [["@erdos867839:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["Mathlib transitive imports (legacy)", "d697f54177d13833"],
+        ["Mathlib:importAllArts", "3b45a1c152ecceb5"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.27.0, commit db93fe1608548721853390a10cd40580fe7d22ae",
+   "9a2be90fd35343e5"],
+  ["C:\\Users\\quana\\Desktop\\Modding\\erdos-867-839-release\\repo\\lean\\Erdos\\Proofs\\P0867.lean",
+   "6147e907a07fa6e7"],
+  ["options",
+   [["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"],
+    ["-DautoImplicit=false", "4a85acb881fd49d0"]]],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "4a10ef9997f1d165"}

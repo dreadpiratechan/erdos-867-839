@@ -1,0 +1,40 @@
+﻿# lean4checker v4.27.0 replay across all 12 proof modules + Erdos867839
+Erdos.Proofs.P0867 exit=0 (178.2s)
+    Searching for modules matching: [Erdos.Proofs.P0867]
+    Found 1 modules to check
+Erdos.Proofs.P0867Gen exit=0 (29.4s)
+    Searching for modules matching: [Erdos.Proofs.P0867Gen]
+    Found 1 modules to check
+Erdos.Proofs.P0867Upper exit=0 (33.9s)
+    Searching for modules matching: [Erdos.Proofs.P0867Upper]
+    Found 1 modules to check
+Erdos.Proofs.P0867Q144dTab exit=0 (77.3s)
+    Searching for modules matching: [Erdos.Proofs.P0867Q144dTab]
+    Found 1 modules to check
+Erdos.Proofs.P0867Q144dF1 exit=0 (272.9s)
+    Searching for modules matching: [Erdos.Proofs.P0867Q144dF1]
+    Found 1 modules to check
+Erdos.Proofs.P0867Q144dF2 exit=0 (241s)
+    Searching for modules matching: [Erdos.Proofs.P0867Q144dF2]
+    Found 1 modules to check
+Erdos.Proofs.P0867Q144dF3 exit=0 (200.8s)
+    Searching for modules matching: [Erdos.Proofs.P0867Q144dF3]
+    Found 1 modules to check
+Erdos.Proofs.P0867Q144d exit=0 (23.2s)
+    Searching for modules matching: [Erdos.Proofs.P0867Q144d]
+    Found 1 modules to check
+Erdos.Proofs.P0839 exit=0 (24.5s)
+    Searching for modules matching: [Erdos.Proofs.P0839]
+    Found 1 modules to check
+Erdos.Proofs.P0839Gen exit=0 (24.2s)
+    Searching for modules matching: [Erdos.Proofs.P0839Gen]
+    Found 1 modules to check
+Erdos.Proofs.P0839Upper exit=0 (23.5s)
+    Searching for modules matching: [Erdos.Proofs.P0839Upper]
+    Found 1 modules to check
+Erdos.Proofs.P0839Q144d exit=0 (23s)
+    Searching for modules matching: [Erdos.Proofs.P0839Q144d]
+    Found 1 modules to check
+Erdos867839 exit=0 (23.5s)
+    Searching for modules matching: [Erdos867839]
+    Found 1 modules to check

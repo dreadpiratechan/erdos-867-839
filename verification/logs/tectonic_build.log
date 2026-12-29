@@ -1,0 +1,82 @@
+note: Running TeX ...
+note: Running BibTeX on main.aux ...
+note: Rerunning TeX because bibtex was run ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.bbl` (4.068359375 KiB)
+note: Writing `main.out` (8.0791015625 KiB)
+note: Writing `main.pdf` (249.1005859375 KiB)
+note: Writing `main.aux` (12.1650390625 KiB)
+
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: main.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 68--68
+warning: main.tex:68: Underfull \hbox (badness 2057) in paragraph at lines 68--68
+warning: main.tex:69: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:128: Underfull \hbox (badness 2922) in paragraph at lines 127--128
+warning: main.tex:193: Underfull \hbox (badness 10000) in paragraph at lines 192--193
+warning: main.tex:193: Underfull \hbox (badness 1377) in paragraph at lines 192--193
+warning: main.tex:193: Underfull \hbox (badness 10000) in paragraph at lines 192--193
+warning: main.tex:277: Underfull \hbox (badness 2529) in paragraph at lines 276--277
+warning: main.tex:277: Underfull \hbox (badness 2376) in paragraph at lines 276--277
+warning: main.tex:466: Underfull \hbox (badness 10000) in paragraph at lines 465--466
+warning: main.tex:466: Underfull \hbox (badness 10000) in paragraph at lines 465--466
+warning: main.tex:468: Underfull \hbox (badness 10000) in paragraph at lines 467--468
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 2626) in paragraph at lines 473--474
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:480: Underfull \hbox (badness 2343) in paragraph at lines 479--480
+warning: main.tex:480: Underfull \hbox (badness 3209) in paragraph at lines 479--480
+warning: main.tex:502: Underfull \hbox (badness 3417) in paragraph at lines 501--502
+warning: main.tex:509: Underfull \hbox (badness 1708) in paragraph at lines 508--509
+warning: main.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 68--68
+warning: main.tex:68: Underfull \hbox (badness 2057) in paragraph at lines 68--68
+warning: main.tex:69: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:128: Underfull \hbox (badness 2922) in paragraph at lines 127--128
+warning: main.tex:193: Underfull \hbox (badness 10000) in paragraph at lines 192--193
+warning: main.tex:193: Underfull \hbox (badness 1377) in paragraph at lines 192--193
+warning: main.tex:193: Underfull \hbox (badness 10000) in paragraph at lines 192--193
+warning: main.tex:277: Underfull \hbox (badness 2529) in paragraph at lines 276--277
+warning: main.tex:277: Underfull \hbox (badness 2376) in paragraph at lines 276--277
+warning: main.tex:466: Underfull \hbox (badness 10000) in paragraph at lines 465--466
+warning: main.tex:466: Underfull \hbox (badness 10000) in paragraph at lines 465--466
+warning: main.tex:468: Underfull \hbox (badness 10000) in paragraph at lines 467--468
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 2626) in paragraph at lines 473--474
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:480: Underfull \hbox (badness 2343) in paragraph at lines 479--480
+warning: main.tex:480: Underfull \hbox (badness 3209) in paragraph at lines 479--480
+warning: main.tex:502: Underfull \hbox (badness 3417) in paragraph at lines 501--502
+warning: main.tex:509: Underfull \hbox (badness 1708) in paragraph at lines 508--509
+warning: main.bbl:62: Underfull \hbox (badness 10000) in paragraph at lines 58--62
+warning: main.tex:68: Underfull \hbox (badness 10000) in paragraph at lines 68--68
+warning: main.tex:68: Underfull \hbox (badness 2057) in paragraph at lines 68--68
+warning: main.tex:69: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:128: Underfull \hbox (badness 2922) in paragraph at lines 127--128
+warning: main.tex:193: Underfull \hbox (badness 10000) in paragraph at lines 192--193
+warning: main.tex:193: Underfull \hbox (badness 10000) in paragraph at lines 192--193
+warning: main.tex:277: Underfull \hbox (badness 2529) in paragraph at lines 276--277
+warning: main.tex:277: Underfull \hbox (badness 2376) in paragraph at lines 276--277
+warning: main.tex:466: Underfull \hbox (badness 10000) in paragraph at lines 465--466
+warning: main.tex:466: Underfull \hbox (badness 10000) in paragraph at lines 465--466
+warning: main.tex:468: Underfull \hbox (badness 10000) in paragraph at lines 467--468
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 10000) in paragraph at lines 473--474
+warning: main.tex:474: Underfull \hbox (badness 2626) in paragraph at lines 473--474
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:477: Underfull \hbox (badness 10000) in paragraph at lines 476--477
+warning: main.tex:480: Underfull \hbox (badness 2343) in paragraph at lines 479--480
+warning: main.tex:480: Underfull \hbox (badness 3209) in paragraph at lines 479--480
+warning: main.tex:502: Underfull \hbox (badness 3417) in paragraph at lines 501--502
+warning: main.tex:509: Underfull \hbox (badness 1708) in paragraph at lines 508--509
+warning: main.bbl:62: Underfull \hbox (badness 10000) in paragraph at lines 58--62
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

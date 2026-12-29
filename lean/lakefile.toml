@@ -1,0 +1,31 @@
+name = "erdos867839"
+defaultTargets = ["Erdos867839"]
+
+# Standalone verification project for Erdős Problems #867 and #839
+# (density lower bound 166379/302400 ≈ 0.550195105820).
+# Lean v4.27.0 (lean-toolchain) and Mathlib v4.27.0, pinned by commit in lake-manifest.json
+# (mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900).
+#
+# Memory note: the generated certificate modules P0867Q144dF1..F3 each peak around 6.6-7.1 GB
+# (including ~3 GB for `import Mathlib`). Limit concurrency with LEAN_NUM_THREADS=1 when building
+# on a machine with limited RAM (verification/run_all.sh does this automatically).
+#
+# Note: `warn.sorry = false` is intentionally NOT set here, so any `sorry` triggers a compiler warning;
+# `verification/AxiomAudit.lean` additionally audits every constant in all 12 proof modules.
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.27.0"
+
+[[lean_lib]]
+name = "Erdos"
+globs = ["Erdos.+"]
+
+[[lean_lib]]
+name = "Erdos867839"

@@ -1,0 +1,4 @@
+repo: https://github.com/google-deepmind/formal-conjectures
+branch: main
+commit: eaef1164e46409d504791834b49da8428f8b0db0
+fetched: 2026-12-28
